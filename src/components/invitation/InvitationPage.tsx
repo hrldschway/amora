@@ -16,7 +16,7 @@ export function InvitationPage() {
   const [touchStart, setTouchStart] = useState<number | null>(null)
   const [touchEnd, setTouchEnd] = useState<number | null>(null)
 
-  const totalSlides = 4
+  const totalSlides = 5
   const minSwipeDistance = 50 // Minimum distance for a swipe
 
   useEffect(() => {
@@ -119,23 +119,41 @@ export function InvitationPage() {
   const hasResponded = !!currentRsvp
 
   // Sample sponsors data (in real app, this would come from the database)
-  const primarySponsorsData = [
-    { male: 'Mr. John Anderson', female: 'Mrs. Maria Anderson' },
-    { male: 'Mr. Robert Smith', female: 'Mrs. Jennifer Smith' },
-    { male: 'Mr. Michael Johnson', female: 'Mrs. Patricia Johnson' },
-    { male: 'Mr. David Wilson', female: 'Mrs. Linda Wilson' },
-    { male: 'Mr. James Brown', female: 'Mrs. Barbara Brown' },
-    { male: 'Mr. William Davis', female: 'Mrs. Elizabeth Davis' },
-    { male: 'Mr. Richard Miller', female: 'Mrs. Susan Miller' },
-    { male: 'Mr. Joseph Garcia', female: 'Mrs. Jessica Garcia' },
-    { male: 'Mr. Thomas Martinez', female: 'Mrs. Sarah Martinez' },
-    { male: 'Mr. Christopher Rodriguez', female: 'Mrs. Karen Rodriguez' },
-    { male: 'Mr. Daniel Hernandez', female: 'Mrs. Nancy Hernandez' },
-    { male: 'Mr. Matthew Lopez', female: 'Mrs. Betty Lopez' },
-    { male: 'Mr. Anthony Gonzalez', female: 'Mrs. Helen Gonzalez' },
-    { male: 'Mr. Mark Wilson', female: 'Mrs. Sandra Wilson' },
-    { male: 'Mr. Donald Lee', female: 'Mrs. Ashley Lee' },
-  ]
+  const primarySponsorsData = {
+    gentlemen: [
+      'Mr. John Anderson',
+      'Mr. Robert Smith',
+      'Mr. Michael Johnson',
+      'Mr. David Wilson',
+      'Mr. James Brown',
+      'Mr. William Davis',
+      'Mr. Richard Miller',
+      'Mr. Joseph Garcia',
+      'Mr. Thomas Martinez',
+      'Mr. Christopher Rodriguez',
+      'Mr. Daniel Hernandez',
+      'Mr. Matthew Lopez',
+    ],
+    ladies: [
+      'Mrs. Maria Anderson',
+      'Mrs. Jennifer Smith',
+      'Mrs. Patricia Johnson',
+      'Mrs. Linda Wilson',
+      'Mrs. Barbara Brown',
+      'Mrs. Elizabeth Davis',
+      'Mrs. Susan Miller',
+      'Mrs. Jessica Garcia',
+      'Mrs. Sarah Martinez',
+      'Mrs. Karen Rodriguez',
+      'Mrs. Nancy Hernandez',
+      'Mrs. Betty Lopez',
+      'Mrs. Helen Gonzalez',
+      'Mrs. Sandra Wilson',
+      'Mrs. Ashley Lee',
+      'Mrs. Dorothy Clark',
+      'Mrs. Margaret White',
+    ],
+  }
 
   const secondarySponsors = {
     bestMan: 'James Anderson',
@@ -424,17 +442,15 @@ export function InvitationPage() {
                   {/* Two Column Layout: Men on Left, Women on Right */}
                   <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 max-w-4xl mx-auto">
                     {/* Male Sponsors Column */}
-                    <div className="text-center border-r border-stone-200/50">
+                    <div className="text-center">
                       <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-3 sm:mb-4 uppercase font-light">
                         Gentlemen
                       </p>
-                      <div className="space-y-1.5 sm:space-y-2 pr-2 sm:pr-3 md:pr-4">
-                        {primarySponsorsData.map((sponsor, index) => (
-                          <div key={index} className="py-1 border-b border-stone-200/20 last:border-0">
-                            <p className="text-[10px] sm:text-xs md:text-sm text-stone-700 font-light tracking-wide leading-tight">
-                              {sponsor.male}
-                            </p>
-                          </div>
+                      <div className="space-y-0.5 sm:space-y-1 pr-2 sm:pr-3 md:pr-4">
+                        {primarySponsorsData.gentlemen.map((name, index) => (
+                          <p key={index} className="text-[10px] sm:text-xs md:text-sm text-stone-700 font-light tracking-wide leading-tight">
+                            {name}
+                          </p>
                         ))}
                       </div>
                     </div>
@@ -444,16 +460,24 @@ export function InvitationPage() {
                       <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-3 sm:mb-4 uppercase font-light">
                         Ladies
                       </p>
-                      <div className="space-y-1.5 sm:space-y-2 pl-2 sm:pl-3 md:pl-4">
-                        {primarySponsorsData.map((sponsor, index) => (
-                          <div key={index} className="py-1 border-b border-stone-200/20 last:border-0">
-                            <p className="text-[10px] sm:text-xs md:text-sm text-stone-700 font-light tracking-wide leading-tight">
-                              {sponsor.female}
-                            </p>
-                          </div>
+                      <div className="space-y-0.5 sm:space-y-1 pl-2 sm:pl-3 md:pl-4">
+                        {primarySponsorsData.ladies.map((name, index) => (
+                          <p key={index} className="text-[10px] sm:text-xs md:text-sm text-stone-700 font-light tracking-wide leading-tight">
+                            {name}
+                          </p>
                         ))}
                       </div>
                     </div>
+                  </div>
+
+                  {/* Officiant */}
+                  <div className="text-center mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-stone-200/50">
+                    <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-2 uppercase font-light">
+                      Officiant
+                    </p>
+                    <p className="text-sm sm:text-base md:text-lg text-stone-700 font-light tracking-wide">
+                      Rev. Fidel Guinmapang
+                    </p>
                   </div>
                 </div>
               </div>
@@ -531,7 +555,71 @@ export function InvitationPage() {
                 </div>
               </div>
 
-              {/* Slide 4: RSVP */}
+              {/* Slide 4: Secondary Sponsors & Color Motif */}
+              <div className="min-w-full h-full bg-white flex items-center justify-center overflow-y-auto">
+                <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-10">
+                  {/* Title */}
+                  <div className="text-center mb-6 sm:mb-8">
+                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-stone-800 mb-3 sm:mb-4 tracking-wide">
+                      Secondary Sponsors
+                    </h2>
+                    <div className="flex items-center justify-center mb-4 sm:mb-6">
+                      <div className="h-px w-12 sm:w-16 md:w-20 bg-stone-300"></div>
+                      <svg className="w-4 h-4 sm:w-5 sm:h-5 mx-2 sm:mx-3 md:mx-4 text-stone-400" fill="currentColor" viewBox="0 0 20 20">
+                        <circle cx="10" cy="10" r="2" />
+                      </svg>
+                      <div className="h-px w-12 sm:w-16 md:w-20 bg-stone-300"></div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-6 sm:space-y-8 max-w-2xl mx-auto">
+                    {/* Secondary Sponsors List */}
+                    <div className="space-y-4 sm:space-y-5">
+                      {/* Candle */}
+                      <div className="text-center border-b border-stone-200/50 pb-3 sm:pb-4">
+                        <p className="text-xs tracking-widest text-stone-500 mb-2 uppercase font-light">Candle</p>
+                        <p className="text-xs sm:text-sm text-stone-700 font-light">Steven Phillips & Carol Phillips</p>
+                      </div>
+                      
+                      {/* Veil */}
+                      <div className="text-center border-b border-stone-200/50 pb-3 sm:pb-4">
+                        <p className="text-xs tracking-widest text-stone-500 mb-2 uppercase font-light">Veil</p>
+                        <p className="text-xs sm:text-sm text-stone-700 font-light">Kenneth Adams & Margaret Adams</p>
+                      </div>
+                      
+                      {/* Cord */}
+                      <div className="text-center pb-3 sm:pb-4">
+                        <p className="text-xs tracking-widest text-stone-500 mb-2 uppercase font-light">Cord</p>
+                        <p className="text-xs sm:text-sm text-stone-700 font-light">Raymond Scott & Diana Scott</p>
+                      </div>
+                    </div>
+
+                    {/* Color Motif Section */}
+                    <div className="pt-6 sm:pt-8 mt-6 sm:mt-8 border-t border-stone-200/50">
+                      <div className="text-center mb-4 sm:mb-6">
+                        <h3 className="text-xl sm:text-2xl font-serif text-stone-800 mb-2 tracking-wide">
+                          Color Motif
+                        </h3>
+                        <p className="text-xs sm:text-sm text-stone-600 font-light">
+                          Please coordinate your attire with our wedding colors
+                        </p>
+                      </div>
+
+                      {/* Color Palette */}
+                      <div className="flex justify-center items-center gap-0">
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full" style={{ backgroundColor: '#F2C9AE' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#E4AF99' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#DD9969' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#D67C54' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#BF5E3B' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#9E5F35' }}></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Slide 5: RSVP */}
               <div className="min-w-full h-full bg-white flex items-center justify-center overflow-y-auto">
                 <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12">
                   <div className="text-center mb-6 sm:mb-8 md:mb-10">
@@ -630,7 +718,7 @@ export function InvitationPage() {
             </button>
 
             {/* Slide Indicators */}
-            {[0, 1, 2, 3].map((index) => (
+            {[0, 1, 2, 3, 4].map((index) => (
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
