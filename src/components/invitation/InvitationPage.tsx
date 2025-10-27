@@ -158,31 +158,37 @@ export function InvitationPage() {
   const secondarySponsors = {
     bestMan: 'James Anderson',
     maidOfHonor: 'Sarah Thompson',
-    groomsmen: ['Mark Davis', 'Paul Martinez', 'Chris Garcia'],
-    bridesmaids: ['Emily Rodriguez', 'Lisa Martinez', 'Jessica Lee'],
+    groomsmen: ['Mark Davis', 'Paul Martinez', 'Chris Garcia', 'Anthony Moore', 'Kevin Turner'],
+    bridesmaids: ['Emily Rodriguez', 'Lisa Martinez', 'Jessica Lee', 'Michelle Harris', 'Amanda Clark'],
     ringBearers: ['Tommy Wilson', 'Daniel Cooper', 'Matthew Brooks'],
     flowerGirls: ['Emma Brown', 'Sophia Taylor', 'Olivia Moore', 'Ava Jackson'],
   }
 
   return (
-    <div className="h-screen bg-gradient-to-br from-stone-50 via-rose-50/30 to-stone-100 overflow-hidden relative flex items-center justify-center">
+    <div 
+      className="h-screen overflow-hidden relative flex items-center justify-center bg-cover bg-center bg-no-repeat"
+      style={{ backgroundImage: 'url(/bg-1.png)' }}
+    >
+      {/* Overlay for better text readability */}
+      <div className="absolute inset-0 bg-white/20 z-0"></div>
+      
       {/* Decorative Watercolor Floral Border - Top */}
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-10">
         {/* Hanging Eucalyptus and Florals - Top Border */}
-        <div className="absolute top-0 left-0 right-0 h-32 sm:h-40 md:h-48 bg-gradient-to-b from-white/40 to-transparent">
-          <svg className="w-full h-full hidden sm:block" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMin slice">
+        <div className="absolute top-0 left-0 right-0 h-32 sm:h-40 md:h-48 bg-gradient-to-b from-white/60 to-transparent">
+          <svg className="w-full h-full" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMin slice">
             {/* Eucalyptus Leaves - Left Side */}
-            <g opacity="0.4">
+            <g opacity="0.8">
               <ellipse cx="50" cy="20" rx="15" ry="8" fill="#8b9a8f" transform="rotate(-20 50 20)" />
               <ellipse cx="40" cy="40" rx="12" ry="7" fill="#a5b5a8" transform="rotate(15 40 40)" />
               <ellipse cx="65" cy="35" rx="14" ry="8" fill="#9aaa9d" transform="rotate(-30 65 35)" />
               <ellipse cx="55" cy="60" rx="13" ry="7" fill="#b0bdb3" transform="rotate(20 55 60)" />
               <ellipse cx="80" cy="50" rx="15" ry="9" fill="#8b9a8f" transform="rotate(-15 80 50)" />
-              <path d="M 50 15 Q 55 35 60 55 Q 65 75 70 95" stroke="#7a8a7d" strokeWidth="2" fill="none" opacity="0.6" />
+              <path d="M 50 15 Q 55 35 60 55 Q 65 75 70 95" stroke="#7a8a7d" strokeWidth="2" fill="none" opacity="0.8" />
             </g>
             
             {/* White Flowers - Left */}
-            <g opacity="0.5">
+            <g opacity="0.9">
               <circle cx="100" cy="45" r="8" fill="#f5f5f0" stroke="#d4d4c8" strokeWidth="1" />
               <circle cx="95" cy="50" r="6" fill="#ffffff" stroke="#e0e0d8" strokeWidth="0.5" />
               <circle cx="105" cy="40" r="7" fill="#fafaf5" stroke="#d8d8cc" strokeWidth="0.5" />
@@ -190,7 +196,7 @@ export function InvitationPage() {
             </g>
 
             {/* Eucalyptus - Center Top */}
-            <g opacity="0.35">
+            <g opacity="0.7">
               <ellipse cx="600" cy="15" rx="18" ry="10" fill="#9aaa9d" transform="rotate(10 600 15)" />
               <ellipse cx="590" cy="35" rx="15" ry="9" fill="#a5b5a8" transform="rotate(-20 590 35)" />
               <ellipse cx="610" cy="30" rx="16" ry="9" fill="#8b9a8f" transform="rotate(25 610 30)" />
@@ -251,7 +257,7 @@ export function InvitationPage() {
         
         {/* Decorative Corner Flowers with Animation */}
         {/* Top Left Flower */}
-        <div className="absolute top-8 left-8 w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 opacity-15 animate-float pointer-events-none">
+        <div className="absolute top-8 left-8 w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 opacity-50 animate-float pointer-events-none">
           <svg viewBox="0 0 200 200" className="w-full h-full">
             <g transform="translate(100,100)">
               {[0, 72, 144, 216, 288].map((angle, i) => (
@@ -262,7 +268,7 @@ export function InvitationPage() {
                   rx="20"
                   ry="35"
                   fill="#9aaa9d"
-                  opacity="0.6"
+                  opacity="0.8"
                   transform={`rotate(${angle})`}
                 />
               ))}
@@ -272,7 +278,7 @@ export function InvitationPage() {
         </div>
 
         {/* Top Right Flower */}
-        <div className="absolute top-12 right-12 w-36 h-36 sm:w-44 sm:h-44 opacity-12 animate-float-delayed pointer-events-none">
+        <div className="absolute top-12 right-12 w-36 h-36 sm:w-44 sm:h-44 opacity-45 animate-float-delayed pointer-events-none">
           <svg viewBox="0 0 200 200" className="w-full h-full">
             <g transform="translate(100,100)">
               {[0, 60, 120, 180, 240, 300].map((angle, i) => (
@@ -283,7 +289,7 @@ export function InvitationPage() {
                   rx="18"
                   ry="30"
                   fill="#a5b5a8"
-                  opacity="0.7"
+                  opacity="0.8"
                   transform={`rotate(${angle})`}
                 />
               ))}
@@ -293,7 +299,7 @@ export function InvitationPage() {
         </div>
 
         {/* Bottom Left Flower */}
-        <div className="absolute bottom-16 left-16 w-40 h-40 sm:w-48 sm:h-48 opacity-10 animate-float pointer-events-none">
+        <div className="absolute bottom-16 left-16 w-40 h-40 sm:w-48 sm:h-48 opacity-45 animate-float pointer-events-none">
           <svg viewBox="0 0 200 200" className="w-full h-full">
             <g transform="translate(100,100)">
               {[0, 72, 144, 216, 288].map((angle, i) => (
@@ -304,7 +310,7 @@ export function InvitationPage() {
                   rx="22"
                   ry="38"
                   fill="#8b9a8f"
-                  opacity="0.5"
+                  opacity="0.7"
                   transform={`rotate(${angle})`}
                 />
               ))}
@@ -314,7 +320,7 @@ export function InvitationPage() {
         </div>
 
         {/* Bottom Right Flower */}
-        <div className="absolute bottom-8 right-8 w-44 h-44 sm:w-52 sm:h-52 opacity-8 animate-float-delayed pointer-events-none">
+        <div className="absolute bottom-8 right-8 w-44 h-44 sm:w-52 sm:h-52 opacity-40 animate-float-delayed pointer-events-none">
           <svg viewBox="0 0 200 200" className="w-full h-full">
             <g transform="translate(100,100)">
               {[0, 45, 90, 135, 180, 225, 270, 315].map((angle, i) => (
@@ -335,11 +341,11 @@ export function InvitationPage() {
         </div>
       </div>
 
-      <div className="w-full h-full relative z-10 flex items-center justify-center">
+      <div className="w-full h-full relative z-20 flex items-center justify-center">
         {/* Carousel Container */}
         <div className="relative w-full h-full flex items-center justify-center">
           {/* Slides Container */}
-          <div className="w-full h-full overflow-hidden bg-white/95 backdrop-blur-sm">
+          <div className="w-full h-full overflow-hidden bg-transparent">
             <div 
               className="h-full flex transition-transform duration-700 ease-in-out"
               style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -348,7 +354,7 @@ export function InvitationPage() {
               onTouchEnd={onTouchEnd}
             >
               {/* Slide 1: Wedding Details */}
-              <div className="min-w-full h-full bg-white flex items-center justify-center overflow-y-auto">
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
                 <div className="text-center max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12">
                   {/* Header Text */}
                   <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-4 sm:mb-6 md:mb-8 font-light">
@@ -375,16 +381,19 @@ export function InvitationPage() {
                   
                   {/* Date and Time */}
                   <p className="text-base sm:text-lg text-stone-700 mb-2 italic tracking-wide px-2" style={{ fontFamily: 'Georgia, serif' }}>
-                    {format(new Date(wedding.wedding_date), 'EEEE, MMMM do \'at\' h\'pm\'')}
+                    {format(new Date(wedding.wedding_date), 'EEEE, MMMM do')} at 3pm
                   </p>
                   
                   {/* Venue */}
                   <div className="mt-6 sm:mt-8 mb-6 sm:mb-8 px-2">
                     <p className="text-sm sm:text-base text-stone-700 font-medium tracking-wide">
-                      {wedding.venue_name}
+                      Citysate Asturias Hotel Palawan
                     </p>
                     <p className="text-xs sm:text-sm text-stone-600 mt-1">
-                      {wedding.venue_address}
+                      South Highway, Brgy. Tiniguiban, Puerto Princesa City
+                    </p>
+                    <p className="text-xs sm:text-sm text-stone-500 mt-2 italic" style={{ fontFamily: 'Georgia, serif' }}>
+                      Ceremony & Reception at the same venue
                     </p>
                   </div>
 
@@ -423,12 +432,12 @@ export function InvitationPage() {
               </div>
 
               {/* Slide 2: Primary Sponsors */}
-              <div className="min-w-full h-full bg-white flex items-center justify-center overflow-y-auto">
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
                 <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8">
-                  {/* Title */}
-                  <div className="text-center mb-4 sm:mb-6">
+                  {/* Main Title */}
+                  <div className="text-center mb-6 sm:mb-8">
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-stone-800 mb-3 sm:mb-4 tracking-wide">
-                      Principal Sponsors
+                      Magbanua-Somcio Nuptial
                     </h2>
                     <div className="flex items-center justify-center mb-4 sm:mb-6">
                       <div className="h-px w-12 sm:w-16 md:w-20 bg-stone-300"></div>
@@ -437,6 +446,23 @@ export function InvitationPage() {
                       </svg>
                       <div className="h-px w-12 sm:w-16 md:w-20 bg-stone-300"></div>
                     </div>
+                  </div>
+
+                  {/* Officiant */}
+                  <div className="text-center mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-stone-200/50">
+                    <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-2 uppercase font-light">
+                      Officiant
+                    </p>
+                    <p className="text-sm sm:text-base md:text-lg text-stone-700 font-light tracking-wide">
+                      Rev. Fidel Guinmapang
+                    </p>
+                  </div>
+
+                  {/* Principal Sponsors Section */}
+                  <div className="text-center mb-3 sm:mb-4">
+                    <h3 className="text-xl sm:text-2xl font-serif text-stone-800 mb-3 sm:mb-4 tracking-wide">
+                      Principal Sponsors
+                    </h3>
                   </div>
 
                   {/* Two Column Layout: Men on Left, Women on Right */}
@@ -469,21 +495,11 @@ export function InvitationPage() {
                       </div>
                     </div>
                   </div>
-
-                  {/* Officiant */}
-                  <div className="text-center mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-stone-200/50">
-                    <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-2 uppercase font-light">
-                      Officiant
-                    </p>
-                    <p className="text-sm sm:text-base md:text-lg text-stone-700 font-light tracking-wide">
-                      Rev. Fidel Guinmapang
-                    </p>
-                  </div>
                 </div>
               </div>
 
               {/* Slide 3: Secondary Sponsors */}
-              <div className="min-w-full h-full bg-white flex items-center justify-center overflow-y-auto">
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
                 <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-10">
                   {/* Title */}
                   <div className="text-center mb-4 sm:mb-6 md:mb-8">
@@ -556,7 +572,7 @@ export function InvitationPage() {
               </div>
 
               {/* Slide 4: Secondary Sponsors & Color Motif */}
-              <div className="min-w-full h-full bg-white flex items-center justify-center overflow-y-auto">
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
                 <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-10">
                   {/* Title */}
                   <div className="text-center mb-6 sm:mb-8">
@@ -607,12 +623,12 @@ export function InvitationPage() {
 
                       {/* Color Palette */}
                       <div className="flex justify-center items-center gap-0">
-                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full" style={{ backgroundColor: '#F2C9AE' }}></div>
-                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#E4AF99' }}></div>
-                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#DD9969' }}></div>
-                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#D67C54' }}></div>
-                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#BF5E3B' }}></div>
-                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4" style={{ backgroundColor: '#9E5F35' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full border-2 border-white" style={{ backgroundColor: '#F2C9AE' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4 border-2 border-white" style={{ backgroundColor: '#E4AF99' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4 border-2 border-white" style={{ backgroundColor: '#DD9969' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4 border-2 border-white" style={{ backgroundColor: '#D67C54' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4 border-2 border-white" style={{ backgroundColor: '#BF5E3B' }}></div>
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full -ml-3 sm:-ml-4 border-2 border-white" style={{ backgroundColor: '#9E5F35' }}></div>
                       </div>
                     </div>
                   </div>
@@ -620,7 +636,7 @@ export function InvitationPage() {
               </div>
 
               {/* Slide 5: RSVP */}
-              <div className="min-w-full h-full bg-white flex items-center justify-center overflow-y-auto">
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
                 <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12">
                   <div className="text-center mb-6 sm:mb-8 md:mb-10">
                     <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-4 sm:mb-6 font-light uppercase">
