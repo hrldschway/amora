@@ -40,15 +40,17 @@ export function SignupForm() {
 
     if (error) {
       setError(error.message)
+      setIsLoading(false)
     } else {
+      // Check if email confirmation is required
+      // If confirmation is disabled in Supabase, user is logged in immediately
+      // Otherwise, show success message
       setSuccess(true)
-      // Redirect to login after a short delay
+      // Redirect to dashboard/event setup after a short delay
       setTimeout(() => {
-        navigate('/login')
+        navigate('/dashboard')
       }, 2000)
     }
-
-    setIsLoading(false)
   }
 
   if (success) {
@@ -65,10 +67,10 @@ export function SignupForm() {
               Account Created Successfully!
             </h2>
             <p className="text-gray-300 mb-4">
-              Please check your email to verify your account before signing in.
+              Welcome! Let's set up your first event.
             </p>
             <p className="text-sm text-gray-400">
-              Redirecting to login page...
+              Redirecting...
             </p>
           </div>
         </div>

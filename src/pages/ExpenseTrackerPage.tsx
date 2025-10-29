@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useWeddings } from '@/hooks/useWeddings'
+import { useEvent } from '@/contexts/EventContext'
 import { expenseService, type VendorExpense, type GeneralExpense, type ExpenseSummary } from '@/services/expenseService'
 import { VendorExpenseManager } from '@/components/expenses/VendorExpenseManager'
 import { GeneralExpenseManager } from '@/components/expenses/GeneralExpenseManager'
@@ -8,8 +8,7 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { DashboardLayout } from '@/components/layout/DashboardLayout'
 
 export function ExpenseTrackerPage() {
-  const { weddings, loading: weddingLoading } = useWeddings()
-  const activeWedding = weddings[0] // Get the first wedding
+  const { currentEvent, loading: eventLoading } = useEvent()
   const [activeTab, setActiveTab] = useState<'vendor' | 'general'>('vendor')
   const [vendorExpenses, setVendorExpenses] = useState<VendorExpense[]>([])
   const [generalExpenses, setGeneralExpenses] = useState<GeneralExpense[]>([])
@@ -18,22 +17,25 @@ export function ExpenseTrackerPage() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    if (activeWedding) {
+    if (currentEvent) {
       loadData()
+    } else if (!eventLoading) {
+      // Event loading done but no event selected
+      setLoading(false)
     }
-  }, [activeWedding])
+  }, [currentEvent, eventLoading])
 
   const loadData = async () => {
-    if (!activeWedding) return
+    if (!currentEvent) return
 
     try {
       setLoading(true)
       setError(null)
 
       const [vendor, general, summaryData] = await Promise.all([
-        expenseService.getVendorExpenses(activeWedding.wedding_id),
-        expenseService.getGeneralExpenses(activeWedding.wedding_id),
-        expenseService.getExpenseSummary(activeWedding.wedding_id),
+        expenseService.getVendorExpenses(currentEvent.event_id),
+        expenseService.getGeneralExpenses(currentEvent.event_id),
+        expenseService.getExpenseSummary(currentEvent.event_id),
       ])
 
       setVendorExpenses(vendor)
@@ -47,7 +49,7 @@ export function ExpenseTrackerPage() {
     }
   }
 
-  if (weddingLoading || loading) {
+  if (eventLoading || loading) {
     return (
       <DashboardLayout>
         <div className="flex items-center justify-center min-h-screen">
@@ -57,7 +59,7 @@ export function ExpenseTrackerPage() {
     )
   }
 
-  if (!activeWedding) {
+  if (!currentEvent) {
     return (
       <DashboardLayout>
         <div className="p-8">
@@ -66,7 +68,7 @@ export function ExpenseTrackerPage() {
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
               </svg>
-              <span>Please set up your wedding details first before managing expenses.</span>
+              <span>Please select or create an event first before managing expenses.</span>
             </div>
           </div>
         </div>
@@ -129,13 +131,13 @@ export function ExpenseTrackerPage() {
         <div className="bg-[#252b3b] rounded-lg border border-gray-700/50">
           {activeTab === 'vendor' ? (
             <VendorExpenseManager
-              weddingId={activeWedding.wedding_id}
+              eventId={currentEvent.event_id}
               expenses={vendorExpenses}
               onUpdate={loadData}
             />
           ) : (
             <GeneralExpenseManager
-              weddingId={activeWedding.wedding_id}
+              eventId={currentEvent.event_id}
               expenses={generalExpenses}
               onUpdate={loadData}
             />

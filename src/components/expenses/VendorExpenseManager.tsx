@@ -1,16 +1,17 @@
 import { useState } from 'react'
 import { expenseService, type VendorExpense } from '@/services/expenseService'
 import { Modal } from '@/components/ui/Modal'
+import { formatCurrency } from '@/lib/currency'
 
-type ExpenseStatus = 'pending' | 'paid' | 'cancelled'
+type ExpenseStatus = 'not_started' | 'in_progress' | 'completed' | 'cancelled'
 
 interface VendorExpenseManagerProps {
-  weddingId: string
+  eventId: string
   expenses: VendorExpense[]
   onUpdate: () => void
 }
 
-export function VendorExpenseManager({ weddingId, expenses, onUpdate }: VendorExpenseManagerProps) {
+export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpenseManagerProps) {
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [formData, setFormData] = useState<{
@@ -25,7 +26,7 @@ export function VendorExpenseManager({ weddingId, expenses, onUpdate }: VendorEx
     contact_person: '',
     contact_number: '',
     amount: '',
-    status: 'pending',
+    status: 'not_started',
     notes: '',
   })
   const [error, setError] = useState<string | null>(null)
@@ -37,7 +38,7 @@ export function VendorExpenseManager({ weddingId, expenses, onUpdate }: VendorEx
       contact_person: '',
       contact_number: '',
       amount: '',
-      status: 'pending',
+      status: 'not_started',
       notes: '',
     })
     setEditingId(null)
@@ -76,7 +77,7 @@ export function VendorExpenseManager({ weddingId, expenses, onUpdate }: VendorEx
         })
       } else {
         await expenseService.createVendorExpense({
-          wedding_id: weddingId,
+          event_id: eventId,
           ...formData,
           amount,
         })
@@ -113,9 +114,11 @@ export function VendorExpenseManager({ weddingId, expenses, onUpdate }: VendorEx
 
   const getStatusColor = (status: VendorExpense['status']) => {
     switch (status) {
-      case 'paid':
+      case 'completed':
         return 'bg-green-500/20 text-green-400'
-      case 'pending':
+      case 'in_progress':
+        return 'bg-blue-500/20 text-blue-400'
+      case 'not_started':
         return 'bg-yellow-500/20 text-yellow-400'
       case 'cancelled':
         return 'bg-gray-500/20 text-gray-400'
@@ -223,8 +226,9 @@ export function VendorExpenseManager({ weddingId, expenses, onUpdate }: VendorEx
               onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
               className="w-full px-4 py-3 bg-[#1a1f2e] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#e05d38] focus:border-transparent"
             >
-              <option value="pending">Pending</option>
-              <option value="paid">Paid</option>
+              <option value="not_started">Not Started</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
               <option value="cancelled">Cancelled</option>
             </select>
           </div>
@@ -308,7 +312,7 @@ export function VendorExpenseManager({ weddingId, expenses, onUpdate }: VendorEx
                     {expense.contact_number}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                    ${Number(expense.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    {formatCurrency(Number(expense.amount))}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <select
@@ -316,8 +320,9 @@ export function VendorExpenseManager({ weddingId, expenses, onUpdate }: VendorEx
                       onChange={(e) => handleStatusChange(expense.expense_id, e.target.value as any)}
                       className={`text-xs px-3 py-1 rounded-full border-0 font-medium ${getStatusColor(expense.status)}`}
                     >
-                      <option value="pending">Pending</option>
-                      <option value="paid">Paid</option>
+                      <option value="not_started">Not Started</option>
+                      <option value="in_progress">In Progress</option>
+                      <option value="completed">Completed</option>
                       <option value="cancelled">Cancelled</option>
                     </select>
                   </td>

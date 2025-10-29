@@ -1,13 +1,11 @@
 import type { ExpenseSummary } from '@/services/expenseService'
+import { formatCurrency } from '@/lib/currency'
 
 interface ExpenseSummaryCardProps {
   summary: ExpenseSummary
 }
 
 export function ExpenseSummaryCard({ summary }: ExpenseSummaryCardProps) {
-  const formatCurrency = (amount: number) => {
-    return `$${amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-  }
 
   const stats = [
     {
@@ -68,7 +66,7 @@ export function ExpenseSummaryCard({ summary }: ExpenseSummaryCardProps) {
           className={`${stat.bgColor} rounded-lg p-4 border ${stat.borderColor}`}
         >
           <p className="text-xs font-medium text-gray-400 mb-1">{stat.label}</p>
-          <p className={`text-2xl font-bold ${stat.color} mb-1`}>{stat.value}</p>
+          <p className={`text-lg font-bold ${stat.color} mb-1 break-all`}>{stat.value}</p>
           <p className="text-xs text-gray-500">{stat.subtext}</p>
         </div>
       ))}

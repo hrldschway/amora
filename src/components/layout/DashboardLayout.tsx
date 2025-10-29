@@ -1,6 +1,8 @@
-import { ReactNode } from 'react'
+import { ReactNode, useState, useRef, useEffect } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
+import { useEvent } from '@/contexts/EventContext'
+import { getEventTypeDisplayName } from '@/services/eventService'
 
 interface DashboardLayoutProps {
   children: ReactNode
@@ -10,6 +12,21 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const navigate = useNavigate()
   const location = useLocation()
   const { user, signOut } = useAuth()
+  const { currentEvent, userEvents, switchEvent, hasMultipleEvents } = useEvent()
+  const [showEventDropdown, setShowEventDropdown] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setShowEventDropdown(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
 
   const menuItems = [
     { 
@@ -64,8 +81,79 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             <svg className="w-6 h-6 text-[#e05d38]" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
             </svg>
-            Wedding Manager
+            amora
           </h1>
+          
+          {/* Event Switcher */}
+          {hasMultipleEvents && currentEvent && (
+            <div className="mt-4 relative" ref={dropdownRef}>
+              <button
+                onClick={() => setShowEventDropdown(!showEventDropdown)}
+                className="w-full flex items-center justify-between gap-2 px-3 py-2 bg-[#1a1f2e] border border-gray-700 rounded-lg hover:border-[#e05d38] transition-colors text-sm"
+              >
+                <div className="flex-1 text-left truncate">
+                  <div className="text-xs text-gray-500 mb-0.5">Current Event</div>
+                  <div className="text-white font-medium truncate">{currentEvent.event_name}</div>
+                </div>
+                <svg 
+                  className={`w-4 h-4 text-gray-400 transition-transform ${showEventDropdown ? 'rotate-180' : ''}`}
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+
+              {/* Dropdown Menu */}
+              {showEventDropdown && (
+                <div className="absolute z-50 w-full mt-2 bg-[#252b3b] border border-gray-700 rounded-lg shadow-xl max-h-64 overflow-y-auto">
+                  {userEvents.map((userEvent) => {
+                    const event = userEvent.events
+                    const isActive = currentEvent.event_id === event.event_id
+
+                    return (
+                      <button
+                        key={event.event_id}
+                        onClick={() => {
+                          if (!isActive) {
+                            switchEvent(event.event_id)
+                          }
+                          setShowEventDropdown(false)
+                        }}
+                        className={`w-full px-3 py-2 text-left hover:bg-[#2a303e] transition-colors border-b border-gray-700/50 last:border-b-0 ${
+                          isActive ? 'bg-[#2a303e]' : ''
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          {isActive && (
+                            <svg className="w-4 h-4 text-[#e05d38] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                            </svg>
+                          )}
+                          <div className="flex-1 min-w-0">
+                            <div className="text-white font-medium truncate text-sm">{event.event_name}</div>
+                            <div className="text-xs text-gray-500">{getEventTypeDisplayName(event.event_type)}</div>
+                          </div>
+                        </div>
+                      </button>
+                    )
+                  })}
+                  
+                  {/* View All Events Option */}
+                  <button
+                    onClick={() => {
+                      navigate('/events')
+                      setShowEventDropdown(false)
+                    }}
+                    className="w-full px-3 py-2 text-left hover:bg-[#2a303e] transition-colors text-[#e05d38] text-sm font-medium border-t border-gray-700"
+                  >
+                    View All Events →
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Navigation Menu */}

@@ -1,0 +1,99 @@
+// EXAMPLE: Updated useDashboard hook to use EventContext
+// This file shows how to migrate hooks to the new event-based architecture
+// Original file: src/hooks/useDashboard.ts
+
+import { useState, useEffect } from 'react'
+import { useEvent } from '@/contexts/EventContext'
+import { dashboardService, type DashboardStats } from '@/services/dashboardService'
+
+/**
+ * Hook to load dashboard statistics for the currently selected event
+ * 
+ * CHANGES FROM ORIGINAL:
+ * - Removed weddingId parameter (now comes from EventContext)
+ * - Added useEvent() hook to get currentEvent
+ * - Added null check for currentEvent before loading data
+ * - Dependency array now uses currentEvent instead of weddingId
+ */
+export function useDashboard() {
+  const { currentEvent } = useEvent()  // ← NEW: Get current event from context
+  
+  const [stats, setStats] = useState<DashboardStats>({
+    totalInvitations: 0,
+    confirmedRsvps: 0,
+    pendingRsvps: 0,
+    declinedRsvps: 0,
+    totalGuests: 0,
+    attendingGuests: 0,
+    notAttendingGuests: 0  // Added for completeness
+  })
+  const [recentRsvps, setRecentRsvps] = useState<any[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  const loadDashboardData = async () => {
+    // ← NEW: Check if event is selected
+    if (!currentEvent) {
+      setLoading(false)
+      return
+    }
+
+    try {
+      setLoading(true)
+      setError(null)
+
+      const [dashboardStats, recentRsvpsData] = await Promise.all([
+        // ← CHANGED: Use event_id instead of wedding_id
+        dashboardService.getDashboardStats(currentEvent.event_id),
+        dashboardService.getRecentRsvps(10, currentEvent.event_id)
+      ])
+
+      setStats(dashboardStats)
+      setRecentRsvps(recentRsvpsData)
+    } catch (err) {
+      setError('Failed to load dashboard data')
+      console.error('Dashboard error:', err)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    loadDashboardData()
+  }, [currentEvent])  // ← CHANGED: Depend on currentEvent instead of weddingId
+
+  return {
+    stats,
+    recentRsvps,
+    loading,
+    error,
+    refresh: loadDashboardData,
+    eventId: currentEvent?.event_id,  // ← NEW: Expose event_id if needed
+    eventName: currentEvent?.event_name  // ← NEW: Expose event name
+  }
+}
+
+/**
+ * MIGRATION NOTES:
+ * 
+ * 1. Remove weddingId parameter - no longer needed
+ * 2. Import and use useEvent() hook
+ * 3. Add null check for currentEvent before data loading
+ * 4. Replace all weddingId references with currentEvent.event_id
+ * 5. Update dependency array to use currentEvent
+ * 6. Optionally expose event details in return value
+ * 
+ * COMPONENT USAGE:
+ * 
+ * Before:
+ * const { stats, loading } = useDashboard(weddingId)
+ * 
+ * After:
+ * const { stats, loading, eventName } = useDashboard()
+ * 
+ * BENEFITS:
+ * - No need to track weddingId in component state
+ * - Automatically updates when user switches events
+ * - Simpler component code
+ * - Event context handles loading state
+ */

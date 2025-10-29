@@ -9,7 +9,7 @@ export type GeneralExpense = Database['public']['Tables']['general_expenses']['R
 export type GeneralExpenseInsert = Database['public']['Tables']['general_expenses']['Insert']
 export type GeneralExpenseUpdate = Database['public']['Tables']['general_expenses']['Update']
 
-export type ExpenseStatus = 'pending' | 'paid' | 'cancelled'
+export type ExpenseStatus = 'not_started' | 'in_progress' | 'completed' | 'cancelled'
 
 export interface ExpenseSummary {
   totalVendorExpenses: number
@@ -25,11 +25,11 @@ export interface ExpenseSummary {
 class ExpenseService {
   // ============ Vendor Expenses ============
   
-  async getVendorExpenses(weddingId: string): Promise<VendorExpense[]> {
+  async getVendorExpenses(eventId: string): Promise<VendorExpense[]> {
     const { data, error } = await supabase
       .from('vendor_expenses')
       .select('*')
-      .eq('wedding_id', weddingId)
+      .eq('event_id', eventId)
       .order('created_at', { ascending: false })
 
     if (error) throw error
@@ -91,11 +91,11 @@ class ExpenseService {
 
   // ============ General Expenses ============
   
-  async getGeneralExpenses(weddingId: string): Promise<GeneralExpense[]> {
+  async getGeneralExpenses(eventId: string): Promise<GeneralExpense[]> {
     const { data, error } = await supabase
       .from('general_expenses')
       .select('*')
-      .eq('wedding_id', weddingId)
+      .eq('event_id', eventId)
       .order('created_at', { ascending: false })
 
     if (error) throw error
@@ -150,21 +150,21 @@ class ExpenseService {
 
   // ============ Summary & Analytics ============
   
-  async getExpenseSummary(weddingId: string): Promise<ExpenseSummary> {
+  async getExpenseSummary(eventId: string): Promise<ExpenseSummary> {
     const [vendorExpenses, generalExpenses] = await Promise.all([
-      this.getVendorExpenses(weddingId),
-      this.getGeneralExpenses(weddingId),
+      this.getVendorExpenses(eventId),
+      this.getGeneralExpenses(eventId),
     ])
 
     const totalVendorExpenses = vendorExpenses.reduce((sum, exp) => sum + Number(exp.amount), 0)
     const totalGeneralExpenses = generalExpenses.reduce((sum, exp) => sum + Number(exp.amount), 0)
 
     const paidAmount = vendorExpenses
-      .filter(exp => exp.status === 'paid')
+      .filter(exp => exp.status === 'completed')
       .reduce((sum, exp) => sum + Number(exp.amount), 0)
 
     const pendingAmount = vendorExpenses
-      .filter(exp => exp.status === 'pending')
+      .filter(exp => exp.status === 'not_started' || exp.status === 'in_progress')
       .reduce((sum, exp) => sum + Number(exp.amount), 0)
 
     const cancelledAmount = vendorExpenses
@@ -185,21 +185,21 @@ class ExpenseService {
 
   // Real-time subscription for vendor expenses
   subscribeToVendorExpenses(
-    weddingId: string,
+    eventId: string,
     callback: (expenses: VendorExpense[]) => void
   ) {
     const subscription = supabase
-      .channel(`vendor_expenses:${weddingId}`)
+      .channel(`vendor_expenses:${eventId}`)
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
           table: 'vendor_expenses',
-          filter: `wedding_id=eq.${weddingId}`,
+          filter: `event_id=eq.${eventId}`,
         },
         () => {
-          this.getVendorExpenses(weddingId).then(callback)
+          this.getVendorExpenses(eventId).then(callback)
         }
       )
       .subscribe()
@@ -211,21 +211,21 @@ class ExpenseService {
 
   // Real-time subscription for general expenses
   subscribeToGeneralExpenses(
-    weddingId: string,
+    eventId: string,
     callback: (expenses: GeneralExpense[]) => void
   ) {
     const subscription = supabase
-      .channel(`general_expenses:${weddingId}`)
+      .channel(`general_expenses:${eventId}`)
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
           table: 'general_expenses',
-          filter: `wedding_id=eq.${weddingId}`,
+          filter: `event_id=eq.${eventId}`,
         },
         () => {
-          this.getGeneralExpenses(weddingId).then(callback)
+          this.getGeneralExpenses(eventId).then(callback)
         }
       )
       .subscribe()

@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { expenseService, type GeneralExpense } from '@/services/expenseService'
 import { Modal } from '@/components/ui/Modal'
+import { formatCurrency } from '@/lib/currency'
 
 interface GeneralExpenseManagerProps {
-  weddingId: string
+  eventId: string
   expenses: GeneralExpense[]
   onUpdate: () => void
 }
 
-export function GeneralExpenseManager({ weddingId, expenses, onUpdate }: GeneralExpenseManagerProps) {
+export function GeneralExpenseManager({ eventId, expenses, onUpdate }: GeneralExpenseManagerProps) {
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
@@ -58,7 +59,7 @@ export function GeneralExpenseManager({ weddingId, expenses, onUpdate }: General
         })
       } else {
         await expenseService.createGeneralExpense({
-          wedding_id: weddingId,
+          event_id: eventId,
           ...formData,
           amount,
         })
@@ -210,7 +211,7 @@ export function GeneralExpenseManager({ weddingId, expenses, onUpdate }: General
                     <div className="text-sm font-medium text-white">{expense.title}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
-                    ${Number(expense.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    {formatCurrency(Number(expense.amount))}
                   </td>
                   <td className="px-6 py-4 text-sm text-gray-400">
                     <div className="max-w-xs truncate">{expense.notes || '-'}</div>
