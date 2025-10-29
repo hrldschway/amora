@@ -9,6 +9,73 @@ export type Json =
 export interface Database {
   public: {
     Tables: {
+      vendor_expenses: {
+        Row: {
+          expense_id: string
+          wedding_id: string
+          title: string
+          contact_person: string
+          contact_number: string
+          amount: number
+          status: 'pending' | 'paid' | 'cancelled'
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          expense_id?: string
+          wedding_id: string
+          title: string
+          contact_person: string
+          contact_number: string
+          amount: number
+          status?: 'pending' | 'paid' | 'cancelled'
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          expense_id?: string
+          wedding_id?: string
+          title?: string
+          contact_person?: string
+          contact_number?: string
+          amount?: number
+          status?: 'pending' | 'paid' | 'cancelled'
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
+      general_expenses: {
+        Row: {
+          expense_id: string
+          wedding_id: string
+          title: string
+          amount: number
+          notes: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          expense_id?: string
+          wedding_id: string
+          title: string
+          amount: number
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          expense_id?: string
+          wedding_id?: string
+          title?: string
+          amount?: number
+          notes?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+      }
       weddings: {
         Row: {
           wedding_id: string

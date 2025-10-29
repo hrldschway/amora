@@ -7,6 +7,7 @@ import { Dashboard } from './pages/Dashboard'
 import { InvitationPage } from './components/invitation/InvitationPage'
 import { GuestManagementPage } from './components/guest-management/GuestManagementPage'
 import { ReportingPage } from './components/reporting/ReportingPage'
+import { ExpenseTrackerPage } from './pages/ExpenseTrackerPage'
 
 function App() {
   return (
@@ -33,6 +34,14 @@ function App() {
               element={
                 <ProtectedRoute>
                   <GuestManagementPage />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/expenses" 
+              element={
+                <ProtectedRoute>
+                  <ExpenseTrackerPage />
                 </ProtectedRoute>
               } 
             />
