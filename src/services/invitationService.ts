@@ -23,7 +23,7 @@ export const invitationService = {
         .from('families')
         .select(`
           *,
-          wedding:weddings(*)
+          event:events(*)
         `)
         .eq('invitation_token', token)
         .single()
@@ -53,7 +53,7 @@ export const invitationService = {
         .single()
 
       return {
-        wedding: (family as any).wedding,
+        wedding: (family as any).event, // Now returns event data instead of wedding
         family: family,
         guests: guests || [],
         maxGuests: (family as any).seats_allocated || guests?.length || 0,
@@ -160,23 +160,23 @@ export const invitationService = {
           .from('families')
           .select(`
             *,
-            wedding:weddings(*)
+            event:events(*)
           `)
           .eq('family_id', familyId)
           .single()
 
-        if (familyData && (familyData as any).primary_contact_email && (familyData as any).wedding) {
-          const wedding = (familyData as any).wedding
+        if (familyData && (familyData as any).primary_contact_email && (familyData as any).event) {
+          const event = (familyData as any).event
           
           await EmailService.sendRsvpConfirmationEmail(
             (familyData as any).primary_contact_email,
             {
               familyName: (familyData as any).family_name,
-              coupleName: wedding.couple_name,
+              coupleName: event.event_name, // Use event_name instead of couple_name
               totalAttending: rsvpData.attending_count,
-              weddingDate: format(new Date(wedding.wedding_date), 'MMMM d, yyyy'),
-              venueName: wedding.venue_name || 'Our Wedding Venue',
-              venueAddress: wedding.venue_address
+              weddingDate: format(new Date(event.event_date), 'MMMM d, yyyy'),
+              venueName: event.venue_name || 'Our Event Venue',
+              venueAddress: event.venue_address
             }
           )
         }

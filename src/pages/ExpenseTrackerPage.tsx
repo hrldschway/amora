@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { useEvent } from '@/contexts/EventContext'
 import { expenseService, type VendorExpense, type GeneralExpense, type ExpenseSummary } from '@/services/expenseService'
 import { VendorExpenseManager } from '@/components/expenses/VendorExpenseManager'
@@ -8,10 +9,11 @@ import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { DashboardLayout } from '@/components/layout/DashboardLayout'
 
 export function ExpenseTrackerPage() {
+  const navigate = useNavigate()
   const { currentEvent, loading: eventLoading } = useEvent()
   const [activeTab, setActiveTab] = useState<'vendor' | 'general'>('vendor')
-  const [vendorExpenses, setVendorExpenses] = useState<VendorExpense[]>([])
-  const [generalExpenses, setGeneralExpenses] = useState<GeneralExpense[]>([])
+  const [vendorExpenses, setVendorExpenses] = useState<(VendorExpense & { balance: number })[]>([])
+  const [generalExpenses, setGeneralExpenses] = useState<(GeneralExpense & { balance: number })[]>([])
   const [summary, setSummary] = useState<ExpenseSummary | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -33,8 +35,8 @@ export function ExpenseTrackerPage() {
       setError(null)
 
       const [vendor, general, summaryData] = await Promise.all([
-        expenseService.getVendorExpenses(currentEvent.event_id),
-        expenseService.getGeneralExpenses(currentEvent.event_id),
+        expenseService.getVendorExpensesWithBalance(currentEvent.event_id),
+        expenseService.getGeneralExpensesWithBalance(currentEvent.event_id),
         expenseService.getExpenseSummary(currentEvent.event_id),
       ])
 
@@ -134,12 +136,14 @@ export function ExpenseTrackerPage() {
               eventId={currentEvent.event_id}
               expenses={vendorExpenses}
               onUpdate={loadData}
+              onViewDetails={(expenseId) => navigate(`/expenses/vendor/${expenseId}`)}
             />
           ) : (
             <GeneralExpenseManager
               eventId={currentEvent.event_id}
               expenses={generalExpenses}
               onUpdate={loadData}
+              onViewDetails={(expenseId) => navigate(`/expenses/general/${expenseId}`)}
             />
           )}
         </div>

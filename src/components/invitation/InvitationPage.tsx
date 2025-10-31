@@ -115,8 +115,16 @@ export function InvitationPage() {
     )
   }
 
-  const { wedding, guests, currentRsvp } = invitation
+  const { guests, currentRsvp } = invitation
   const hasResponded = !!currentRsvp
+
+  // Static wedding details
+  const staticWeddingDetails = {
+    coupleName: 'John & Jane',
+    weddingDate: new Date('2025-12-15'),
+    venueName: 'Citysate Asturias Hotel Palawan',
+    venueAddress: 'South Highway, Brgy. Tiniguiban, Puerto Princesa City'
+  }
 
   // Sample sponsors data (in real app, this would come from the database)
   const primarySponsorsData = {
@@ -371,7 +379,7 @@ export function InvitationPage() {
                   
                   {/* Couple Names */}
                   <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-stone-800 mb-8 sm:mb-10 md:mb-12 tracking-wide leading-tight px-2">
-                    {wedding.couple_name.split('&').map((name: string, i: number) => (
+                    {staticWeddingDetails.coupleName.split('&').map((name: string, i: number) => (
                       <div key={i}>
                         {name.trim()}
                         {i === 0 && <span className="text-2xl sm:text-3xl mx-2 sm:mx-4">&</span>}
@@ -381,16 +389,16 @@ export function InvitationPage() {
                   
                   {/* Date and Time */}
                   <p className="text-base sm:text-lg text-stone-700 mb-2 italic tracking-wide px-2" style={{ fontFamily: 'Georgia, serif' }}>
-                    {format(new Date(wedding.wedding_date), 'EEEE, MMMM do')} at 3pm
+                    {format(staticWeddingDetails.weddingDate, 'EEEE, MMMM do')} at 3pm
                   </p>
                   
                   {/* Venue */}
                   <div className="mt-6 sm:mt-8 mb-6 sm:mb-8 px-2">
                     <p className="text-sm sm:text-base text-stone-700 font-medium tracking-wide">
-                      Citysate Asturias Hotel Palawan
+                      {staticWeddingDetails.venueName}
                     </p>
                     <p className="text-xs sm:text-sm text-stone-600 mt-1">
-                      South Highway, Brgy. Tiniguiban, Puerto Princesa City
+                      {staticWeddingDetails.venueAddress}
                     </p>
                     <p className="text-xs sm:text-sm text-stone-500 mt-2 italic" style={{ fontFamily: 'Georgia, serif' }}>
                       Ceremony & Reception at the same venue

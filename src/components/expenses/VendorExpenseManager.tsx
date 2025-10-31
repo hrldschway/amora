@@ -7,26 +7,27 @@ type ExpenseStatus = 'not_started' | 'in_progress' | 'completed' | 'cancelled'
 
 interface VendorExpenseManagerProps {
   eventId: string
-  expenses: VendorExpense[]
+  expenses: (VendorExpense & { balance: number })[]
   onUpdate: () => void
+  onViewDetails?: (expenseId: string) => void
 }
 
-export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpenseManagerProps) {
+export function VendorExpenseManager({ eventId, expenses, onUpdate, onViewDetails }: VendorExpenseManagerProps) {
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [formData, setFormData] = useState<{
     title: string
+    company: string
     contact_person: string
     contact_number: string
     amount: string
-    status: ExpenseStatus
     notes: string
   }>({
     title: '',
+    company: '',
     contact_person: '',
     contact_number: '',
     amount: '',
-    status: 'not_started',
     notes: '',
   })
   const [error, setError] = useState<string | null>(null)
@@ -35,10 +36,10 @@ export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpe
   const resetForm = () => {
     setFormData({
       title: '',
+      company: '',
       contact_person: '',
       contact_number: '',
       amount: '',
-      status: 'not_started',
       notes: '',
     })
     setEditingId(null)
@@ -49,10 +50,10 @@ export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpe
   const handleEdit = (expense: VendorExpense) => {
     setFormData({
       title: expense.title,
+      company: expense.company || '',
       contact_person: expense.contact_person,
       contact_number: expense.contact_number,
       amount: expense.amount.toString(),
-      status: expense.status,
       notes: expense.notes || '',
     })
     setEditingId(expense.expense_id)
@@ -100,15 +101,6 @@ export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpe
       onUpdate()
     } catch (err: any) {
       setError(err.message || 'Failed to delete expense')
-    }
-  }
-
-  const handleStatusChange = async (expenseId: string, status: VendorExpense['status']) => {
-    try {
-      await expenseService.updateVendorExpenseStatus(expenseId, status)
-      onUpdate()
-    } catch (err: any) {
-      setError(err.message || 'Failed to update status')
     }
   }
 
@@ -175,6 +167,19 @@ export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpe
             
             <div>
               <label className="block text-sm font-medium text-gray-300 mb-2">
+                Company (Optional)
+              </label>
+              <input
+                type="text"
+                value={formData.company}
+                onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                placeholder="Company name"
+                className="w-full px-4 py-3 bg-[#1a1f2e] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#e05d38] focus:border-transparent"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">
                 Contact Person
               </label>
               <input
@@ -215,22 +220,6 @@ export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpe
                 className="w-full px-4 py-3 bg-[#1a1f2e] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#e05d38] focus:border-transparent"
               />
             </div>
-          </div>
-
-          <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-300 mb-2">
-              Status
-            </label>
-            <select
-              value={formData.status}
-              onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-              className="w-full px-4 py-3 bg-[#1a1f2e] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-[#e05d38] focus:border-transparent"
-            >
-              <option value="not_started">Not Started</option>
-              <option value="in_progress">In Progress</option>
-              <option value="completed">Completed</option>
-              <option value="cancelled">Cancelled</option>
-            </select>
           </div>
 
           <div className="mb-6">
@@ -280,13 +269,16 @@ export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpe
                   Title
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  Contact Person
+                  Company
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
-                  Contact Number
+                  Contact
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                   Amount
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                  Balance
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
                   Status
@@ -306,39 +298,59 @@ export function VendorExpenseManager({ eventId, expenses, onUpdate }: VendorExpe
                     )}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
-                    {expense.contact_person}
+                    {(expense as any).company || '-'}
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-400">
-                    {expense.contact_number}
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <div className="text-sm font-medium text-white">{expense.contact_person}</div>
+                    <div className="text-sm text-gray-400">{expense.contact_number}</div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
                     {formatCurrency(Number(expense.amount))}
                   </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
+                    {formatCurrency(expense.balance)}
+                  </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <select
-                      value={expense.status}
-                      onChange={(e) => handleStatusChange(expense.expense_id, e.target.value as any)}
-                      className={`text-xs px-3 py-1 rounded-full border-0 font-medium ${getStatusColor(expense.status)}`}
-                    >
-                      <option value="not_started">Not Started</option>
-                      <option value="in_progress">In Progress</option>
-                      <option value="completed">Completed</option>
-                      <option value="cancelled">Cancelled</option>
-                    </select>
+                    <span className={`text-xs px-3 py-1 rounded-full font-medium ${getStatusColor(expense.status)}`}>
+                      {expense.status === 'not_started' && 'Not Started'}
+                      {expense.status === 'in_progress' && 'In Progress'}
+                      {expense.status === 'completed' && 'Completed'}
+                      {expense.status === 'cancelled' && 'Cancelled'}
+                    </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm">
-                    <button
-                      onClick={() => handleEdit(expense)}
-                      className="text-[#e05d38] hover:text-[#c94d2a] mr-3 transition-colors"
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => handleDelete(expense.expense_id)}
-                      className="text-red-400 hover:text-red-300 transition-colors"
-                    >
-                      Delete
-                    </button>
+                    <div className="flex items-center space-x-2">
+                      {onViewDetails && (
+                        <button
+                          onClick={() => onViewDetails(expense.expense_id)}
+                          className="p-1.5 text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 rounded transition-colors"
+                          title="View Details"
+                        >
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                          </svg>
+                        </button>
+                      )}
+                      <button
+                        onClick={() => handleEdit(expense)}
+                        className="p-1.5 text-[#e05d38] hover:text-[#c94d2a] hover:bg-[#e05d38]/10 rounded transition-colors"
+                        title="Edit"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                      </button>
+                      <button
+                        onClick={() => handleDelete(expense.expense_id)}
+                        className="p-1.5 text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded transition-colors"
+                        title="Delete"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}

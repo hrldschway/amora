@@ -9,7 +9,10 @@ import { InvitationPage } from './components/invitation/InvitationPage'
 import { GuestManagementPage } from './components/guest-management/GuestManagementPage'
 import { ReportingPage } from './components/reporting/ReportingPage'
 import { ExpenseTrackerPage } from './pages/ExpenseTrackerPage'
+import { VendorExpenseDetailsPage } from './pages/VendorExpenseDetailsPage'
+import { GeneralExpenseDetailsPage } from './pages/GeneralExpenseDetailsPage'
 import { EventsPage } from './pages/EventsPage'
+import { DashboardLayout } from './components/layout/DashboardLayout'
 
 function App() {
   return (
@@ -44,7 +47,9 @@ function App() {
                 path="/manage-guests" 
                 element={
                   <ProtectedRoute>
-                    <GuestManagementPage />
+                    <DashboardLayout>
+                      <GuestManagementPage />
+                    </DashboardLayout>
                   </ProtectedRoute>
                 } 
               />
@@ -53,6 +58,22 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <ExpenseTrackerPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/expenses/vendor/:expenseId" 
+                element={
+                  <ProtectedRoute>
+                    <VendorExpenseDetailsPage />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/expenses/general/:expenseId" 
+                element={
+                  <ProtectedRoute>
+                    <GeneralExpenseDetailsPage />
                   </ProtectedRoute>
                 } 
               />

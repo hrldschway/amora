@@ -9,6 +9,21 @@ export type GeneralExpense = Database['public']['Tables']['general_expenses']['R
 export type GeneralExpenseInsert = Database['public']['Tables']['general_expenses']['Insert']
 export type GeneralExpenseUpdate = Database['public']['Tables']['general_expenses']['Update']
 
+export type ExpensePayment = {
+  payment_id: string
+  expense_id: string
+  expense_type: 'vendor' | 'general'
+  amount: number
+  payment_date: string
+  payment_method: 'cash' | 'credit_card' | 'debit_card' | 'bank_transfer' | 'check' | 'upi' | 'other'
+  notes: string | null
+  created_at: string
+  updated_at: string
+}
+
+export type ExpensePaymentInsert = Omit<ExpensePayment, 'payment_id' | 'created_at' | 'updated_at'>
+export type ExpensePaymentUpdate = Partial<ExpensePaymentInsert>
+
 export type ExpenseStatus = 'not_started' | 'in_progress' | 'completed' | 'cancelled'
 
 export interface ExpenseSummary {
@@ -34,6 +49,21 @@ class ExpenseService {
 
     if (error) throw error
     return data || []
+  }
+
+  async getVendorExpensesWithBalance(eventId: string): Promise<(VendorExpense & { balance: number })[]> {
+    const expenses = await this.getVendorExpenses(eventId)
+    
+    // Get payment summaries for all expenses
+    const expensesWithBalance = await Promise.all(
+      expenses.map(async (expense) => {
+        const { totalPaid } = await this.getPaymentSummary(expense.expense_id, 'vendor')
+        const balance = Number(expense.amount) - totalPaid
+        return { ...expense, balance }
+      })
+    )
+
+    return expensesWithBalance
   }
 
   async getVendorExpenseById(expenseId: string): Promise<VendorExpense | null> {
@@ -86,7 +116,7 @@ class ExpenseService {
     expenseId: string,
     status: ExpenseStatus
   ): Promise<VendorExpense> {
-    return this.updateVendorExpense(expenseId, { status })
+    return this.updateVendorExpense(expenseId, { status: status as any })
   }
 
   // ============ General Expenses ============
@@ -100,6 +130,21 @@ class ExpenseService {
 
     if (error) throw error
     return data || []
+  }
+
+  async getGeneralExpensesWithBalance(eventId: string): Promise<(GeneralExpense & { balance: number })[]> {
+    const expenses = await this.getGeneralExpenses(eventId)
+    
+    // Get payment summaries for all expenses
+    const expensesWithBalance = await Promise.all(
+      expenses.map(async (expense) => {
+        const { totalPaid } = await this.getPaymentSummary(expense.expense_id, 'general')
+        const balance = Number(expense.amount) - totalPaid
+        return { ...expense, balance }
+      })
+    )
+
+    return expensesWithBalance
   }
 
   async getGeneralExpenseById(expenseId: string): Promise<GeneralExpense | null> {
@@ -159,24 +204,43 @@ class ExpenseService {
     const totalVendorExpenses = vendorExpenses.reduce((sum, exp) => sum + Number(exp.amount), 0)
     const totalGeneralExpenses = generalExpenses.reduce((sum, exp) => sum + Number(exp.amount), 0)
 
-    const paidAmount = vendorExpenses
-      .filter(exp => exp.status === 'completed')
-      .reduce((sum, exp) => sum + Number(exp.amount), 0)
+    // Calculate total payments made (vendor + general)
+    let totalPaidAmount = 0
+    let totalBalance = 0
+    
+    // Calculate vendor expense payments and balances
+    for (const expense of vendorExpenses) {
+      if (expense.status !== 'cancelled') {
+        const { totalPaid } = await this.getPaymentSummary(expense.expense_id, 'vendor')
+        totalPaidAmount += totalPaid
+        totalBalance += Number(expense.amount) - totalPaid
+      }
+    }
+    
+    // Calculate general expense payments and balances
+    for (const expense of generalExpenses) {
+      const status = (expense as any).status
+      if (status !== 'cancelled') {
+        const { totalPaid } = await this.getPaymentSummary(expense.expense_id, 'general')
+        totalPaidAmount += totalPaid
+        totalBalance += Number(expense.amount) - totalPaid
+      }
+    }
 
-    const pendingAmount = vendorExpenses
-      .filter(exp => exp.status === 'not_started' || exp.status === 'in_progress')
-      .reduce((sum, exp) => sum + Number(exp.amount), 0)
-
-    const cancelledAmount = vendorExpenses
-      .filter(exp => exp.status === 'cancelled')
-      .reduce((sum, exp) => sum + Number(exp.amount), 0)
+    const cancelledAmount = 
+      vendorExpenses
+        .filter(exp => exp.status === 'cancelled')
+        .reduce((sum, exp) => sum + Number(exp.amount), 0) +
+      generalExpenses
+        .filter(exp => (exp as any).status === 'cancelled')
+        .reduce((sum, exp) => sum + Number(exp.amount), 0)
 
     return {
       totalVendorExpenses,
       totalGeneralExpenses,
       totalExpenses: totalVendorExpenses + totalGeneralExpenses,
-      paidAmount,
-      pendingAmount,
+      paidAmount: totalPaidAmount,
+      pendingAmount: totalBalance,
       cancelledAmount,
       vendorCount: vendorExpenses.length,
       generalCount: generalExpenses.length,
@@ -234,6 +298,97 @@ class ExpenseService {
       subscription.unsubscribe()
     }
   }
+
+  // ============ Expense Payments ============
+  
+  async getPaymentsByExpense(
+    expenseId: string,
+    expenseType: 'vendor' | 'general'
+  ): Promise<ExpensePayment[]> {
+    const { data, error } = await supabase
+      .from('expense_payments' as any)
+      .select('*')
+      .eq('expense_id', expenseId)
+      .eq('expense_type', expenseType)
+      .order('payment_date', { ascending: false })
+
+    if (error) throw error
+    return (data || []) as unknown as ExpensePayment[]
+  }
+
+  async createPayment(payment: ExpensePaymentInsert): Promise<ExpensePayment> {
+    const { data, error } = await supabase
+      .from('expense_payments' as any)
+      .insert(payment)
+      .select()
+      .single()
+
+    if (error) throw error
+    return data as unknown as ExpensePayment
+  }
+
+  async updatePayment(
+    paymentId: string,
+    payment: ExpensePaymentUpdate
+  ): Promise<ExpensePayment> {
+    const { data, error } = await supabase
+      .from('expense_payments' as any)
+      .update(payment)
+      .eq('payment_id', paymentId)
+      .select()
+      .single()
+
+    if (error) throw error
+    return data as unknown as ExpensePayment
+  }
+
+  async deletePayment(paymentId: string): Promise<void> {
+    const { error } = await supabase
+      .from('expense_payments' as any)
+      .delete()
+      .eq('payment_id', paymentId)
+
+    if (error) throw error
+  }
+
+  async getPaymentSummary(
+    expenseId: string,
+    expenseType: 'vendor' | 'general'
+  ): Promise<{ totalPaid: number; paymentCount: number }> {
+    const payments = await this.getPaymentsByExpense(expenseId, expenseType)
+    
+    const totalPaid = payments.reduce((sum, payment) => sum + Number(payment.amount), 0)
+    const paymentCount = payments.length
+
+    return { totalPaid, paymentCount }
+  }
+
+  subscribeToPayments(
+    expenseId: string,
+    expenseType: 'vendor' | 'general',
+    callback: (payments: ExpensePayment[]) => void
+  ) {
+    const subscription = supabase
+      .channel(`expense_payments:${expenseId}`)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'expense_payments',
+          filter: `expense_id=eq.${expenseId}`,
+        },
+        () => {
+          this.getPaymentsByExpense(expenseId, expenseType).then(callback)
+        }
+      )
+      .subscribe()
+
+    return () => {
+      subscription.unsubscribe()
+    }
+  }
 }
 
 export const expenseService = new ExpenseService()
+
