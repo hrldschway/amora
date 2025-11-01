@@ -10,22 +10,22 @@ export interface DashboardStats {
 }
 
 export const dashboardService = {
-  async getDashboardStats(weddingId?: string): Promise<DashboardStats> {
+  async getDashboardStats(eventId?: string): Promise<DashboardStats> {
     try {
       // Get total families (invitations)
       let familiesQuery = supabase.from('families').select('family_id', { count: 'exact' })
-      if (weddingId) {
-        familiesQuery = familiesQuery.eq('wedding_id', weddingId)
+      if (eventId) {
+        familiesQuery = familiesQuery.eq('event_id', eventId)
       }
       const { count: totalInvitations } = await familiesQuery
 
       // Get RSVP statistics
       let rsvpsQuery = supabase
         .from('rsvps')
-        .select('rsvp_id, total_attending, families!inner(wedding_id)', { count: 'exact' })
+        .select('rsvp_id, total_attending, families!inner(event_id)', { count: 'exact' })
       
-      if (weddingId) {
-        rsvpsQuery = rsvpsQuery.eq('families.wedding_id', weddingId)
+      if (eventId) {
+        rsvpsQuery = rsvpsQuery.eq('families.event_id', eventId)
       }
       
       const { data: rsvps, count: confirmedRsvps } = await rsvpsQuery
@@ -42,10 +42,10 @@ export const dashboardService = {
       // Get total guests capacity
       let guestsQuery = supabase
         .from('families')
-        .select('seats_allocated, wedding_id')
+        .select('seats_allocated, event_id')
       
-      if (weddingId) {
-        guestsQuery = guestsQuery.eq('wedding_id', weddingId)
+      if (eventId) {
+        guestsQuery = guestsQuery.eq('event_id', eventId)
       }
       
       const { data: families } = await guestsQuery
@@ -72,7 +72,7 @@ export const dashboardService = {
     }
   },
 
-  async getRecentRsvps(limit = 10, weddingId?: string) {
+  async getRecentRsvps(limit = 10, eventId?: string) {
     try {
       let query = supabase
         .from('rsvps')
@@ -83,14 +83,14 @@ export const dashboardService = {
           additional_comments,
           families!inner(
             family_name,
-            wedding_id
+            event_id
           )
         `)
         .order('submitted_at', { ascending: false })
         .limit(limit)
 
-      if (weddingId) {
-        query = query.eq('families.wedding_id', weddingId)
+      if (eventId) {
+        query = query.eq('families.event_id', eventId)
       }
 
       const { data, error } = await query
