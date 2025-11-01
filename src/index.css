@@ -79,4 +79,45 @@
   .animate-float-delayed {
     animation: float-delayed 8s ease-in-out infinite 2s;
   }
+
+  /* Hide scrollbar for invitation slides */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Custom slider styling */
+  input[type="range"].slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  input[type="range"].slider::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  input[type="range"].slider::-webkit-slider-track {
+    height: 4px;
+    border-radius: 2px;
+  }
+
+  input[type="range"].slider::-moz-range-track {
+    height: 4px;
+    border-radius: 2px;
+  }
 }
