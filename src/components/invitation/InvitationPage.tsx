@@ -15,8 +15,12 @@ export function InvitationPage() {
   const [showRsvpForm, setShowRsvpForm] = useState(false)
   const [touchStart, setTouchStart] = useState<number | null>(null)
   const [touchEnd, setTouchEnd] = useState<number | null>(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [volume, setVolume] = useState(0.5)
+  const [showVolumeSlider, setShowVolumeSlider] = useState(false)
+  const [audio] = useState(() => new Audio('/WhenGodMadeYou.mp3'))
 
-  const totalSlides = 5
+  const totalSlides = 6
   const minSwipeDistance = 50 // Minimum distance for a swipe
 
   useEffect(() => {
@@ -24,6 +28,41 @@ export function InvitationPage() {
       loadInvitation()
     }
   }, [token])
+
+  // Audio setup effect (runs only once)
+  useEffect(() => {
+    audio.loop = true
+    audio.volume = volume
+
+    // Cleanup on unmount
+    return () => {
+      audio.pause()
+      audio.currentTime = 0
+    }
+  }, [audio])
+
+  // Volume change effect (doesn't restart audio)
+  useEffect(() => {
+    audio.volume = volume
+  }, [audio, volume])
+
+  const toggleAudio = () => {
+    if (isPlaying) {
+      audio.pause()
+      setIsPlaying(false)
+    } else {
+      audio.play().catch(err => {
+        console.error('Error playing audio:', err)
+      })
+      setIsPlaying(true)
+    }
+  }
+
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newVolume = parseFloat(e.target.value)
+    setVolume(newVolume)
+    audio.volume = newVolume
+  }
 
   const loadInvitation = async () => {
     try {
@@ -120,10 +159,10 @@ export function InvitationPage() {
 
   // Static wedding details
   const staticWeddingDetails = {
-    coupleName: 'John & Jane',
-    weddingDate: new Date('2025-12-15'),
+    coupleName: 'Herald Jude & Amor',
+    weddingDate: new Date('2025-12-20'),
     venueName: 'Citysate Asturias Hotel Palawan',
-    venueAddress: 'South Highway, Brgy. Tiniguiban, Puerto Princesa City'
+    venueAddress: 'South National Highway, Brgy. Tiniguiban, Puerto Princesa City'
   }
 
   // Sample sponsors data (in real app, this would come from the database)
@@ -173,17 +212,62 @@ export function InvitationPage() {
   }
 
   return (
-    <div 
-      className="h-screen overflow-hidden relative flex items-center justify-center bg-cover bg-center bg-no-repeat"
-      style={{ backgroundImage: 'url(/bg-1.png)' }}
-    >
-      {/* Overlay for better text readability */}
-      <div className="absolute inset-0 bg-white/20 z-0"></div>
+    <div className="h-screen overflow-hidden relative flex items-center justify-center bg-[#1a1f2e]">
+      {/* Invitation Container - 50% width on desktop */}
+      <div 
+        className="h-full w-full lg:w-1/2 relative bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: 'url(/bg-2.jpg)' }}
+      >
+        {/* Overlay for better text readability */}
+        <div className="absolute inset-0 bg-white/20 z-0"></div>
+
+        {/* Music Control with Volume Slider */}
+        <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
+          {/* Volume Slider */}
+          {showVolumeSlider && (
+            <div className="flex items-center gap-2 bg-[#1a1f2e]/90 backdrop-blur-sm rounded-full px-4 py-2 shadow-lg">
+              <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clipRule="evenodd" />
+              </svg>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value={volume}
+                onChange={handleVolumeChange}
+                className="w-24 h-1 bg-white/30 rounded-lg appearance-none cursor-pointer slider"
+                style={{
+                  background: `linear-gradient(to right, white ${volume * 100}%, rgba(255,255,255,0.3) ${volume * 100}%)`
+                }}
+              />
+            </div>
+          )}
+          
+          {/* Play/Pause Button */}
+          <button
+            onClick={toggleAudio}
+            onMouseEnter={() => setShowVolumeSlider(true)}
+            onMouseLeave={() => setShowVolumeSlider(false)}
+            className="bg-[#1a1f2e]/90 backdrop-blur-sm hover:bg-[#252b3b] text-white rounded-full p-3 shadow-lg transition-all duration-200 hover:scale-110 active:scale-95"
+            aria-label={isPlaying ? 'Pause music' : 'Play music'}
+          >
+            {isPlaying ? (
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M10 9v6m4-6v6" />
+              </svg>
+            ) : (
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+              </svg>
+            )}
+          </button>
+        </div>
       
       {/* Decorative Watercolor Floral Border - Top */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-10">
         {/* Hanging Eucalyptus and Florals - Top Border */}
-        <div className="absolute top-0 left-0 right-0 h-32 sm:h-40 md:h-48 bg-gradient-to-b from-white/60 to-transparent">
+        <div className="absolute top-0 left-0 right-0 h-32 sm:h-40 md:h-48">
           <svg className="w-full h-full" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMin slice">
             {/* Eucalyptus Leaves - Left Side */}
             <g opacity="0.8">
@@ -349,11 +433,11 @@ export function InvitationPage() {
         </div>
       </div>
 
-      <div className="w-full h-full relative z-20 flex items-center justify-center">
-        {/* Carousel Container */}
-        <div className="relative w-full h-full flex items-center justify-center">
-          {/* Slides Container */}
-          <div className="w-full h-full overflow-hidden bg-transparent">
+        <div className="w-full h-full relative z-20 flex items-center justify-center">
+          {/* Carousel Container */}
+          <div className="relative w-full h-full flex items-center justify-center">
+            {/* Slides Container */}
+            <div className="w-full h-full overflow-hidden bg-transparent">
             <div 
               className="h-full flex transition-transform duration-700 ease-in-out"
               style={{ transform: `translateX(-${currentSlide * 100}%)` }}
@@ -362,38 +446,38 @@ export function InvitationPage() {
               onTouchEnd={onTouchEnd}
             >
               {/* Slide 1: Wedding Details */}
-              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
-                <div className="text-center max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12">
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto hide-scrollbar">
+                <div className="text-center max-w-2xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8">
                   {/* Header Text */}
-                  <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-4 sm:mb-6 md:mb-8 font-light">
+                  <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-2 sm:mb-3 font-light">
                     WITH JOY
                   </p>
-                  <p className="text-sm sm:text-base text-stone-600 mb-4 sm:mb-6 font-light tracking-wide">
+                  <p className="text-sm sm:text-base text-stone-600 mb-2 sm:mb-3 font-light tracking-wide">
                     we invite you to attend
                   </p>
                   
                   {/* "the Wedding of" in script font */}
-                  <p className="text-2xl sm:text-3xl mb-4 sm:mb-6 text-stone-700" style={{ fontFamily: 'Brush Script MT, cursive' }}>
+                  <p className="text-xl sm:text-2xl mb-2 sm:mb-3 text-stone-700" style={{ fontFamily: 'Brush Script MT, cursive' }}>
                     the Wedding of
                   </p>
                   
                   {/* Couple Names */}
-                  <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-stone-800 mb-8 sm:mb-10 md:mb-12 tracking-wide leading-tight px-2">
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl font-serif text-stone-800 mb-4 sm:mb-6 tracking-wide leading-tight px-2">
                     {staticWeddingDetails.coupleName.split('&').map((name: string, i: number) => (
                       <div key={i}>
                         {name.trim()}
-                        {i === 0 && <span className="text-2xl sm:text-3xl mx-2 sm:mx-4">&</span>}
+                        {i === 0 && <span className="text-xl sm:text-2xl mx-2 sm:mx-3">&</span>}
                       </div>
                     ))}
                   </h1>
                   
                   {/* Date and Time */}
-                  <p className="text-base sm:text-lg text-stone-700 mb-2 italic tracking-wide px-2" style={{ fontFamily: 'Georgia, serif' }}>
+                  <p className="text-sm sm:text-base text-stone-700 mb-2 italic tracking-wide px-2" style={{ fontFamily: 'Georgia, serif' }}>
                     {format(staticWeddingDetails.weddingDate, 'EEEE, MMMM do')} at 3pm
                   </p>
                   
                   {/* Venue */}
-                  <div className="mt-6 sm:mt-8 mb-6 sm:mb-8 px-2">
+                  <div className="mt-3 sm:mt-4 mb-3 sm:mb-4 px-2">
                     <p className="text-sm sm:text-base text-stone-700 font-medium tracking-wide">
                       {staticWeddingDetails.venueName}
                     </p>
@@ -406,20 +490,20 @@ export function InvitationPage() {
                   </div>
 
                   {/* Decorative Divider */}
-                  <div className="flex items-center justify-center my-6 sm:my-8">
-                    <div className="h-px w-12 sm:w-16 bg-stone-300"></div>
-                    <svg className="w-3 h-3 sm:w-4 sm:h-4 mx-2 sm:mx-3 text-stone-400" fill="currentColor" viewBox="0 0 20 20">
+                  <div className="flex items-center justify-center my-3 sm:my-4">
+                    <div className="h-px w-10 sm:w-12 bg-stone-300"></div>
+                    <svg className="w-3 h-3 mx-2 text-stone-400" fill="currentColor" viewBox="0 0 20 20">
                       <circle cx="10" cy="10" r="2" />
                     </svg>
-                    <div className="h-px w-12 sm:w-16 bg-stone-300"></div>
+                    <div className="h-px w-10 sm:w-12 bg-stone-300"></div>
                   </div>
 
                   {/* Invited Guests */}
-                  <div className="mt-6 sm:mt-10 p-4 sm:p-6 bg-stone-50/50 rounded-sm border border-stone-200/50">
-                    <p className="text-xs sm:text-sm text-stone-600 mb-3 sm:mb-4 tracking-widest uppercase font-light">
+                  <div className="mt-3 sm:mt-4 p-3 sm:p-4 bg-stone-50/50 rounded-sm border border-stone-200/50">
+                    <p className="text-xs sm:text-sm text-stone-600 mb-2 tracking-widest uppercase font-light">
                       Honored Guests
                     </p>
-                    <div className="flex flex-wrap justify-center gap-2 sm:gap-3">
+                    <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                       {guests.map((guest) => (
                         <span
                           key={guest.guest_id}
@@ -433,21 +517,21 @@ export function InvitationPage() {
                   </div>
 
                   {/* RSVP Note */}
-                  <p className="text-xs sm:text-sm text-stone-600 mt-6 sm:mt-10 italic" style={{ fontFamily: 'Georgia, serif' }}>
+                  <p className="text-xs sm:text-sm text-stone-600 mt-3 sm:mt-4 italic" style={{ fontFamily: 'Georgia, serif' }}>
                     reception to follow
                   </p>
                 </div>
               </div>
 
               {/* Slide 2: Primary Sponsors */}
-              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
-                <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8">
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto hide-scrollbar">
+                <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-6">
                   {/* Main Title */}
-                  <div className="text-center mb-6 sm:mb-8">
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-stone-800 mb-3 sm:mb-4 tracking-wide">
+                  <div className="text-center mb-3 sm:mb-4">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-serif text-stone-800 mb-2 sm:mb-3 tracking-wide">
                       Magbanua-Somcio Nuptial
                     </h2>
-                    <div className="flex items-center justify-center mb-4 sm:mb-6">
+                    <div className="flex items-center justify-center mb-2 sm:mb-3">
                       <div className="h-px w-12 sm:w-16 md:w-20 bg-stone-300"></div>
                       <svg className="w-4 h-4 sm:w-5 sm:h-5 mx-2 sm:mx-3 md:mx-4 text-stone-400" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
@@ -457,32 +541,64 @@ export function InvitationPage() {
                   </div>
 
                   {/* Officiant */}
-                  <div className="text-center mb-4 sm:mb-5 pb-3 sm:pb-4 border-b border-stone-200/50">
-                    <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-2 uppercase font-light">
+                  <div className="text-center mb-2 sm:mb-3 pb-2 border-b border-stone-200/50">
+                    <p className="text-xs tracking-widest text-stone-500 mb-1 uppercase font-light">
                       Officiant
                     </p>
-                    <p className="text-sm sm:text-base md:text-lg text-stone-700 font-light tracking-wide">
+                    <p className="text-sm sm:text-base text-stone-700 font-light tracking-wide">
                       Rev. Fidel Guinmapang
                     </p>
                   </div>
 
-                  {/* Principal Sponsors Section */}
+                  {/* Parents Section */}
+                  <div className="space-y-2 mb-2 sm:mb-3 pb-2 border-b border-stone-200/50">
+                    {/* Parents of the Groom */}
+                    <div className="text-center">
+                      <p className="text-xs tracking-widest text-stone-500 mb-1 uppercase font-light">
+                        Parents of the Groom
+                      </p>
+                      <p className="text-xs sm:text-sm text-stone-700 font-light">Mr. & Mrs. Groom's Parents</p>
+                    </div>
+                    
+                    {/* Mother & Brother of the Bride */}
+                    <div className="text-center">
+                      <p className="text-xs tracking-widest text-stone-500 mb-1 uppercase font-light">
+                        Mother & Brother of the Bride
+                      </p>
+                      <p className="text-xs sm:text-sm text-stone-700 font-light">Mrs. Bride's Mother</p>
+                      <p className="text-xs sm:text-sm text-stone-700 font-light">Mr. Bride's Brother</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Slide 3: Principal Sponsors */}
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto hide-scrollbar">
+                <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 py-4 sm:py-6">
+                  {/* Title */}
                   <div className="text-center mb-3 sm:mb-4">
-                    <h3 className="text-xl sm:text-2xl font-serif text-stone-800 mb-3 sm:mb-4 tracking-wide">
+                    <h2 className="text-xl sm:text-2xl md:text-3xl font-serif text-stone-800 mb-2 sm:mb-3 tracking-wide">
                       Principal Sponsors
-                    </h3>
+                    </h2>
+                    <div className="flex items-center justify-center mb-2 sm:mb-3">
+                      <div className="h-px w-12 sm:w-16 md:w-20 bg-stone-300"></div>
+                      <svg className="w-4 h-4 sm:w-5 sm:h-5 mx-2 sm:mx-3 md:mx-4 text-stone-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                      </svg>
+                      <div className="h-px w-12 sm:w-16 md:w-20 bg-stone-300"></div>
+                    </div>
                   </div>
 
                   {/* Two Column Layout: Men on Left, Women on Right */}
                   <div className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6 max-w-4xl mx-auto">
                     {/* Male Sponsors Column */}
                     <div className="text-center">
-                      <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-3 sm:mb-4 uppercase font-light">
+                      <p className="text-xs tracking-widest text-stone-500 mb-2 uppercase font-light">
                         Gentlemen
                       </p>
-                      <div className="space-y-0.5 sm:space-y-1 pr-2 sm:pr-3 md:pr-4">
+                      <div className="space-y-0.5 pr-1 sm:pr-2">
                         {primarySponsorsData.gentlemen.map((name, index) => (
-                          <p key={index} className="text-[10px] sm:text-xs md:text-sm text-stone-700 font-light tracking-wide leading-tight">
+                          <p key={index} className="text-xs sm:text-sm md:text-base text-stone-700 font-light tracking-wide leading-tight">
                             {name}
                           </p>
                         ))}
@@ -491,12 +607,12 @@ export function InvitationPage() {
 
                     {/* Female Sponsors Column */}
                     <div className="text-center">
-                      <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-3 sm:mb-4 uppercase font-light">
+                      <p className="text-xs tracking-widest text-stone-500 mb-2 uppercase font-light">
                         Ladies
                       </p>
-                      <div className="space-y-0.5 sm:space-y-1 pl-2 sm:pl-3 md:pl-4">
+                      <div className="space-y-0.5 pl-1 sm:pl-2">
                         {primarySponsorsData.ladies.map((name, index) => (
-                          <p key={index} className="text-[10px] sm:text-xs md:text-sm text-stone-700 font-light tracking-wide leading-tight">
+                          <p key={index} className="text-xs sm:text-sm md:text-base text-stone-700 font-light tracking-wide leading-tight">
                             {name}
                           </p>
                         ))}
@@ -506,8 +622,8 @@ export function InvitationPage() {
                 </div>
               </div>
 
-              {/* Slide 3: Secondary Sponsors */}
-              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
+              {/* Slide 4: Wedding Entourage */}
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto hide-scrollbar">
                 <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-10">
                   {/* Title */}
                   <div className="text-center mb-4 sm:mb-6 md:mb-8">
@@ -579,8 +695,8 @@ export function InvitationPage() {
                 </div>
               </div>
 
-              {/* Slide 4: Secondary Sponsors & Color Motif */}
-              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
+              {/* Slide 5: Secondary Sponsors & Color Motif */}
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto hide-scrollbar">
                 <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-8 py-6 sm:py-8 md:py-10">
                   {/* Title */}
                   <div className="text-center mb-6 sm:mb-8">
@@ -643,8 +759,8 @@ export function InvitationPage() {
                 </div>
               </div>
 
-              {/* Slide 5: RSVP */}
-              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto">
+              {/* Slide 6: RSVP */}
+              <div className="min-w-full h-full flex items-center justify-center overflow-y-auto hide-scrollbar">
                 <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 md:px-8 py-8 sm:py-12">
                   <div className="text-center mb-6 sm:mb-8 md:mb-10">
                     <p className="text-xs sm:text-sm tracking-widest text-stone-500 mb-4 sm:mb-6 font-light uppercase">
@@ -742,7 +858,7 @@ export function InvitationPage() {
             </button>
 
             {/* Slide Indicators */}
-            {[0, 1, 2, 3, 4].map((index) => (
+            {[0, 1, 2, 3, 4, 5].map((index) => (
               <button
                 key={index}
                 onClick={() => goToSlide(index)}
@@ -765,20 +881,21 @@ export function InvitationPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </button>
+            </div>
           </div>
-        </div>
 
-        {/* RSVP Form Modal */}
-        {showRsvpForm && (
-          <RsvpForm
-            invitation={invitation}
-            onClose={() => setShowRsvpForm(false)}
-            onSubmit={() => {
-              setShowRsvpForm(false)
-              loadInvitation()
-            }}
-          />
-        )}
+          {/* RSVP Form Modal */}
+          {showRsvpForm && (
+            <RsvpForm
+              invitation={invitation}
+              onClose={() => setShowRsvpForm(false)}
+              onSubmit={() => {
+                setShowRsvpForm(false)
+                loadInvitation()
+              }}
+            />
+          )}
+        </div>
       </div>
     </div>
   )
