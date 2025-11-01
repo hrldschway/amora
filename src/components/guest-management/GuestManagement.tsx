@@ -103,9 +103,9 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
 
   const getAgeGroupBadge = (ageGroup: string) => {
     const colors = {
-      adult: 'bg-green-100 text-green-800',
-      child: 'bg-blue-100 text-blue-800',
-      infant: 'bg-purple-100 text-purple-800'
+      adult: 'bg-green-500/20 text-green-400',
+      child: 'bg-blue-500/20 text-blue-400',
+      infant: 'bg-purple-500/20 text-purple-400'
     }
     return `inline-flex px-2 py-1 text-xs font-semibold rounded-full ${colors[ageGroup as keyof typeof colors] || colors.adult}`
   }
@@ -113,8 +113,8 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
   if (loading) {
     return (
       <div className="text-center py-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600 mx-auto mb-4"></div>
-        <p className="text-gray-600">Loading guests...</p>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#e05d38] mx-auto mb-4"></div>
+        <p className="text-gray-400">Loading guests...</p>
       </div>
     )
   }
@@ -127,10 +127,10 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
             ← Back to Families
           </Button>
           <div>
-            <h3 className="text-xl font-serif font-bold text-gray-900">
+            <h3 className="text-xl font-serif font-bold text-white">
               {family?.family_name || 'Loading...'}
             </h3>
-            <p className="text-gray-600">
+            <p className="text-gray-400">
               {family?.seats_allocated} seats allocated • {guests.length} guests added
             </p>
           </div>
@@ -162,9 +162,9 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
 
       {/* Create Guest Form */}
       {showCreateForm && (
-        <Card>
+        <Card className="bg-[#252b3b] border-gray-700">
           <CardHeader>
-            <h4 className="text-lg font-semibold">Add New Guest</h4>
+            <h4 className="text-lg font-semibold text-white">Add New Guest</h4>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -201,19 +201,19 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
               
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-300 mb-1">
                     Age Group *
                   </label>
                   <select 
                     {...register('age_group')}
-                    className="block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"
+                    className="block w-full rounded-md bg-[#1e2433] border-gray-700 text-white shadow-sm focus:border-[#e05d38] focus:ring-[#e05d38] sm:text-sm"
                   >
                     <option value="adult">Adult (18+)</option>
                     <option value="child">Child (2-17)</option>
                     <option value="infant">Infant (Under 2)</option>
                   </select>
                   {errors.age_group && (
-                    <p className="mt-1 text-sm text-red-600">{errors.age_group.message}</p>
+                    <p className="mt-1 text-sm text-red-400">{errors.age_group.message}</p>
                   )}
                 </div>
                 
@@ -246,20 +246,20 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
       {/* Guests List */}
       <div className="space-y-4">
         {guests.length === 0 ? (
-          <Card>
+          <Card className="bg-[#252b3b] border-gray-700">
             <CardContent className="text-center py-8">
-              <p className="text-gray-500">No guests added yet. Add your first guest to get started!</p>
+              <p className="text-gray-400">No guests added yet. Add your first guest to get started!</p>
             </CardContent>
           </Card>
         ) : (
           guests.map((guest) => (
-            <Card key={guest.guest_id} className="hover:shadow-md transition-shadow">
+            <Card key={guest.guest_id} className="hover:shadow-md transition-shadow bg-[#252b3b] border-gray-700">
               <CardContent className="pt-6">
                 <div className="flex items-start justify-between">
                   <div className="flex items-center space-x-4">
                     <div className="flex-shrink-0">
-                      <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center">
-                        <span className="text-sm font-medium text-primary-600">
+                      <div className="w-12 h-12 rounded-full bg-[#e05d38]/20 flex items-center justify-center">
+                        <span className="text-sm font-medium text-[#e05d38]">
                           {getInitials(guest.first_name, guest.last_name)}
                         </span>
                       </div>
@@ -267,11 +267,11 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
                     
                     <div className="flex-1">
                       <div className="flex items-center space-x-3">
-                        <h4 className="text-lg font-semibold text-gray-900">
+                        <h4 className="text-lg font-semibold text-white">
                           {guest.first_name} {guest.last_name}
                         </h4>
                         {guest.is_family_head && (
-                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                          <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-500/20 text-yellow-400">
                             Family Head
                           </span>
                         )}
@@ -282,10 +282,10 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
                       
                       <div className="mt-1 space-y-1">
                         {guest.email && (
-                          <p className="text-sm text-gray-600">{guest.email}</p>
+                          <p className="text-sm text-gray-400">{guest.email}</p>
                         )}
                         {guest.phone && (
-                          <p className="text-sm text-gray-600">{guest.phone}</p>
+                          <p className="text-sm text-gray-400">{guest.phone}</p>
                         )}
                         {guest.dietary_restrictions && guest.dietary_restrictions.length > 0 && (
                           <p className="text-sm text-gray-500">
@@ -325,31 +325,31 @@ export function GuestManagement({ familyId, onBack }: GuestManagementProps) {
 
       {/* Family Summary */}
       {guests.length > 0 && (
-        <Card>
+        <Card className="bg-[#252b3b] border-gray-700">
           <CardContent className="pt-6">
-            <h4 className="text-lg font-semibold text-gray-900 mb-4">Family Summary</h4>
+            <h4 className="text-lg font-semibold text-white mb-4">Family Summary</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>
-                <div className="text-2xl font-bold text-primary-600">{guests.length}</div>
-                <div className="text-sm text-gray-600">Total Guests</div>
+                <div className="text-2xl font-bold text-[#e05d38]">{guests.length}</div>
+                <div className="text-sm text-gray-400">Total Guests</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-green-600">
+                <div className="text-2xl font-bold text-green-500">
                   {guests.filter(g => g.age_group === 'adult').length}
                 </div>
-                <div className="text-sm text-gray-600">Adults</div>
+                <div className="text-sm text-gray-400">Adults</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-blue-600">
+                <div className="text-2xl font-bold text-blue-500">
                   {guests.filter(g => g.age_group === 'child').length}
                 </div>
-                <div className="text-sm text-gray-600">Children</div>
+                <div className="text-sm text-gray-400">Children</div>
               </div>
               <div>
-                <div className="text-2xl font-bold text-purple-600">
+                <div className="text-2xl font-bold text-purple-500">
                   {guests.filter(g => g.age_group === 'infant').length}
                 </div>
-                <div className="text-sm text-gray-600">Infants</div>
+                <div className="text-sm text-gray-400">Infants</div>
               </div>
             </div>
           </CardContent>

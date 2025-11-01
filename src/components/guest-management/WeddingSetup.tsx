@@ -60,8 +60,8 @@ export function WeddingSetup({ onWeddingSelected }: WeddingSetupProps) {
   if (loading) {
     return (
       <div className="text-center py-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600 mx-auto mb-4"></div>
-        <p className="text-gray-600">Loading weddings...</p>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#e05d38] mx-auto mb-4"></div>
+        <p className="text-gray-400">Loading weddings...</p>
       </div>
     )
   }
@@ -69,11 +69,11 @@ export function WeddingSetup({ onWeddingSelected }: WeddingSetupProps) {
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-2xl font-serif font-bold text-gray-900 mb-2">
-          Wedding Management
+        <h2 className="text-2xl font-serif font-bold text-white mb-2">
+          Event Management
         </h2>
-        <p className="text-gray-600">
-          Select an existing wedding or create a new one to manage guests
+        <p className="text-gray-400">
+          Select an existing event or create a new one to manage guests
         </p>
       </div>
 
@@ -85,20 +85,20 @@ export function WeddingSetup({ onWeddingSelected }: WeddingSetupProps) {
 
       {/* Existing Weddings */}
       {weddings.length > 0 && (
-        <Card>
+        <Card className="bg-[#252b3b] border-gray-700">
           <CardHeader>
-            <h3 className="text-lg font-semibold text-gray-900">Your Weddings</h3>
+            <h3 className="text-lg font-semibold text-white">Your Events</h3>
           </CardHeader>
           <CardContent>
             <div className="grid gap-4 md:grid-cols-2">
               {weddings.map((wedding) => (
                 <div
                   key={wedding.wedding_id}
-                  className="border border-gray-200 rounded-lg p-4 hover:border-primary-300 transition-colors cursor-pointer"
+                  className="border border-gray-700 rounded-lg p-4 hover:border-[#e05d38] transition-colors cursor-pointer bg-[#1e2433]"
                   onClick={() => onWeddingSelected(wedding.wedding_id)}
                 >
-                  <h4 className="font-semibold text-gray-900">{wedding.couple_name}</h4>
-                  <p className="text-sm text-gray-600 mt-1">
+                  <h4 className="font-semibold text-white">{wedding.couple_name}</h4>
+                  <p className="text-sm text-gray-400 mt-1">
                     {formatDate(wedding.wedding_date)}
                   </p>
                   {wedding.venue_name && (
@@ -132,10 +132,10 @@ export function WeddingSetup({ onWeddingSelected }: WeddingSetupProps) {
       )}
 
       {/* Create New Wedding */}
-      <Card>
+      <Card className="bg-[#252b3b] border-gray-700">
         <CardHeader>
           <div className="flex justify-between items-center">
-            <h3 className="text-lg font-semibold text-gray-900">Create New Wedding</h3>
+            <h3 className="text-lg font-semibold text-white">Create New Event</h3>
             <Button 
               onClick={() => setShowCreateForm(!showCreateForm)}
               variant={showCreateForm ? 'secondary' : 'primary'}

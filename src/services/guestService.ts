@@ -139,16 +139,16 @@ export class GuestService {
   }
 
   // Auto-grouping logic based on last name and email domain
-  static async autoGroupGuests(weddingId: string): Promise<{ data: any[] | null; error: Error | null }> {
+  static async autoGroupGuests(eventId: string): Promise<{ data: any[] | null; error: Error | null }> {
     try {
-      // Get all families and guests for the wedding
+      // Get all families and guests for the event
       const { data: families, error: familyError } = await supabase
         .from('families')
         .select(`
           *,
           guests (*)
         `)
-        .eq('wedding_id', weddingId)
+        .eq('event_id', eventId)
 
       if (familyError) throw familyError
 

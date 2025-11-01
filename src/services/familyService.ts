@@ -34,7 +34,7 @@ export class FamilyService {
     }
   }
 
-  static async getFamiliesByWedding(weddingId: string): Promise<{ data: FamilyWithGuests[] | null; error: Error | null }> {
+  static async getFamiliesByEvent(eventId: string): Promise<{ data: FamilyWithGuests[] | null; error: Error | null }> {
     try {
       const { data, error } = await supabase
         .from('families')
@@ -42,7 +42,7 @@ export class FamilyService {
           *,
           guests (*)
         `)
-        .eq('wedding_id', weddingId)
+        .eq('event_id', eventId)
         .order('family_name', { ascending: true })
 
       return { data: data as FamilyWithGuests[], error }
@@ -75,7 +75,7 @@ export class FamilyService {
         .select(`
           *,
           guests (*),
-          weddings (*)
+          events (*)
         `)
         .eq('invitation_token', token)
         .single()
@@ -145,10 +145,10 @@ export class FamilyService {
     }
   }
 
-  static async importFamiliesFromCSV(weddingId: string, csvData: any[]): Promise<{ data: Family[] | null; error: Error | null }> {
+  static async importFamiliesFromCSV(eventId: string, csvData: any[]): Promise<{ data: Family[] | null; error: Error | null }> {
     try {
       const families: FamilyInsert[] = csvData.map(row => ({
-        wedding_id: weddingId,
+        event_id: eventId,
         family_name: row.family_name || `${row.first_name} ${row.last_name} Family`,
         primary_contact_email: row.email,
         seats_allocated: parseInt(row.seats_allocated) || 2,

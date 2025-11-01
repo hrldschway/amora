@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useFamilies } from '@/hooks/useFamilies'
 import { FamilyService } from '@/services/familyService'
-import { Button, Input, Card, CardHeader, CardContent, CardFooter, Alert } from '@/components/ui'
+import { Button, Input, Card, CardHeader, CardContent, Alert } from '@/components/ui'
 import { EmailService } from '@/services/emailService'
 import { format } from 'date-fns'
 import { supabase } from '@/lib/supabase'
@@ -29,15 +29,15 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
   const [sendingInvitation, setSendingInvitation] = useState<string | null>(null)
   const [wedding, setWedding] = useState<any>(null)
   
-  const { families, loading, createFamily, deleteFamily, regenerateToken, refreshFamilies } = useFamilies(weddingId)
+  const { families, loading, createFamily, deleteFamily, refreshFamilies } = useFamilies(weddingId)
 
   // Fetch wedding details for email templates
   useEffect(() => {
     const fetchWedding = async () => {
       const { data } = await supabase
-        .from('weddings')
+        .from('events')
         .select('*')
-        .eq('wedding_id', weddingId)
+        .eq('event_id', weddingId)
         .single()
       
       if (data) {
@@ -65,7 +65,7 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
     setSuccess(null)
     
     const familyData = {
-      wedding_id: weddingId,
+      event_id: weddingId,
       family_name: data.family_name,
       primary_contact_email: data.primary_contact_email || null,
       seats_allocated: data.seats_allocated,
@@ -95,21 +95,6 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
       setTimeout(() => setSuccess(null), 3000)
     } else {
       setError(result.error || 'Failed to delete family')
-    }
-  }
-
-  const handleRegenerateToken = async (familyId: string) => {
-    if (!confirm('Are you sure you want to regenerate the invitation link? The old link will no longer work.')) {
-      return
-    }
-
-    const result = await regenerateToken(familyId)
-    
-    if (result.success) {
-      setSuccess('Invitation link regenerated!')
-      setTimeout(() => setSuccess(null), 3000)
-    } else {
-      setError(result.error || 'Failed to regenerate token')
     }
   }
 
@@ -231,19 +216,17 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
   if (loading) {
     return (
       <div className="text-center py-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600 mx-auto mb-4"></div>
-        <p className="text-gray-600">Loading families...</p>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#e05d38] mx-auto mb-4"></div>
+        <p className="text-gray-400">Loading families...</p>
       </div>
     )
   }
 
   return (
     <div className="space-y-6">
+      {/* Header with title and actions */}
       <div className="flex justify-between items-center">
-        <div>
-          <h3 className="text-xl font-serif font-bold text-gray-900">Family Management</h3>
-          <p className="text-gray-600">Manage guest families and their invitation links</p>
-        </div>
+        <h3 className="text-2xl font-bold text-white">Family Management</h3>
         <div className="flex space-x-3">
           <Button 
             variant="outline"
@@ -257,6 +240,34 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
           </Button>
         </div>
       </div>
+
+      {/* Statistics at the top */}
+      {families.length > 0 && (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="bg-[#252b3b] border border-gray-700/50 rounded-lg p-4">
+            <div className="text-2xl font-bold text-[#e05d38]">{families.length}</div>
+            <div className="text-sm text-gray-400">Families</div>
+          </div>
+          <div className="bg-[#252b3b] border border-gray-700/50 rounded-lg p-4">
+            <div className="text-2xl font-bold text-green-500">
+              {families.reduce((sum, f) => sum + (f.guests?.length || 0), 0)}
+            </div>
+            <div className="text-sm text-gray-400">Total Guests</div>
+          </div>
+          <div className="bg-[#252b3b] border border-gray-700/50 rounded-lg p-4">
+            <div className="text-2xl font-bold text-blue-500">
+              {families.reduce((sum, f) => sum + (f.seats_allocated || 0), 0)}
+            </div>
+            <div className="text-sm text-gray-400">Seats Allocated</div>
+          </div>
+          <div className="bg-[#252b3b] border border-gray-700/50 rounded-lg p-4">
+            <div className="text-2xl font-bold text-yellow-500">
+              {families.filter(f => f.invitation_sent_at).length}
+            </div>
+            <div className="text-sm text-gray-400">Invitations Sent</div>
+          </div>
+        </div>
+      )}
 
       {error && (
         <Alert variant="error" dismissible onDismiss={() => setError(null)}>
@@ -272,9 +283,9 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
 
       {/* Create Family Form */}
       {showCreateForm && (
-        <Card>
+        <Card className="bg-[#252b3b] border-gray-700">
           <CardHeader>
-            <h4 className="text-lg font-semibold">Add New Family</h4>
+            <h4 className="text-lg font-semibold text-white">Add New Family</h4>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
@@ -322,137 +333,112 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
         </Card>
       )}
 
-      {/* Families List */}
-      <div className="grid gap-4">
+      {/* Families Datatable */}
+      <div className="bg-[#252b3b] rounded-lg border border-gray-700/50 overflow-hidden">
         {families.length === 0 ? (
-          <Card>
-            <CardContent className="text-center py-8">
-              <p className="text-gray-500">No families added yet. Create your first family to get started!</p>
-            </CardContent>
-          </Card>
+          <div className="text-center py-12">
+            <p className="text-gray-400">No families added yet. Create your first family to get started!</p>
+          </div>
         ) : (
-          families.map((family) => (
-            <Card key={family.family_id} className="hover:shadow-md transition-shadow">
-              <CardContent className="pt-6">
-                <div className="flex justify-between items-start">
-                  <div className="flex-1">
-                    <h4 className="text-lg font-semibold text-gray-900">{family.family_name}</h4>
-                    {family.primary_contact_email && (
-                      <p className="text-sm text-gray-600 mt-1">{family.primary_contact_email}</p>
-                    )}
-                    <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500">
-                      <span>Seats: {family.seats_allocated}</span>
-                      <span>Guests: {family.guests?.length || 0}</span>
-                      {family.invitation_sent_at && (
-                        <span>Sent: {new Date(family.invitation_sent_at).toLocaleDateString()}</span>
-                      )}
-                    </div>
-                    
-                    {/* Invitation Link */}
-                    {family.invitation_token && (
-                      <div className="mt-3 p-2 bg-gray-50 rounded border">
-                        <div className="flex items-center justify-between">
-                          <span className="text-xs text-gray-500">Invitation Link:</span>
-                          <div className="flex space-x-2">
-                            <Button 
-                              size="sm" 
-                              variant="ghost"
-                              onClick={() => copyInvitationLink(family.invitation_token!)}
-                            >
-                              Copy Link
-                            </Button>
-                            <Button 
-                              size="sm" 
-                              variant="ghost"
-                              onClick={() => handleRegenerateToken(family.family_id)}
-                            >
-                              Regenerate
-                            </Button>
-                          </div>
-                        </div>
-                        <code className="text-xs text-gray-600 block mt-1 truncate">
-                          {window.location.origin}/invitation/{family.invitation_token}
-                        </code>
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-[#1e2433] border-b border-gray-700/50">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    Family Name
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    Contact Email
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    Seats
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    Guests
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    Status
+                  </th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    Actions
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-700/50">
+                {families.map((family) => (
+                  <tr key={family.family_id} className="hover:bg-[#1e2433] transition-colors">
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm font-medium text-white">{family.family_name}</div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-400">
+                        {family.primary_contact_email || '-'}
                       </div>
-                    )}
-                  </div>
-                </div>
-              </CardContent>
-              
-              <CardFooter className="flex justify-between space-x-2">
-                <div className="flex space-x-2">
-                  <Button 
-                    size="sm" 
-                    variant="outline"
-                    onClick={() => onFamilySelected(family.family_id)}
-                  >
-                    Manage Guests ({family.guests?.length || 0})
-                  </Button>
-                  {family.primary_contact_email && !family.invitation_sent_at && (
-                    <Button 
-                      size="sm"
-                      onClick={() => handleSendInvitation(family)}
-                      disabled={sendingInvitation === family.family_id}
-                    >
-                      {sendingInvitation === family.family_id ? 'Sending...' : 'Send Invitation'}
-                    </Button>
-                  )}
-                  {family.primary_contact_email && family.invitation_sent_at && (
-                    <Button 
-                      size="sm"
-                      variant="ghost"
-                      onClick={() => handleSendInvitation(family)}
-                      disabled={sendingInvitation === family.family_id}
-                    >
-                      {sendingInvitation === family.family_id ? 'Sending...' : 'Resend'}
-                    </Button>
-                  )}
-                </div>
-                <Button 
-                  size="sm" 
-                  variant="danger"
-                  onClick={() => handleDeleteFamily(family.family_id, family.family_name)}
-                >
-                  Delete Family
-                </Button>
-              </CardFooter>
-            </Card>
-          ))
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-300">{family.seats_allocated}</div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <div className="text-sm text-gray-300">{family.guests?.length || 0}</div>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      {family.invitation_sent_at ? (
+                        <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-500/20 text-green-400">
+                          Sent
+                        </span>
+                      ) : (
+                        <span className="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-gray-500/20 text-gray-400">
+                          Pending
+                        </span>
+                      )}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm">
+                      <div className="flex items-center space-x-2">
+                        {family.invitation_token && (
+                          <Button 
+                            size="sm" 
+                            variant="ghost"
+                            onClick={() => copyInvitationLink(family.invitation_token!)}
+                          >
+                            <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                            Copy Link
+                          </Button>
+                        )}
+                        
+                        {family.primary_contact_email && (
+                          <Button 
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => handleSendInvitation(family)}
+                            disabled={sendingInvitation === family.family_id}
+                          >
+                            <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            {sendingInvitation === family.family_id ? 'Sending...' : family.invitation_sent_at ? 'Resend' : 'Send'}
+                          </Button>
+                        )}
+                        
+                        <Button 
+                          size="sm" 
+                          variant="ghost"
+                          onClick={() => handleDeleteFamily(family.family_id, family.family_name)}
+                        >
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                          </svg>
+                        </Button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
-
-      {/* Summary Stats */}
-      {families.length > 0 && (
-        <Card>
-          <CardContent className="pt-6">
-            <h4 className="text-lg font-semibold text-gray-900 mb-4">Summary</h4>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              <div>
-                <div className="text-2xl font-bold text-primary-600">{families.length}</div>
-                <div className="text-sm text-gray-600">Families</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-green-600">
-                  {families.reduce((sum, f) => sum + (f.guests?.length || 0), 0)}
-                </div>
-                <div className="text-sm text-gray-600">Total Guests</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-blue-600">
-                  {families.reduce((sum, f) => sum + f.seats_allocated, 0)}
-                </div>
-                <div className="text-sm text-gray-600">Seats Allocated</div>
-              </div>
-              <div>
-                <div className="text-2xl font-bold text-yellow-600">
-                  {families.filter(f => f.invitation_sent_at).length}
-                </div>
-                <div className="text-sm text-gray-600">Invitations Sent</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
     </div>
   )
 }

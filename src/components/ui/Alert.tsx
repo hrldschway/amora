@@ -28,10 +28,10 @@ export function Alert({
   }
 
   const variants = {
-    success: 'bg-green-50 border-green-200 text-green-800',
-    error: 'bg-red-50 border-red-200 text-red-800',
-    warning: 'bg-yellow-50 border-yellow-200 text-yellow-800',
-    info: 'bg-blue-50 border-blue-200 text-blue-800',
+    success: 'bg-green-500/10 border-green-500/30 text-green-400',
+    error: 'bg-red-500/10 border-red-500/30 text-red-400',
+    warning: 'bg-yellow-500/10 border-yellow-500/30 text-yellow-400',
+    info: 'bg-blue-500/10 border-blue-500/30 text-blue-400',
   }
 
   const icons = {
@@ -74,7 +74,7 @@ export function Alert({
             <button
               type="button"
               onClick={handleDismiss}
-              className="inline-flex rounded-md p-1.5 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-50 focus:ring-gray-600"
+              className="inline-flex rounded-md p-1.5 hover:bg-gray-700/50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-gray-600"
             >
               <span className="sr-only">Dismiss</span>
               <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">

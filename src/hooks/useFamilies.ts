@@ -19,7 +19,7 @@ export function useFamilies(weddingId: string | null) {
     setLoading(true)
     setError(null)
     
-    const { data, error: fetchError } = await FamilyService.getFamiliesByWedding(weddingId)
+    const { data, error: fetchError } = await FamilyService.getFamiliesByEvent(weddingId)
     
     if (fetchError) {
       setError(fetchError.message)
