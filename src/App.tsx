@@ -12,6 +12,7 @@ import { ExpenseTrackerPage } from './pages/ExpenseTrackerPage'
 import { VendorExpenseDetailsPage } from './pages/VendorExpenseDetailsPage'
 import { GeneralExpenseDetailsPage } from './pages/GeneralExpenseDetailsPage'
 import { EventsPage } from './pages/EventsPage'
+import { WeddingWebsitePage } from './pages/WeddingWebsitePage'
 import { DashboardLayout } from './components/layout/DashboardLayout'
 
 function App() {
@@ -52,6 +53,10 @@ function App() {
                     </DashboardLayout>
                   </ProtectedRoute>
                 } 
+              />
+              <Route 
+                path="/wedding-website/jude-and-amor" 
+                element={<WeddingWebsitePage />} 
               />
               <Route 
                 path="/expenses" 

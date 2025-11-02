@@ -1,6 +1,7 @@
 import { useAuth } from '@/contexts/AuthContext'
 import { useNavigate } from 'react-router-dom'
 import { useDashboard } from '@/hooks/useDashboard'
+import { useEvent } from '@/contexts/EventContext'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
 import { Alert } from '@/components/ui/Alert'
 import { DashboardLayout } from '@/components/layout/DashboardLayout'
@@ -8,7 +9,8 @@ import { DashboardLayout } from '@/components/layout/DashboardLayout'
 export function Dashboard() {
   const { user, signOut } = useAuth()
   const navigate = useNavigate()
-  const { stats, recentRsvps, loading, error, refresh } = useDashboard()
+  const { currentEvent } = useEvent()
+  const { stats, recentRsvps, loading, error, refresh } = useDashboard(currentEvent?.event_id)
 
   return (
     <DashboardLayout>
@@ -76,7 +78,7 @@ export function Dashboard() {
               </div>
             ) : (
               <>
-                <div className="text-3xl font-bold text-red-400 mb-1">{stats.notAttendingGuests}</div>
+                <div className="text-3xl font-bold text-red-400 mb-1">{stats.notAttendingGuests || 0}</div>
                 <div className="text-sm text-gray-400">Not Attending</div>
               </>
             )}
@@ -109,25 +111,98 @@ export function Dashboard() {
           </div>
         </div>
 
-        {/* Attendance Overview */}
-        {!loading && stats.totalGuests > 0 && (
-          <div className="bg-[#252b3b] rounded-lg p-6 border border-gray-700/50 mb-8">
-            <h3 className="text-lg font-semibold text-white mb-4">Attendance Overview</h3>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm text-gray-400">Event Capacity</span>
-              <span className="text-sm font-medium text-white">{stats.attendingGuests} / {stats.totalGuests} guests</span>
+        {/* Attendance Overview & Budget Progress */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+          {/* Attendance Overview */}
+          {!loading && stats.totalGuests > 0 && (
+            <div className="bg-[#252b3b] rounded-lg p-6 border border-gray-700/50">
+              <h3 className="text-lg font-semibold text-white mb-4">Attendance Overview</h3>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm text-gray-400">Event Capacity</span>
+                <span className="text-sm font-medium text-white">{stats.attendingGuests} / {stats.totalGuests} guests</span>
+              </div>
+              <div className="w-full bg-[#1a1f2e] rounded-full h-3 mb-2">
+                <div 
+                  className="bg-[#e05d38] h-3 rounded-full transition-all duration-300"
+                  style={{ width: `${Math.min((stats.attendingGuests / stats.totalGuests) * 100, 100)}%` }}
+                ></div>
+              </div>
+              <p className="text-xs text-gray-500">
+                {((stats.attendingGuests / stats.totalGuests) * 100).toFixed(1)}% of capacity confirmed
+              </p>
             </div>
-            <div className="w-full bg-[#1a1f2e] rounded-full h-3 mb-2">
-              <div 
-                className="bg-[#e05d38] h-3 rounded-full transition-all duration-300"
-                style={{ width: `${Math.min((stats.attendingGuests / stats.totalGuests) * 100, 100)}%` }}
-              ></div>
+          )}
+
+          {/* Budget Progress - Circular Chart */}
+          {!loading && stats.totalExpenses > 0 && (
+            <div className="bg-[#252b3b] rounded-lg p-6 border border-gray-700/50">
+              <h3 className="text-lg font-semibold text-white mb-4">Budget Progress</h3>
+              <div className="flex items-center justify-between gap-6">
+                {/* Circular Progress */}
+                <div className="relative w-32 h-32 flex-shrink-0">
+                  <svg className="transform -rotate-90 w-32 h-32">
+                    {/* Background circle */}
+                    <circle
+                      cx="64"
+                      cy="64"
+                      r="56"
+                      stroke="#1a1f2e"
+                      strokeWidth="12"
+                      fill="none"
+                    />
+                    {/* Progress circle */}
+                    <circle
+                      cx="64"
+                      cy="64"
+                      r="56"
+                      stroke="#e05d38"
+                      strokeWidth="12"
+                      fill="none"
+                      strokeDasharray={`${2 * Math.PI * 56}`}
+                      strokeDashoffset={`${2 * Math.PI * 56 * (1 - Math.min(stats.totalPaid / stats.totalExpenses, 1))}`}
+                      strokeLinecap="round"
+                      className="transition-all duration-500"
+                    />
+                  </svg>
+                  {/* Percentage in center */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-2xl font-bold text-white">
+                      {stats.totalExpenses > 0 ? Math.round((stats.totalPaid / stats.totalExpenses) * 100) : 0}%
+                    </span>
+                  </div>
+                </div>
+
+                {/* Details */}
+                <div className="flex-1 space-y-3">
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm text-gray-400">Total Expense Amount</span>
+                      <span className="text-sm font-medium text-white">
+                        ₱{stats.totalExpenses.toLocaleString()}
+                      </span>
+                    </div>
+                  </div>
+                  <div>
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm text-gray-400">Total Payment Amount</span>
+                      <span className="text-sm font-medium text-green-400">
+                        ₱{stats.totalPaid.toLocaleString()}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="pt-2 border-t border-gray-700/50">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm text-gray-400">Total Payable Amount</span>
+                      <span className="text-sm font-medium text-[#e05d38]">
+                        ₱{Math.max(0, stats.totalExpenses - stats.totalPaid).toLocaleString()}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <p className="text-xs text-gray-500">
-              {((stats.attendingGuests / stats.totalGuests) * 100).toFixed(1)}% of capacity confirmed
-            </p>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Recent RSVPs */}
         {recentRsvps.length > 0 && (

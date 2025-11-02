@@ -99,7 +99,7 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
   }
 
   const copyInvitationLink = (token: string) => {
-    const link = `${window.location.origin}/invitation/${token}`
+    const link = `${window.location.origin}/wedding-website/jude-and-amor?family=${token}`
     navigator.clipboard.writeText(link)
     setSuccess('Invitation link copied to clipboard!')
     setTimeout(() => setSuccess(null), 2000)
@@ -120,7 +120,7 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
     setError(null)
     
     try {
-      const invitationUrl = `${window.location.origin}/invitation/${family.invitation_token}`
+      const invitationUrl = `${window.location.origin}/wedding-website/jude-and-amor?family=${family.invitation_token}`
       
       const emailData = {
         familyName: family.family_name,
@@ -173,7 +173,7 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
 
     for (const family of familiesWithEmail) {
       try {
-        const invitationUrl = `${window.location.origin}/invitation/${family.invitation_token}`
+        const invitationUrl = `${window.location.origin}/wedding-website/jude-and-amor?family=${family.invitation_token}`
         
         const emailData = {
           familyName: family.family_name,
@@ -283,7 +283,7 @@ export function FamilyManagement({ weddingId, onFamilySelected }: FamilyManageme
 
       {/* Create Family Form */}
       {showCreateForm && (
-        <Card className="bg-[#252b3b] border-gray-700">
+        <Card>
           <CardHeader>
             <h4 className="text-lg font-semibold text-white">Add New Family</h4>
           </CardHeader>

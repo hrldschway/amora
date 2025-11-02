@@ -8,7 +8,10 @@ export function useDashboard(weddingId?: string) {
     pendingRsvps: 0,
     declinedRsvps: 0,
     totalGuests: 0,
-    attendingGuests: 0
+    attendingGuests: 0,
+    notAttendingGuests: 0,
+    totalExpenses: 0,
+    totalPaid: 0
   })
   const [recentRsvps, setRecentRsvps] = useState<any[]>([])
   const [loading, setLoading] = useState(true)

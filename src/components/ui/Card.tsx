@@ -19,7 +19,7 @@ interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Card({ className, children, ...props }: CardProps) {
   return (
     <div
-      className={cn('bg-white rounded-lg shadow-lg border border-gray-200', className)}
+      className={cn('bg-[#252b3b] rounded-lg shadow-lg border border-gray-700/50', className)}
       {...props}
     >
       {children}
@@ -30,7 +30,7 @@ export function Card({ className, children, ...props }: CardProps) {
 export function CardHeader({ className, children, ...props }: CardHeaderProps) {
   return (
     <div
-      className={cn('px-6 py-4 border-b border-gray-200', className)}
+      className={cn('px-6 py-4 border-b border-gray-700/50', className)}
       {...props}
     >
       {children}
@@ -52,7 +52,7 @@ export function CardContent({ className, children, ...props }: CardContentProps)
 export function CardFooter({ className, children, ...props }: CardFooterProps) {
   return (
     <div
-      className={cn('px-6 py-4 border-t border-gray-200', className)}
+      className={cn('px-6 py-4 border-t border-gray-700/50', className)}
       {...props}
     >
       {children}

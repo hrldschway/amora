@@ -103,6 +103,8 @@ export class FamilyService {
 
   static async deleteFamily(familyId: string): Promise<{ error: Error | null }> {
     try {
+      // The trigger is now fixed to use event_id from the rsvp record directly
+      // so CASCADE deletes will work properly
       const { error } = await supabase
         .from('families')
         .delete()
