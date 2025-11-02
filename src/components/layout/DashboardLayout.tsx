@@ -39,6 +39,15 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
       )
     },
     { 
+      path: '/wedding-website/jude-and-amor', 
+      label: 'Wedding Website', 
+      icon: (
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      )
+    },
+    { 
       path: '/manage-guests', 
       label: 'Manage Guests', 
       icon: (
@@ -158,20 +167,41 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
 
         {/* Navigation Menu */}
         <nav className="flex-1 p-4 space-y-1">
-          {menuItems.map((item) => (
-            <button
-              key={item.path}
-              onClick={() => navigate(item.path)}
-              className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
-                isActive(item.path)
-                  ? 'bg-[#e05d38] text-white shadow-lg'
-                  : 'text-gray-400 hover:bg-[#2a303e] hover:text-gray-200'
-              }`}
-            >
-              {item.icon}
-              <span className="font-medium">{item.label}</span>
-            </button>
-          ))}
+          {menuItems.map((item) => {
+            // Special handling for Wedding Website - open in new tab
+            if (item.path === '/wedding-website/jude-and-amor') {
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all text-gray-400 hover:bg-[#2a303e] hover:text-gray-200"
+                >
+                  {item.icon}
+                  <span className="font-medium">{item.label}</span>
+                  <svg className="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              )
+            }
+            
+            return (
+              <button
+                key={item.path}
+                onClick={() => navigate(item.path)}
+                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition-all ${
+                  isActive(item.path)
+                    ? 'bg-[#e05d38] text-white shadow-lg'
+                    : 'text-gray-400 hover:bg-[#2a303e] hover:text-gray-200'
+                }`}
+              >
+                {item.icon}
+                <span className="font-medium">{item.label}</span>
+              </button>
+            )
+          })}
         </nav>
 
         {/* User Section */}

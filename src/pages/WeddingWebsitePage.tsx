@@ -1,0 +1,553 @@
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { RsvpForm } from '@/components/invitation/RsvpForm'
+import { invitationService } from '@/services/invitationService'
+import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
+
+export function WeddingWebsitePage() {
+  const [searchParams] = useSearchParams()
+  const familyToken = searchParams.get('family')
+  
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  })
+  
+  const [displayedText, setDisplayedText] = useState('')
+  const fullText = 'Jude & Amor'
+  const [isTypingComplete, setIsTypingComplete] = useState(false)
+  
+  const [showRsvpModal, setShowRsvpModal] = useState(false)
+  const [invitationData, setInvitationData] = useState<any>(null)
+  const [loadingInvitation, setLoadingInvitation] = useState(false)
+  const [rsvpSubmitted, setRsvpSubmitted] = useState(false)
+
+  // Typewriter effect
+  useEffect(() => {
+    let currentIndex = 0
+    const typingSpeed = 150 // milliseconds per character
+    
+    const typingInterval = setInterval(() => {
+      if (currentIndex <= fullText.length) {
+        setDisplayedText(fullText.slice(0, currentIndex))
+        currentIndex++
+      } else {
+        setIsTypingComplete(true)
+        clearInterval(typingInterval)
+      }
+    }, typingSpeed)
+
+    return () => clearInterval(typingInterval)
+  }, [])
+
+  // Load invitation data if family token is present
+  useEffect(() => {
+    const loadInvitation = async () => {
+      if (!familyToken) return
+      
+      setLoadingInvitation(true)
+      try {
+        const data = await invitationService.getInvitationByToken(familyToken)
+        setInvitationData(data)
+      } catch (error) {
+        console.error('Failed to load invitation:', error)
+      } finally {
+        setLoadingInvitation(false)
+      }
+    }
+    
+    loadInvitation()
+  }, [familyToken])
+
+  // Countdown timer
+  useEffect(() => {
+    const targetDate = new Date('2025-12-20T15:00:00') // December 20, 2025 at 3:00 PM
+    
+    const interval = setInterval(() => {
+      const now = new Date().getTime()
+      const distance = targetDate.getTime() - now
+
+      if (distance < 0) {
+        clearInterval(interval)
+        return
+      }
+
+      setTimeLeft({
+        days: Math.floor(distance / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+        minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+        seconds: Math.floor((distance % (1000 * 60)) / 1000),
+      })
+    }, 1000)
+
+    return () => clearInterval(interval)
+  }, [])
+  
+  const handleRsvpClick = () => {
+    if (!familyToken) {
+      alert('This invitation link is not valid. Please use the link provided in your invitation email.')
+      return
+    }
+    
+    if (!invitationData) {
+      alert('Loading invitation data. Please try again in a moment.')
+      return
+    }
+    
+    setShowRsvpModal(true)
+  }
+  
+  const handleRsvpSubmit = () => {
+    setShowRsvpModal(false)
+    setRsvpSubmitted(true)
+  }
+
+  const storyMilestones = [
+    {
+      number: 1,
+      title: 'How We Met',
+      description: 'We met while serving in church ministry, unaware of how meaningful that moment would become. What started as friendship grew into a special bond through faith.',
+      image: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=80',
+    },
+    {
+      number: 2,
+      title: 'Dreams Together',
+      description: 'We found love in the simple moments—shared dreams and quiet support. Our hearts kept moving in the same direction, always dreaming together.',
+      image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80',
+    },
+    {
+      number: 3,
+      title: 'The Promise',
+      description: 'Though challenges came our way, our love remained steadfast. With God at the center, we chose to wait for the right time.',
+      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80',
+    },
+    {
+      number: 4,
+      title: 'Our Future',
+      description: 'Today we celebrate a promise made possible by grace. With faith as our foundation, we step into the future together.',
+      image: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=800&q=80',
+    },
+  ]
+
+  const timeline = [
+    {
+      time: '12:00 PM',
+      title: 'Guest Arrival & Registration',
+      description: 'Join us as we gather to celebrate our special day. Please arrive on time for registration.',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      ),
+    },
+    {
+      time: '1:00 PM',
+      title: 'The Ceremony',
+      description: 'Witness our vows and the beginning of our journey together as we exchange rings and promises.',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      ),
+    },
+    {
+      time: '3:00 PM',
+      title: 'Refreshments & Photos',
+      description: 'Enjoy light refreshments and capture beautiful moments with our loved ones at the photobooth.',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      ),
+    },
+    {
+      time: '5:00 PM',
+      title: 'Dinner & Speeches',
+      description: 'A delicious meal followed by touching speeches from our closest family and friends.',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z" />
+        </svg>
+      ),
+    },
+    {
+      time: '6:00 PM',
+      title: 'Dancing & Celebration',
+      description: "Let's celebrate with music and dancing as we create unforgettable memories together.",
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+        </svg>
+      ),
+    },
+  ]
+
+  const galleryImages = [
+    'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80',
+    'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80',
+    'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80',
+    'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600&q=80',
+    'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80',
+    'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80',
+  ]
+
+  return (
+    <div className="min-h-screen bg-[#1a1f2e]">
+        <style>{`
+          @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+          }
+          .animate-blink {
+            animation: blink 1s infinite;
+          }
+        `}</style>
+        
+        {/* Hero Section */}
+        <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-[#252b3b] to-[#1a1f2e]">
+          <div className="absolute inset-0 overflow-hidden">
+            <img 
+              src="/src/assets/images/web-bg-1.jpg"
+              alt="Wedding couple"
+              className="w-full h-full object-cover opacity-20"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1a1f2e]/50 to-[#1a1f2e]" />
+          </div>
+          
+          <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <div className="mb-8">
+              <h1 className="text-6xl md:text-8xl font-serif text-white mb-6 min-h-[120px] flex items-center justify-center" style={{ fontFamily: 'Playfair Display, serif' }}>
+                <span>{displayedText}</span>
+                <span className={`inline-block w-1 h-20 md:h-28 bg-[#e05d38] ml-2 ${isTypingComplete ? 'animate-blink' : ''}`}></span>
+              </h1>
+              
+              <div className="flex items-center justify-center gap-4 text-2xl text-[#e05d38] mb-8">
+                <div className="w-16 h-px bg-[#e05d38]" />
+                <span className="font-light">|</span>
+                <div className="w-16 h-px bg-[#e05d38]" />
+              </div>
+              
+              {/* Wedding Details Card */}
+              <div className="relative bg-white/5 backdrop-blur-md border border-white/10 rounded-lg p-4 max-w-sm mx-auto shadow-2xl">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#e05d38]/10 to-transparent rounded-lg"></div>
+                <div className="relative space-y-2 text-center">
+                  <div className="text-base md:text-lg text-white font-light tracking-wide">
+                    12.20.2025 | Saturday | 3:00 PM
+                  </div>
+                  <div className="pt-2 border-t border-white/10 mt-2">
+                    <div className="text-sm md:text-base text-white font-medium">
+                      Citystate Asturias Hotel Palawan
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h2 className="text-2xl md:text-3xl text-gray-300 mb-12 font-light">
+              Forever starts soon
+            </h2>
+
+            {/* Countdown Timer */}
+            <div className="grid grid-cols-4 gap-4 max-w-2xl mx-auto">
+              {Object.entries(timeLeft).map(([unit, value]) => (
+                <div key={unit} className="bg-[#252b3b]/80 backdrop-blur-sm rounded-lg p-6 border border-gray-700/50">
+                  <div className="text-4xl font-bold text-[#e05d38] mb-2">
+                    {value.toString().padStart(2, '0')}
+                  </div>
+                  <div className="text-sm text-gray-400 uppercase tracking-wide">
+                    {unit}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Scroll Indicator */}
+            <div className="mt-16 animate-bounce">
+              <svg className="w-6 h-6 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* Our Story Section */}
+        <section className="py-20 px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Our Story
+              </h2>
+              <div className="flex items-center justify-center gap-4">
+                <div className="w-16 h-px bg-[#e05d38]" />
+                <svg className="w-4 h-4 text-[#e05d38]" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                </svg>
+                <div className="w-16 h-px bg-[#e05d38]" />
+              </div>
+            </div>
+
+            <div className="space-y-24">
+              {storyMilestones.map((milestone, index) => (
+                <div 
+                  key={milestone.number}
+                  className={`flex flex-col ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} gap-8 items-center`}
+                >
+                  <div className="w-full md:w-1/2">
+                    <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                      <img 
+                        src={milestone.image}
+                        alt={milestone.title}
+                        className="w-full h-80 object-cover"
+                      />
+                      <div className="absolute top-4 left-4 w-12 h-12 bg-[#e05d38] rounded-full flex items-center justify-center">
+                        <span className="text-white font-bold text-xl">{milestone.number}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="w-full md:w-1/2">
+                    <div className="bg-[#252b3b] rounded-2xl p-8 border border-gray-700/50">
+                      <h3 className="text-2xl font-semibold text-white mb-4">
+                        {milestone.title}
+                      </h3>
+                      <p className="text-gray-400 leading-relaxed">
+                        {milestone.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Love Quote */}
+            <div className="mt-24 text-center max-w-3xl mx-auto bg-[#252b3b] rounded-2xl p-12 border border-gray-700/50">
+              <svg className="w-12 h-12 text-[#e05d38] mx-auto mb-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+              </svg>
+              <p className="text-xl text-gray-300 mb-4 italic">
+                "Above all, clothe yourselves with love, which binds us all together in perfect harmony."
+              </p>
+              <p className="text-[#e05d38] font-medium">Colossians 3:14</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Wedding Day Timeline */}
+        <section className="py-20 px-6 bg-[#252b3b]/30">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Our Wedding Day
+              </h2>
+              <p className="text-gray-400 text-lg">
+                Join us as we celebrate our love story
+              </p>
+            </div>
+
+            <div className="space-y-8">
+              {timeline.map((event, index) => (
+                <div 
+                  key={index}
+                  className="flex flex-col md:flex-row gap-6 bg-[#252b3b] rounded-xl p-6 border border-gray-700/50 hover:border-[#e05d38]/50 transition-colors"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-[#e05d38] rounded-full flex items-center justify-center flex-shrink-0">
+                      {event.icon}
+                    </div>
+                    <div className="text-[#e05d38] font-bold text-lg whitespace-nowrap">
+                      {event.time}
+                    </div>
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-xl font-semibold text-white mb-2">
+                      {event.title}
+                    </h3>
+                    <p className="text-gray-400">
+                      {event.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Venue Section */}
+        <section className="py-20 px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Venue
+              </h2>
+              <p className="text-gray-400 text-lg">Where we'll say "I do"</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="rounded-2xl overflow-hidden shadow-2xl h-full min-h-[400px]">
+                <img 
+                  src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80"
+                  alt="Venue"
+                  className="w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </div>
+              <div className="flex flex-col justify-center bg-[#252b3b] rounded-2xl p-8 border border-gray-700/50">
+                <h3 className="text-3xl font-semibold text-white mb-4">
+                  The Grand Pavilion
+                </h3>
+                <div className="space-y-4 text-gray-400">
+                  <div className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-[#e05d38] flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <div>
+                      <p className="text-white font-medium mb-1">Address</p>
+                      <p>123 Wedding Lane, Celebration City, ST 12345</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-[#e05d38] flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                      <p className="text-white font-medium mb-1">Ceremony Starts</p>
+                      <p>1:00 PM - Please arrive 15 minutes early</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <svg className="w-6 h-6 text-[#e05d38] flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <div>
+                      <p className="text-white font-medium mb-1">Dress Code</p>
+                      <p>Semi-formal attire. Please avoid white.</p>
+                    </div>
+                  </div>
+                </div>
+                <button className="mt-6 px-6 py-3 bg-[#e05d38] hover:bg-[#c94d2a] text-white rounded-lg transition-colors font-medium">
+                  Get Directions
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Photo Gallery */}
+        <section className="py-20 px-6 bg-[#252b3b]/30">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Our Moments
+              </h2>
+              <p className="text-gray-400 text-lg">
+                Capturing our love story before we say "I do"
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {galleryImages.map((image, index) => (
+                <div 
+                  key={index}
+                  className="relative rounded-xl overflow-hidden shadow-lg group cursor-pointer aspect-square"
+                >
+                  <img 
+                    src={image}
+                    alt={`Gallery ${index + 1}`}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* RSVP Section - Only show if family token is present and valid */}
+        {familyToken && invitationData && (
+          <section className="py-20 px-6">
+            <div className="max-w-2xl mx-auto">
+              <div className="bg-[#252b3b] rounded-2xl p-12 border border-gray-700/50 text-center">
+                <svg className="w-16 h-16 text-[#e05d38] mx-auto mb-6" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+                </svg>
+                <h2 className="text-4xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                  Please RSVP
+                </h2>
+                <p className="text-gray-400 mb-2">RSVP Deadline: November 30, 2025</p>
+                <p className="text-gray-300 mb-8 text-lg">
+                  Your presence would make our day complete
+                </p>
+                <p className="text-gray-400 mb-8">
+                  Please confirm your attendance by clicking the button below. We're excited to celebrate this special moment with you!
+                </p>
+                
+                {rsvpSubmitted ? (
+                  <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-6 mb-4">
+                    <div className="flex items-center justify-center gap-2 text-green-400">
+                      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      </svg>
+                      <span className="font-medium">Thank you! Your RSVP has been submitted.</span>
+                    </div>
+                  </div>
+                ) : (
+                  <button 
+                    onClick={handleRsvpClick}
+                    disabled={loadingInvitation}
+                    className="px-8 py-4 bg-[#e05d38] hover:bg-[#c94d2a] text-white rounded-lg transition-colors font-medium text-lg shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {loadingInvitation ? (
+                      <span className="flex items-center gap-2">
+                        <LoadingSpinner size="sm" />
+                        Loading...
+                      </span>
+                    ) : (
+                      'RSVP'
+                    )}
+                  </button>
+                )}
+                
+                <p className="text-sm text-gray-500 mt-6">
+                  Can't wait to celebrate with you! If you have any questions or special dietary requirements, please let us know.
+                </p>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Footer */}
+        <footer className="py-12 px-6 border-t border-gray-700/50">
+          <div className="max-w-6xl mx-auto text-center">
+            <div className="mb-6">
+              <h3 className="text-2xl font-serif text-white mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Jude & Amor
+              </h3>
+              <p className="text-gray-400">We're grateful to have you as part of our story</p>
+            </div>
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <div className="w-16 h-px bg-gray-700" />
+              <svg className="w-5 h-5 text-[#e05d38]" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
+              </svg>
+              <div className="w-16 h-px bg-gray-700" />
+            </div>
+            <p className="text-sm text-gray-500">
+              With love and gratitude
+            </p>
+          </div>
+        </footer>
+        
+        {/* RSVP Modal */}
+        {showRsvpModal && invitationData && (
+          <RsvpForm
+            invitation={invitationData}
+            onClose={() => setShowRsvpModal(false)}
+            onSubmit={handleRsvpSubmit}
+          />
+        )}
+      </div>
+  )
+}

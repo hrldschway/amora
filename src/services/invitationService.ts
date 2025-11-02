@@ -81,6 +81,17 @@ export const invitationService = {
     }>
   }) {
     try {
+      // Get family data to retrieve event_id
+      const { data: familyData, error: familyError } = await supabase
+        .from('families')
+        .select('event_id')
+        .eq('family_id', familyId)
+        .single()
+
+      if (familyError || !familyData) {
+        throw new Error('Family not found')
+      }
+
       // First check if an RSVP already exists
       const { data: existingRsvp } = await supabase
         .from('rsvps')
@@ -93,6 +104,7 @@ export const invitationService = {
 
       const rsvpPayload = {
         family_id: familyId,
+        event_id: (familyData as any).event_id,
         total_attending: rsvpData.attending_count,
         additional_comments: rsvpData.message,
         dietary_notes: rsvpData.dietary_requirements,
