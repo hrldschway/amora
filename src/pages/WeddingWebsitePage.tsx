@@ -16,18 +16,38 @@ export function WeddingWebsitePage() {
   })
   
   const [displayedText, setDisplayedText] = useState('')
-  const fullText = 'Jude & Amor'
+  const fullText = 'Jude|&|Amor' // Using | as line separator
   const [isTypingComplete, setIsTypingComplete] = useState(false)
   
   const [showRsvpModal, setShowRsvpModal] = useState(false)
   const [invitationData, setInvitationData] = useState<any>(null)
   const [loadingInvitation, setLoadingInvitation] = useState(false)
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false)
+  const [backgroundImage, setBackgroundImage] = useState('')
+
+  // Background image based on viewport width
+  useEffect(() => {
+    const updateBackgroundImage = () => {
+      if (window.innerWidth > 1000) {
+        setBackgroundImage('/src/assets/images/web-bg-1.jpg')
+      } else {
+        setBackgroundImage('/src/assets/images/mobile-web-bg-1.jpg')
+      }
+    }
+
+    // Set initial background
+    updateBackgroundImage()
+
+    // Listen for window resize
+    window.addEventListener('resize', updateBackgroundImage)
+    
+    return () => window.removeEventListener('resize', updateBackgroundImage)
+  }, [])
 
   // Typewriter effect
   useEffect(() => {
     let currentIndex = 0
-    const typingSpeed = 150 // milliseconds per character
+    const typingSpeed = 400 // milliseconds per character (slower for smoother effect)
     
     const typingInterval = setInterval(() => {
       if (currentIndex <= fullText.length) {
@@ -51,6 +71,10 @@ export function WeddingWebsitePage() {
       try {
         const data = await invitationService.getInvitationByToken(familyToken)
         setInvitationData(data)
+        // Check if there's already an RSVP response
+        if (data?.currentRsvp) {
+          setRsvpSubmitted(true)
+        }
       } catch (error) {
         console.error('Failed to load invitation:', error)
       } finally {
@@ -236,41 +260,72 @@ export function WeddingWebsitePage() {
           .animate-blink {
             animation: blink 1s infinite;
           }
+          @keyframes fadeInUp {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+          .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out forwards;
+          }
         `}</style>
         
         {/* Hero Section */}
         <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-[#252b3b] to-[#1a1f2e]">
           <div className="absolute inset-0 overflow-hidden">
-            <img 
-              src="/src/assets/images/web-bg-1.jpg"
-              alt="Wedding couple"
-              className="w-full h-full object-cover opacity-20"
-            />
+            {backgroundImage && (
+              <img 
+                src={backgroundImage}
+                alt="Wedding couple"
+                className="w-full h-full object-cover opacity-20"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1a1f2e]/50 to-[#1a1f2e]" />
           </div>
           
           <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
             <div className="mb-8">
-              <h1 className="text-6xl md:text-8xl font-serif text-white mb-6 min-h-[120px] flex items-center justify-center" style={{ fontFamily: 'Playfair Display, serif' }}>
-                <span>{displayedText}</span>
-                <span className={`inline-block w-1 h-20 md:h-28 bg-[#e05d38] ml-2 ${isTypingComplete ? 'animate-blink' : ''}`}></span>
+              <h1 className="text-6xl md:text-8xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight" style={{ fontFamily: 'Playfair Display, serif' }}>
+                {displayedText.split('|').map((line, index) => (
+                  <span key={index} className="flex items-center justify-center">
+                    {line}
+                    {index === displayedText.split('|').length - 1 && (
+                      <span className={`inline-block w-1 h-20 md:h-28 bg-[#e05d38] ml-2 ${isTypingComplete ? 'animate-blink' : ''}`}></span>
+                    )}
+                  </span>
+                ))}
               </h1>
               
-              <div className="flex items-center justify-center gap-4 text-2xl text-[#e05d38] mb-8">
+              <div 
+                className={`flex items-center justify-center gap-4 text-2xl text-[#e05d38] mb-8 ${
+                  isTypingComplete ? 'opacity-100' : 'opacity-0'
+                }`}
+                style={{ animationDelay: '0.2s', opacity: isTypingComplete ? undefined : 0 }}
+              >
                 <div className="w-16 h-px bg-[#e05d38]" />
                 <span className="font-light">|</span>
                 <div className="w-16 h-px bg-[#e05d38]" />
               </div>
               
               {/* Wedding Details Card */}
-              <div className="relative bg-white/5 backdrop-blur-md border border-white/10 rounded-lg p-4 max-w-sm mx-auto shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#e05d38]/10 to-transparent rounded-lg"></div>
-                <div className="relative space-y-2 text-center">
-                  <div className="text-base md:text-lg text-white font-light tracking-wide">
+              <div 
+                className={`relative bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-lg p-3 md:p-4 max-w-xs md:max-w-sm mx-auto shadow-2xl ${
+                  isTypingComplete ? 'opacity-100' : 'opacity-0'
+                }`}
+                style={{ animationDelay: '0.4s', opacity: isTypingComplete ? undefined : 0 }}
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-[#e05d38]/5 to-transparent rounded-lg"></div>
+                <div className="relative space-y-1.5 md:space-y-2 text-center">
+                  <div className="text-sm md:text-lg text-white font-light tracking-wide">
                     12.20.2025 | Saturday | 3:00 PM
                   </div>
-                  <div className="pt-2 border-t border-white/10 mt-2">
-                    <div className="text-sm md:text-base text-white font-medium">
+                  <div className="pt-1.5 md:pt-2 border-t border-white/10 mt-1.5 md:mt-2">
+                    <div className="text-xs md:text-base text-white font-medium">
                       Citystate Asturias Hotel Palawan
                     </div>
                   </div>
@@ -278,32 +333,42 @@ export function WeddingWebsitePage() {
               </div>
             </div>
 
-            <h2 className="text-2xl md:text-3xl text-gray-300 mb-12 font-light">
-              Forever starts soon
-            </h2>
-
-            {/* Countdown Timer */}
-            <div className="grid grid-cols-4 gap-4 max-w-2xl mx-auto">
-              {Object.entries(timeLeft).map(([unit, value]) => (
-                <div key={unit} className="bg-[#252b3b]/80 backdrop-blur-sm rounded-lg p-6 border border-gray-700/50">
-                  <div className="text-4xl font-bold text-[#e05d38] mb-2">
-                    {value.toString().padStart(2, '0')}
-                  </div>
-                  <div className="text-sm text-gray-400 uppercase tracking-wide">
-                    {unit}
-                  </div>
-                </div>
-              ))}
-            </div>
-
             {/* Scroll Indicator */}
-            <div className="mt-16 animate-bounce">
+            <div 
+              className={`mt-16 ${
+                isTypingComplete ? 'animate-bounce opacity-100' : 'opacity-0'
+              }`}
+              style={{ animationDelay: '0.6s', opacity: isTypingComplete ? undefined : 0 }}
+            >
               <svg className="w-6 h-6 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
               </svg>
             </div>
           </div>
         </div>
+
+        {/* Countdown Section */}
+        <section className="py-20 px-6 bg-[#252b3b]/30">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-2xl md:text-3xl text-gray-300 mb-12 font-light">
+              Forever starts soon
+            </h2>
+
+            {/* Countdown Timer */}
+            <div className="grid grid-cols-4 gap-2 md:gap-4 max-w-2xl mx-auto">
+              {Object.entries(timeLeft).map(([unit, value]) => (
+                <div key={unit} className="bg-[#252b3b]/80 backdrop-blur-sm rounded-lg p-3 md:p-6 border border-gray-700/50">
+                  <div className="text-2xl md:text-4xl font-bold text-[#e05d38] mb-1 md:mb-2">
+                    {value.toString().padStart(2, '0')}
+                  </div>
+                  <div className="text-xs md:text-sm text-gray-400 uppercase tracking-wide">
+                    {unit}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
         {/* Our Story Section */}
         <section className="py-20 px-6">
@@ -520,18 +585,39 @@ export function WeddingWebsitePage() {
                 <p className="text-gray-300 mb-8 text-lg">
                   Your presence would make our day complete
                 </p>
-                <p className="text-gray-400 mb-8">
-                  Please confirm your attendance by clicking the button below. We're excited to celebrate this special moment with you!
-                </p>
+                {!rsvpSubmitted && (
+                  <p className="text-gray-400 mb-8">
+                    Please confirm your attendance by clicking the button below. We're excited to celebrate this special moment with you!
+                  </p>
+                )}
                 
                 {rsvpSubmitted ? (
-                  <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-6 mb-4">
-                    <div className="flex items-center justify-center gap-2 text-green-400">
-                      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      <span className="font-medium">Thank you! Your RSVP has been submitted.</span>
+                  <div className="space-y-6">
+                    <div className="bg-green-500/10 border border-green-500/20 rounded-lg p-6">
+                      <div className="flex items-center justify-center gap-2 text-green-400 mb-2">
+                        <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                        <span className="font-medium text-lg">Thank you! Your RSVP has been received.</span>
+                      </div>
+                      <p className="text-green-400/80 text-sm text-center">
+                        We've received your response and can't wait to celebrate with you!
+                      </p>
                     </div>
+                    <button 
+                      onClick={handleRsvpClick}
+                      disabled={loadingInvitation}
+                      className="px-8 py-4 bg-[#e05d38] hover:bg-[#c94d2a] text-white rounded-lg transition-colors font-medium text-lg shadow-xl hover:shadow-2xl disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {loadingInvitation ? (
+                        <span className="flex items-center gap-2">
+                          <LoadingSpinner size="sm" />
+                          Loading...
+                        </span>
+                      ) : (
+                        'Update RSVP'
+                      )}
+                    </button>
                   </div>
                 ) : (
                   <button 
