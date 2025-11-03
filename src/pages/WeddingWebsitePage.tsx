@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { RsvpForm } from '@/components/invitation/RsvpForm'
 import { invitationService } from '@/services/invitationService'
@@ -185,14 +185,46 @@ export function WeddingWebsitePage() {
     },
   ]
 
-  const galleryImages = [
-    'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80',
-    'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80',
-    'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=600&q=80',
-    'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=600&q=80',
-    'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80',
-    'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80',
+  // Import all images from masonry folder
+  const masonryImagePaths = [
+    '/src/assets/massonry/DJI_0032.jpg',
+    '/src/assets/massonry/DJI_0045.jpg',
+    '/src/assets/massonry/DJI_0077.jpg',
+    '/src/assets/massonry/DJI_0083.jpg',
+    '/src/assets/massonry/MRK00156.jpg',
+    '/src/assets/massonry/MRK00157.jpg',
+    '/src/assets/massonry/MRK00175.jpg',
+    '/src/assets/massonry/MRK00076.jpg',
+    '/src/assets/massonry/MRK08961.jpg',
+    '/src/assets/massonry/MRK09205.jpg',
+    '/src/assets/massonry/MRK09214.jpg',
+    '/src/assets/massonry/MRK09218.jpg',
+    '/src/assets/massonry/MRK09234.jpg',
+    '/src/assets/massonry/MRK09411.jpg',
+    '/src/assets/massonry/MRK09612.jpg',
+    '/src/assets/massonry/MRK09785.jpg',
+    '/src/assets/massonry/MRK09790.jpg',
+    '/src/assets/massonry/MRK09792.jpg',
+    '/src/assets/massonry/MRK09833.jpg',
+    '/src/assets/massonry/MRK09909.jpg',
+    '/src/assets/massonry/MRK09930.jpg',
+    '/src/assets/massonry/MRK09952.jpg',
+    '/src/assets/massonry/MRK09963.jpg',
+    '/src/assets/massonry/MRK09998.jpg',
   ]
+
+  // Shuffle function to randomize image order
+  const shuffleArray = (array: string[]) => {
+    const shuffled = [...array]
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+    }
+    return shuffled
+  }
+
+  // Memoize shuffled images so they don't re-shuffle on every render
+  const galleryImages = useMemo(() => shuffleArray(masonryImagePaths), [])
 
   return (
     <div className="min-h-screen bg-[#1a1f2e]">
@@ -435,9 +467,9 @@ export function WeddingWebsitePage() {
           </div>
         </section>
 
-        {/* Photo Gallery */}
+        {/* Photo Gallery - Masonry Layout */}
         <section className="py-20 px-6 bg-[#252b3b]/30">
-          <div className="max-w-6xl mx-auto">
+          <div className="max-w-7xl mx-auto">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
                 Our Moments
@@ -447,16 +479,24 @@ export function WeddingWebsitePage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {/* Masonry Grid - Respects image orientation */}
+            <div className="columns-2 md:columns-3 lg:columns-4 gap-4">
               {galleryImages.map((image, index) => (
                 <div 
                   key={index}
-                  className="relative rounded-xl overflow-hidden shadow-lg group cursor-pointer aspect-square"
+                  className="relative break-inside-avoid mb-4 rounded-xl overflow-hidden shadow-lg group cursor-pointer"
                 >
                   <img 
                     src={image}
                     alt={`Gallery ${index + 1}`}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-110"
+                    loading="lazy"
+                    onLoad={(e) => {
+                      const img = e.currentTarget
+                      const isPortrait = img.naturalHeight > img.naturalWidth
+                      // Add a data attribute for styling if needed
+                      img.setAttribute('data-orientation', isPortrait ? 'portrait' : 'landscape')
+                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
