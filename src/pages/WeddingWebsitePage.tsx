@@ -370,6 +370,116 @@ export function WeddingWebsitePage() {
           </div>
         </section>
 
+        {/* Polaroid Photo Section */}
+        <section className="py-20 px-6 bg-[#1a1f2e]">
+          <div className="max-w-6xl mx-auto">
+            <div className="flex flex-wrap justify-center items-end gap-8 md:gap-12">
+              {/* First Polaroid - Rotated Left */}
+              <div 
+                className="transform -rotate-6 hover:rotate-0 transition-transform duration-300"
+                style={{ 
+                  filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))'
+                }}
+              >
+                <div className="bg-white p-4 pb-12 rounded-sm" style={{ width: '280px' }}>
+                  <div className="relative" style={{ 
+                    clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+                    background: '#f0f0f0'
+                  }}>
+                    <img 
+                      src="/src/assets/massonry/MRK09234.jpg"
+                      alt="Soulmates"
+                      className="w-full h-64 object-cover"
+                      loading="lazy"
+                    />
+                    {/* Tape effect */}
+                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40" 
+                      style={{ 
+                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)',
+                        transform: 'translateX(-50%) rotate(-2deg)'
+                      }}
+                    />
+                  </div>
+                  <div className="mt-4 text-center">
+                    <p className="text-gray-700 font-handwriting text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
+                      Soulmates
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Second Polaroid - Straight */}
+              <div 
+                className="transform hover:scale-105 transition-transform duration-300"
+                style={{ 
+                  filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))',
+                  marginTop: '-2rem'
+                }}
+              >
+                <div className="bg-white p-4 pb-12 rounded-sm" style={{ width: '280px' }}>
+                  <div className="relative" style={{ 
+                    clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+                    background: '#f0f0f0'
+                  }}>
+                    <img 
+                      src="/src/assets/massonry/MRK09218.jpg"
+                      alt="Forever"
+                      className="w-full h-64 object-cover"
+                      loading="lazy"
+                    />
+                    {/* Tape effect */}
+                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40" 
+                      style={{ 
+                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)',
+                        transform: 'translateX(-50%)'
+                      }}
+                    />
+                  </div>
+                  <div className="mt-4 text-center">
+                    <p className="text-gray-700 font-handwriting text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
+                      Forever
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Third Polaroid - Rotated Right */}
+              <div 
+                className="transform rotate-6 hover:rotate-0 transition-transform duration-300"
+                style={{ 
+                  filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))'
+                }}
+              >
+                <div className="bg-white p-4 pb-12 rounded-sm" style={{ width: '280px' }}>
+                  <div className="relative" style={{ 
+                    clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+                    background: '#f0f0f0'
+                  }}>
+                    <img 
+                      src="/src/assets/massonry/MRK09214.jpg"
+                      alt="Beloved"
+                      className="w-full h-64 object-cover"
+                      loading="lazy"
+                    />
+                    {/* Tape effect */}
+                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40" 
+                      style={{ 
+                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)',
+                        transform: 'translateX(-50%) rotate(2deg)'
+                      }}
+                    />
+                  </div>
+                  <div className="mt-4 text-center">
+                    <p className="text-gray-700 font-handwriting text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
+                      Beloved
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Our Story Section */}
         <section className="py-20 px-6">
           <div className="max-w-6xl mx-auto">
