@@ -24,6 +24,7 @@ export function WeddingWebsitePage() {
   const [loadingInvitation, setLoadingInvitation] = useState(false)
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false)
   const [backgroundImage, setBackgroundImage] = useState('')
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
 
   // Background image based on viewport width
   useEffect(() => {
@@ -132,7 +133,7 @@ export function WeddingWebsitePage() {
     title: 'Venue',
     subtitle: 'Where we\'ll say "I do"',
     name: 'Citystate Asturias Hotel Palawan',
-    address: 'Rizal Avenue Extension, Puerto Princesa, Palawan',
+    address: 'South National Highway, Tiniguiban, Puerto Princesa City',
     image: '/src/assets/images/venue.jpg'
   }
 
@@ -620,9 +621,12 @@ export function WeddingWebsitePage() {
                 />
               </div>
               <div className="flex flex-col justify-center bg-[#252b3b] rounded-2xl p-6 md:p-8 border border-gray-700/50 w-full">
-                <h3 className="text-3xl font-semibold text-white mb-4">
+                <h3 className="text-3xl font-semibold text-white mb-2">
                   {venue.name}
                 </h3>
+                <p className="text-[#e05d38] text-sm mb-6 italic">
+                  Ceremony & Reception
+                </p>
                 <div className="space-y-4 text-gray-400">
                   <div className="flex items-start gap-3">
                     <svg className="w-6 h-6 text-[#e05d38] flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -639,8 +643,8 @@ export function WeddingWebsitePage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <div>
-                      <p className="text-white font-medium mb-1">Ceremony Starts</p>
-                      <p>1:00 PM - Please arrive 15 minutes early</p>
+                      <p className="text-white font-medium mb-1">Ceremony</p>
+                      <p>3:00 PM - Please arrive 15 minutes early</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -648,8 +652,8 @@ export function WeddingWebsitePage() {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                     <div>
-                      <p className="text-white font-medium mb-1">Dress Code</p>
-                      <p>Semi-formal attire. Please avoid white.</p>
+                      <p className="text-white font-medium mb-1">One Venue</p>
+                      <p>Both ceremony and reception will be held at the same location for your convenience</p>
                     </div>
                   </div>
                 </div>
@@ -661,8 +665,129 @@ export function WeddingWebsitePage() {
           </div>
         </section>
 
-        {/* Photo Gallery - Masonry Layout */}
+        {/* Attire Guide Section */}
         <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
+          <div className="max-w-6xl mx-auto w-full">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Attire Guide
+              </h2>
+              <p className="text-gray-400 text-lg mb-2">
+                Dress to impress in our wedding colors
+              </p>
+              <p className="text-gray-500 text-sm">
+                Semi-formal attire recommended
+              </p>
+            </div>
+
+            {/* Two Cards Layout */}
+            <div className="grid md:grid-cols-2 gap-8 mb-12">
+              {/* Principal Sponsors Card */}
+              <div className="bg-[#252b3b] rounded-2xl p-8 border border-gray-700/50 w-full">
+                <h3 className="text-2xl font-serif text-white mb-4 text-center" style={{ fontFamily: 'Playfair Display, serif' }}>
+                  For Principal Sponsors
+                </h3>
+                <p className="text-gray-400 text-center mb-6">
+                  Formal Attire
+                </p>
+                <div className="space-y-4">
+                  <div>
+                    <p className="text-white font-medium mb-2">Ladies</p>
+                    <p className="text-gray-400 text-sm">
+                      Formal Dress
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-gray-700/50">
+                    <p className="text-white font-medium mb-2">Gentlemen</p>
+                    <p className="text-gray-400 text-sm">
+                      Barong Tagalog
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Guests Card */}
+              <div className="bg-[#252b3b] rounded-2xl p-8 border border-gray-700/50 w-full">
+                <h3 className="text-2xl font-serif text-white mb-4 text-center" style={{ fontFamily: 'Playfair Display, serif' }}>
+                  For Guests
+                </h3>
+                <p className="text-gray-400 text-center mb-6">
+                  Semi-Formal Attire
+                </p>
+                <div className="space-y-4">
+                  <div>
+                    <p className="text-white font-medium mb-2">Ladies</p>
+                    <p className="text-gray-400 text-sm">
+                      Semi-formal Dress
+                    </p>
+                  </div>
+                  <div className="pt-4 border-t border-gray-700/50">
+                    <p className="text-white font-medium mb-2">Gentlemen</p>
+                    <p className="text-gray-400 text-sm">
+                      Polo/Longsleeves Polo/Polo Shirt
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Color Palette Section */}
+            <div className="bg-[#1a1f2e] rounded-2xl p-8 md:p-12 border border-gray-700/50">
+              <h3 className="text-2xl md:text-3xl font-serif text-white mb-6 text-center" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Recommended Color Palette
+              </h3>
+              <p className="text-gray-400 text-center mb-8 text-sm md:text-base">
+                Consider these elegant colors when choosing your attire
+              </p>
+              
+              {/* Color Swatches */}
+              <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 mb-8">
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-gray-700/50 shadow-xl transition-transform hover:scale-110" style={{ backgroundColor: '#F2C9AE' }}></div>
+                  <span className="text-gray-400 text-xs mt-2">#F2C9AE</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-gray-700/50 shadow-xl transition-transform hover:scale-110" style={{ backgroundColor: '#E4AF99' }}></div>
+                  <span className="text-gray-400 text-xs mt-2">#E4AF99</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-gray-700/50 shadow-xl transition-transform hover:scale-110" style={{ backgroundColor: '#DD9969' }}></div>
+                  <span className="text-gray-400 text-xs mt-2">#DD9969</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-gray-700/50 shadow-xl transition-transform hover:scale-110" style={{ backgroundColor: '#D67C54' }}></div>
+                  <span className="text-gray-400 text-xs mt-2">#D67C54</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-gray-700/50 shadow-xl transition-transform hover:scale-110" style={{ backgroundColor: '#BF5E3B' }}></div>
+                  <span className="text-gray-400 text-xs mt-2">#BF5E3B</span>
+                </div>
+                <div className="flex flex-col items-center">
+                  <div className="w-16 h-16 md:w-20 md:h-20 rounded-full border-4 border-gray-700/50 shadow-xl transition-transform hover:scale-110" style={{ backgroundColor: '#9E5F35' }}></div>
+                  <span className="text-gray-400 text-xs mt-2">#9E5F35</span>
+                </div>
+              </div>
+
+              {/* Additional Notes */}
+              <div className="bg-[#252b3b]/50 rounded-lg p-6 border border-gray-700/30">
+                <div className="flex items-start gap-3">
+                  <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                  </svg>
+                  <div>
+                    <p className="text-white font-medium mb-2">Please Note</p>
+                    <ul className="text-gray-400 text-sm space-y-1">
+                      <li>• Kindly avoid wearing black or white clothing</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Photo Gallery - Masonry Layout */}
+        <section className="py-20 px-4 md:px-6 bg-[#1a1f2e] overflow-hidden">
           <div className="max-w-7xl mx-auto w-full">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
@@ -773,6 +898,218 @@ export function WeddingWebsitePage() {
           </section>
         )}
 
+        {/* FAQ Section */}
+        <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
+          <div className="max-w-4xl mx-auto w-full">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Frequently Asked Questions
+              </h2>
+              <p className="text-gray-400 text-base md:text-lg">
+                We've compiled answers to the most common questions about our wedding day. If you have additional questions, please don't hesitate to contact us.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {/* FAQ 1 */}
+              <div className="bg-[#252b3b] rounded-lg border border-gray-700/50 overflow-hidden">
+                <button
+                  onClick={() => setOpenFaqIndex(openFaqIndex === 0 ? null : 0)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#1a1f2e] transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span className="text-white font-medium">What happens during the ceremony?</span>
+                  </div>
+                  <svg 
+                    className={`w-5 h-5 text-gray-400 transition-transform ${openFaqIndex === 0 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {openFaqIndex === 0 && (
+                  <div className="px-6 pb-4 text-gray-400 text-sm md:text-base border-t border-gray-700/30 pt-4 animate-fadeInUp">
+                    <p>The ceremony will include traditional wedding vows, exchange of rings, and special blessings. Our officiant, Rev. Fidel Guinmapang, will guide the ceremony. The entire ceremony is expected to last approximately 45 minutes to an hour.</p>
+                  </div>
+                )}
+              </div>
+
+              {/* FAQ 2 */}
+              <div className="bg-[#252b3b] rounded-lg border border-gray-700/50 overflow-hidden">
+                <button
+                  onClick={() => setOpenFaqIndex(openFaqIndex === 1 ? null : 1)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#1a1f2e] transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-white font-medium">What time should I arrive?</span>
+                  </div>
+                  <svg 
+                    className={`w-5 h-5 text-gray-400 transition-transform ${openFaqIndex === 1 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {openFaqIndex === 1 && (
+                  <div className="px-6 pb-4 text-gray-400 text-sm md:text-base border-t border-gray-700/30 pt-4 animate-fadeInUp">
+                    <p>The ceremony begins promptly at 3:00 PM. We recommend arriving at least 15-20 minutes early to allow time for parking, finding your seat, and settling in before the ceremony starts.</p>
+                  </div>
+                )}
+              </div>
+
+              {/* FAQ 3 */}
+              <div className="bg-[#252b3b] rounded-lg border border-gray-700/50 overflow-hidden">
+                <button
+                  onClick={() => setOpenFaqIndex(openFaqIndex === 2 ? null : 2)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#1a1f2e] transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span className="text-white font-medium">Can I bring someone with me?</span>
+                  </div>
+                  <svg 
+                    className={`w-5 h-5 text-gray-400 transition-transform ${openFaqIndex === 2 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {openFaqIndex === 2 && (
+                  <div className="px-6 pb-4 text-gray-400 text-sm md:text-base border-t border-gray-700/30 pt-4 animate-fadeInUp">
+                    <p>Due to venue capacity and catering arrangements, we can only accommodate the guests formally invited. Please check your invitation for the number of seats reserved under your name. If you have any questions about your invitation, please contact us directly.</p>
+                  </div>
+                )}
+              </div>
+
+              {/* FAQ 4 */}
+              <div className="bg-[#252b3b] rounded-lg border border-gray-700/50 overflow-hidden">
+                <button
+                  onClick={() => setOpenFaqIndex(openFaqIndex === 3 ? null : 3)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#1a1f2e] transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                    </svg>
+                    <span className="text-white font-medium">When is the appropriate time to leave?</span>
+                  </div>
+                  <svg 
+                    className={`w-5 h-5 text-gray-400 transition-transform ${openFaqIndex === 3 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {openFaqIndex === 3 && (
+                  <div className="px-6 pb-4 text-gray-400 text-sm md:text-base border-t border-gray-700/30 pt-4 animate-fadeInUp">
+                    <p>The reception will conclude around 9:00 PM. However, you're welcome to stay and celebrate with us for the entire evening! If you need to leave early, we understand. Just try to do so discreetly during a transition between activities rather than during speeches or special dances.</p>
+                  </div>
+                )}
+              </div>
+
+              {/* FAQ 5 */}
+              <div className="bg-[#252b3b] rounded-lg border border-gray-700/50 overflow-hidden">
+                <button
+                  onClick={() => setOpenFaqIndex(openFaqIndex === 4 ? null : 4)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#1a1f2e] transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    <span className="text-white font-medium">Do we really need to RSVP?</span>
+                  </div>
+                  <svg 
+                    className={`w-5 h-5 text-gray-400 transition-transform ${openFaqIndex === 4 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {openFaqIndex === 4 && (
+                  <div className="px-6 pb-4 text-gray-400 text-sm md:text-base border-t border-gray-700/30 pt-4 animate-fadeInUp">
+                    <p>Yes, please! Your RSVP helps us finalize our headcount for catering, seating arrangements, and other important details. We kindly request that you respond by November 30, 2025, so we can ensure everything is perfectly prepared for your attendance.</p>
+                  </div>
+                )}
+              </div>
+
+              {/* FAQ 6 */}
+              <div className="bg-[#252b3b] rounded-lg border border-gray-700/50 overflow-hidden">
+                <button
+                  onClick={() => setOpenFaqIndex(openFaqIndex === 5 ? null : 5)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#1a1f2e] transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    <span className="text-white font-medium text-sm md:text-base">I already answered YES to the RSVP but something came up and cannot attend anymore. What should I do?</span>
+                  </div>
+                  <svg 
+                    className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ${openFaqIndex === 5 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {openFaqIndex === 5 && (
+                  <div className="px-6 pb-4 text-gray-400 text-sm md:text-base border-t border-gray-700/30 pt-4 animate-fadeInUp">
+                    <p>We understand that plans can change! Please contact us as soon as possible to let us know. You can also update your RSVP through the invitation link we sent you. This will help us adjust our arrangements accordingly. We'll miss celebrating with you, but we appreciate you letting us know.</p>
+                  </div>
+                )}
+              </div>
+
+              {/* FAQ 7 */}
+              <div className="bg-[#252b3b] rounded-lg border border-gray-700/50 overflow-hidden">
+                <button
+                  onClick={() => setOpenFaqIndex(openFaqIndex === 6 ? null : 6)}
+                  className="w-full px-6 py-4 flex items-center justify-between text-left hover:bg-[#1a1f2e] transition-colors"
+                >
+                  <div className="flex items-center gap-3">
+                    <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span className="text-white font-medium text-sm md:text-base">I already said no to the RSVP but my schedule cleared up and I can attend now. What should I do?</span>
+                  </div>
+                  <svg 
+                    className={`w-5 h-5 text-gray-400 transition-transform flex-shrink-0 ${openFaqIndex === 6 ? 'rotate-180' : ''}`}
+                    fill="none" 
+                    stroke="currentColor" 
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+                {openFaqIndex === 6 && (
+                  <div className="px-6 pb-4 text-gray-400 text-sm md:text-base border-t border-gray-700/30 pt-4 animate-fadeInUp">
+                    <p>That's wonderful news! We'd love to have you join us. Please contact us directly as soon as possible so we can check if we can accommodate the change. You can also try updating your RSVP through your invitation link. Due to final catering counts, we'll do our best to include you, but please reach out to us first to confirm availability.</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Footer */}
         <footer className="py-12 px-4 md:px-6 border-t border-gray-700/50 overflow-hidden">
           <div className="max-w-6xl mx-auto text-center w-full">
@@ -789,9 +1126,16 @@ export function WeddingWebsitePage() {
               </svg>
               <div className="w-16 h-px bg-gray-700" />
             </div>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 mb-6">
               With love and gratitude
             </p>
+            
+            {/* Credits */}
+            <div className="pt-6 border-t border-gray-700/30">
+              <p className="text-xs text-gray-600">
+                Website designed by Herald Jude T. Magbanua of SprintyDigital
+              </p>
+            </div>
           </div>
         </footer>
         
