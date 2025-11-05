@@ -128,11 +128,19 @@ export function WeddingWebsitePage() {
     setRsvpSubmitted(true)
   }
 
+  const venue = {
+    title: 'Venue',
+    subtitle: 'Where we\'ll say "I do"',
+    name: 'Citystate Asturias Hotel Palawan',
+    address: 'Rizal Avenue Extension, Puerto Princesa, Palawan',
+    image: '/src/assets/images/venue.jpg'
+  }
+
   const storyMilestones = [
     {
       number: 1,
       title: 'How We Met',
-      description: 'We met while serving in church ministry, unaware of how meaningful that moment would become. What started as friendship grew into a special bond through faith.',
+      description: 'We met through Facebook Dating, not knowing that a simple match would lead to something truly meaningful. What began as a warm and easy connection soon grew into a special bond, strengthened by faith and shared values.',
       image: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=80',
     },
     {
@@ -251,7 +259,7 @@ export function WeddingWebsitePage() {
   const galleryImages = useMemo(() => shuffleArray(masonryImagePaths), [])
 
   return (
-    <div className="min-h-screen bg-[#1a1f2e]">
+    <div className="min-h-screen bg-[#1a1f2e] overflow-x-hidden w-full">
         <style>{`
           @keyframes blink {
             0%, 49% { opacity: 1; }
@@ -273,10 +281,22 @@ export function WeddingWebsitePage() {
           .animate-fadeInUp {
             animation: fadeInUp 0.8s ease-out forwards;
           }
+          html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+            position: relative;
+          }
+          * {
+            box-sizing: border-box;
+          }
+          section {
+            max-width: 100vw;
+            overflow-x: hidden;
+          }
         `}</style>
         
         {/* Hero Section */}
-        <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-[#252b3b] to-[#1a1f2e]">
+        <div className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-[#252b3b] to-[#1a1f2e] overflow-hidden">
           <div className="absolute inset-0 overflow-hidden">
             {backgroundImage && (
               <img 
@@ -288,14 +308,14 @@ export function WeddingWebsitePage() {
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1a1f2e]/50 to-[#1a1f2e]" />
           </div>
           
-          <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-            <div className="mb-8">
-              <h1 className="text-6xl md:text-8xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight" style={{ fontFamily: 'Playfair Display, serif' }}>
+          <div className="relative z-10 text-center px-4 md:px-6 max-w-4xl mx-auto w-full">
+            <div className="mb-8 w-full">
+              <h1 className="text-5xl md:text-6xl lg:text-8xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight" style={{ fontFamily: 'Playfair Display, serif' }}>
                 {displayedText.split('|').map((line, index) => (
-                  <span key={index} className="flex items-center justify-center">
+                  <span key={index} className="flex items-center justify-center break-words">
                     {line}
                     {index === displayedText.split('|').length - 1 && (
-                      <span className={`inline-block w-1 h-20 md:h-28 bg-[#e05d38] ml-2 ${isTypingComplete ? 'animate-blink' : ''}`}></span>
+                      <span className={`inline-block w-1 h-16 md:h-20 lg:h-28 bg-[#e05d38] ml-2 ${isTypingComplete ? 'animate-blink' : ''}`}></span>
                     )}
                   </span>
                 ))}
@@ -348,20 +368,20 @@ export function WeddingWebsitePage() {
         </div>
 
         {/* Countdown Section */}
-        <section className="py-20 px-6 bg-[#252b3b]/30">
-          <div className="max-w-4xl mx-auto text-center">
+        <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
+          <div className="max-w-4xl mx-auto text-center w-full">
             <h2 className="text-2xl md:text-3xl text-gray-300 mb-12 font-light">
               Forever starts soon
             </h2>
 
             {/* Countdown Timer */}
-            <div className="grid grid-cols-4 gap-2 md:gap-4 max-w-2xl mx-auto">
+            <div className="grid grid-cols-4 gap-2 md:gap-4 max-w-2xl mx-auto w-full px-2">
               {Object.entries(timeLeft).map(([unit, value]) => (
-                <div key={unit} className="bg-[#252b3b]/80 backdrop-blur-sm rounded-lg p-3 md:p-6 border border-gray-700/50">
-                  <div className="text-2xl md:text-4xl font-bold text-[#e05d38] mb-1 md:mb-2">
+                <div key={unit} className="bg-[#252b3b]/80 backdrop-blur-sm rounded-lg p-2 md:p-6 border border-gray-700/50 min-w-0">
+                  <div className="text-xl md:text-4xl font-bold text-[#e05d38] mb-1 md:mb-2">
                     {value.toString().padStart(2, '0')}
                   </div>
-                  <div className="text-xs md:text-sm text-gray-400 uppercase tracking-wide">
+                  <div className="text-[10px] md:text-sm text-gray-400 uppercase tracking-wide">
                     {unit}
                   </div>
                 </div>
@@ -371,37 +391,37 @@ export function WeddingWebsitePage() {
         </section>
 
         {/* Polaroid Photo Section */}
-        <section className="py-20 px-6 bg-[#1a1f2e]">
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-wrap justify-center items-end gap-8 md:gap-12">
+        <section className="py-20 px-4 md:px-6 bg-[#1a1f2e] overflow-hidden w-full">
+          <div className="max-w-6xl mx-auto w-full">
+            <div className="flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-6 md:gap-12 w-full">
               {/* First Polaroid - Rotated Left */}
               <div 
-                className="transform -rotate-6 hover:rotate-0 transition-transform duration-300"
+                className="md:-rotate-6 md:hover:rotate-0 transition-transform duration-300 flex-shrink-0"
                 style={{ 
-                  filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))'
+                  filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))',
+                  width: 'min(260px, calc(100vw - 2rem))',
+                  maxWidth: '280px'
                 }}
               >
-                <div className="bg-white p-4 pb-12 rounded-sm" style={{ width: '280px' }}>
+                <div className="bg-white p-3 md:p-4 pb-10 md:pb-12 rounded-sm">
                   <div className="relative" style={{ 
-                    clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
                     background: '#f0f0f0'
                   }}>
                     <img 
                       src="/src/assets/massonry/MRK09234.jpg"
                       alt="Soulmates"
-                      className="w-full h-64 object-cover"
+                      className="w-full h-56 md:h-64 object-cover"
                       loading="lazy"
                     />
                     {/* Tape effect */}
-                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40" 
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40 -rotate-2" 
                       style={{ 
-                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)',
-                        transform: 'translateX(-50%) rotate(-2deg)'
+                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)'
                       }}
                     />
                   </div>
-                  <div className="mt-4 text-center">
-                    <p className="text-gray-700 font-handwriting text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
+                  <div className="mt-3 md:mt-4 text-center">
+                    <p className="text-gray-700 font-handwriting text-lg md:text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
                       Soulmates
                     </p>
                   </div>
@@ -410,33 +430,32 @@ export function WeddingWebsitePage() {
 
               {/* Second Polaroid - Straight */}
               <div 
-                className="transform hover:scale-105 transition-transform duration-300"
+                className="hover:scale-105 transition-transform duration-300 flex-shrink-0 md:-mt-8"
                 style={{ 
                   filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))',
-                  marginTop: '-2rem'
+                  width: 'min(260px, calc(100vw - 2rem))',
+                  maxWidth: '280px'
                 }}
               >
-                <div className="bg-white p-4 pb-12 rounded-sm" style={{ width: '280px' }}>
+                <div className="bg-white p-3 md:p-4 pb-10 md:pb-12 rounded-sm">
                   <div className="relative" style={{ 
-                    clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
                     background: '#f0f0f0'
                   }}>
                     <img 
                       src="/src/assets/massonry/MRK09218.jpg"
                       alt="Forever"
-                      className="w-full h-64 object-cover"
+                      className="w-full h-56 md:h-64 object-cover"
                       loading="lazy"
                     />
                     {/* Tape effect */}
-                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40" 
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40" 
                       style={{ 
-                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)',
-                        transform: 'translateX(-50%)'
+                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)'
                       }}
                     />
                   </div>
-                  <div className="mt-4 text-center">
-                    <p className="text-gray-700 font-handwriting text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
+                  <div className="mt-3 md:mt-4 text-center">
+                    <p className="text-gray-700 font-handwriting text-lg md:text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
                       Forever
                     </p>
                   </div>
@@ -445,32 +464,32 @@ export function WeddingWebsitePage() {
 
               {/* Third Polaroid - Rotated Right */}
               <div 
-                className="transform rotate-6 hover:rotate-0 transition-transform duration-300"
+                className="md:rotate-6 md:hover:rotate-0 transition-transform duration-300 flex-shrink-0"
                 style={{ 
-                  filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))'
+                  filter: 'drop-shadow(0 20px 40px rgba(0,0,0,0.5))',
+                  width: 'min(260px, calc(100vw - 2rem))',
+                  maxWidth: '280px'
                 }}
               >
-                <div className="bg-white p-4 pb-12 rounded-sm" style={{ width: '280px' }}>
+                <div className="bg-white p-3 md:p-4 pb-10 md:pb-12 rounded-sm">
                   <div className="relative" style={{ 
-                    clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
                     background: '#f0f0f0'
                   }}>
                     <img 
                       src="/src/assets/massonry/MRK09214.jpg"
                       alt="Beloved"
-                      className="w-full h-64 object-cover"
+                      className="w-full h-56 md:h-64 object-cover"
                       loading="lazy"
                     />
                     {/* Tape effect */}
-                    <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40" 
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40 rotate-2" 
                       style={{ 
-                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)',
-                        transform: 'translateX(-50%) rotate(2deg)'
+                        boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)'
                       }}
                     />
                   </div>
-                  <div className="mt-4 text-center">
-                    <p className="text-gray-700 font-handwriting text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
+                  <div className="mt-3 md:mt-4 text-center">
+                    <p className="text-gray-700 font-handwriting text-lg md:text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
                       Beloved
                     </p>
                   </div>
@@ -481,8 +500,8 @@ export function WeddingWebsitePage() {
         </section>
 
         {/* Our Story Section */}
-        <section className="py-20 px-6">
-          <div className="max-w-6xl mx-auto">
+        <section className="py-20 px-4 md:px-6 overflow-hidden">
+          <div className="max-w-6xl mx-auto w-full">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
                 Our Story
@@ -542,8 +561,8 @@ export function WeddingWebsitePage() {
         </section>
 
         {/* Wedding Day Timeline */}
-        <section className="py-20 px-6 bg-[#252b3b]/30">
-          <div className="max-w-6xl mx-auto">
+        <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
+          <div className="max-w-6xl mx-auto w-full">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
                 Our Wedding Day
@@ -582,27 +601,27 @@ export function WeddingWebsitePage() {
         </section>
 
         {/* Venue Section */}
-        <section className="py-20 px-6">
-          <div className="max-w-6xl mx-auto">
+        <section className="py-20 px-4 md:px-6 overflow-hidden">
+          <div className="max-w-6xl mx-auto w-full">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-                Venue
+                {venue.title}
               </h2>
-              <p className="text-gray-400 text-lg">Where we'll say "I do"</p>
+              <p className="text-gray-400 text-lg">{venue.subtitle}</p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
-              <div className="rounded-2xl overflow-hidden shadow-2xl h-full min-h-[400px]">
+            <div className="grid md:grid-cols-2 gap-6 md:gap-8 w-full">
+              <div className="rounded-2xl overflow-hidden shadow-2xl h-full min-h-[300px] md:min-h-[400px] w-full">
                 <img 
-                  src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800&q=80"
-                  alt="Venue"
-                  className="w-full h-full object-cover"
+                  src={venue.image}
+                  alt={venue.name}
+                  className="w-full h-full object-cover max-w-full"
                   loading="lazy"
                 />
               </div>
-              <div className="flex flex-col justify-center bg-[#252b3b] rounded-2xl p-8 border border-gray-700/50">
+              <div className="flex flex-col justify-center bg-[#252b3b] rounded-2xl p-6 md:p-8 border border-gray-700/50 w-full">
                 <h3 className="text-3xl font-semibold text-white mb-4">
-                  The Grand Pavilion
+                  {venue.name}
                 </h3>
                 <div className="space-y-4 text-gray-400">
                   <div className="flex items-start gap-3">
@@ -612,7 +631,7 @@ export function WeddingWebsitePage() {
                     </svg>
                     <div>
                       <p className="text-white font-medium mb-1">Address</p>
-                      <p>123 Wedding Lane, Celebration City, ST 12345</p>
+                      <p>{venue.address}</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -643,8 +662,8 @@ export function WeddingWebsitePage() {
         </section>
 
         {/* Photo Gallery - Masonry Layout */}
-        <section className="py-20 px-6 bg-[#252b3b]/30">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
+          <div className="max-w-7xl mx-auto w-full">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
                 Our Moments
@@ -655,16 +674,16 @@ export function WeddingWebsitePage() {
             </div>
 
             {/* Masonry Grid - Respects image orientation */}
-            <div className="columns-2 md:columns-3 lg:columns-4 gap-4">
+            <div className="columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4 w-full">
               {galleryImages.map((image, index) => (
                 <div 
                   key={index}
-                  className="relative break-inside-avoid mb-4 rounded-xl overflow-hidden shadow-lg group cursor-pointer"
+                  className="relative break-inside-avoid mb-3 md:mb-4 rounded-xl overflow-hidden shadow-lg group cursor-pointer w-full"
                 >
                   <img 
                     src={image}
                     alt={`Gallery ${index + 1}`}
-                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-110"
+                    className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-110 max-w-full"
                     loading="lazy"
                     onLoad={(e) => {
                       const img = e.currentTarget
@@ -682,8 +701,8 @@ export function WeddingWebsitePage() {
 
         {/* RSVP Section - Only show if family token is present and valid */}
         {familyToken && invitationData && (
-          <section className="py-20 px-6">
-            <div className="max-w-2xl mx-auto">
+          <section className="py-20 px-4 md:px-6 overflow-hidden">
+            <div className="max-w-2xl mx-auto w-full">
               <div className="bg-[#252b3b] rounded-2xl p-12 border border-gray-700/50 text-center">
                 <svg className="w-16 h-16 text-[#e05d38] mx-auto mb-6" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
@@ -755,8 +774,8 @@ export function WeddingWebsitePage() {
         )}
 
         {/* Footer */}
-        <footer className="py-12 px-6 border-t border-gray-700/50">
-          <div className="max-w-6xl mx-auto text-center">
+        <footer className="py-12 px-4 md:px-6 border-t border-gray-700/50 overflow-hidden">
+          <div className="max-w-6xl mx-auto text-center w-full">
             <div className="mb-6">
               <h3 className="text-2xl font-serif text-white mb-2" style={{ fontFamily: 'Playfair Display, serif' }}>
                 Jude & Amor
