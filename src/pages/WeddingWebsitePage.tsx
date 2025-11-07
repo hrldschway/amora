@@ -29,7 +29,7 @@ export function WeddingWebsitePage() {
   // Background image based on viewport width
   useEffect(() => {
     const updateBackgroundImage = () => {
-      if (window.innerWidth > 1000) {
+      if (window.innerWidth > 1024) {
         setBackgroundImage('/src/assets/images/web-bg-1.jpg')
       } else {
         setBackgroundImage('/src/assets/images/mobile-web-bg-1.jpg')

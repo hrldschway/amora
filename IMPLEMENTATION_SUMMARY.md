@@ -58,7 +58,7 @@ src/App.tsx                                       # Wrapped with EventProvider
 
 ```bash
 # Navigate to project directory
-cd c:\projects\wedding-e-invitation
+cd c:\projects\amora
 
 # Apply migration using Supabase CLI
 supabase db push

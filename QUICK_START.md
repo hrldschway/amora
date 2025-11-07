@@ -9,7 +9,7 @@ Your wedding e-invitation system has been upgraded to support **multiple event t
 ### 1. Apply Database Migration
 
 ```bash
-cd c:\projects\wedding-e-invitation
+cd c:\projects\amora
 supabase db push
 ```
 
