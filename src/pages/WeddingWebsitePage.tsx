@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { RsvpForm } from '@/components/invitation/RsvpForm'
 import { invitationService } from '@/services/invitationService'
@@ -19,12 +19,68 @@ export function WeddingWebsitePage() {
   const fullText = 'Jude|&|Amor' // Using | as line separator
   const [isTypingComplete, setIsTypingComplete] = useState(false)
   
+  // Music modal states
+  const [showMusicModal, setShowMusicModal] = useState(true)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const [volume, setVolume] = useState(0.5)
+  const [hasStarted, setHasStarted] = useState(false)
+  const audioRef = useRef<HTMLAudioElement>(null)
+  
   const [showRsvpModal, setShowRsvpModal] = useState(false)
   const [invitationData, setInvitationData] = useState<any>(null)
   const [loadingInvitation, setLoadingInvitation] = useState(false)
   const [rsvpSubmitted, setRsvpSubmitted] = useState(false)
   const [backgroundImage, setBackgroundImage] = useState('')
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null)
+
+  // Handle music modal actions
+  const handlePlayMusic = () => {
+    setShowMusicModal(false)
+    setIsPlaying(true)
+    setHasStarted(true)
+    if (audioRef.current) {
+      audioRef.current.play()
+    }
+    // Scroll to top after closing modal
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const handleContinueSilently = () => {
+    setShowMusicModal(false)
+    setIsPlaying(false)
+    setHasStarted(true)
+    // Scroll to top after closing modal
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }
+
+  const togglePlayPause = () => {
+    if (audioRef.current) {
+      if (isPlaying) {
+        audioRef.current.pause()
+      } else {
+        audioRef.current.play()
+      }
+      setIsPlaying(!isPlaying)
+    }
+  }
+
+  const handleVolumeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newVolume = parseFloat(e.target.value)
+    setVolume(newVolume)
+    if (audioRef.current) {
+      audioRef.current.volume = newVolume
+    }
+  }
+
+  // Initialize audio volume and scroll to top on mount
+  useEffect(() => {
+    // Scroll to top immediately when page loads
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    
+    if (audioRef.current) {
+      audioRef.current.volume = volume
+    }
+  }, [])
 
   // Background image based on viewport width
   useEffect(() => {
@@ -45,8 +101,10 @@ export function WeddingWebsitePage() {
     return () => window.removeEventListener('resize', updateBackgroundImage)
   }, [])
 
-  // Typewriter effect
+  // Typewriter effect - only start when hasStarted is true
   useEffect(() => {
+    if (!hasStarted) return // Don't start typing until music choice is made
+    
     let currentIndex = 0
     const typingSpeed = 400 // milliseconds per character (slower for smoother effect)
     
@@ -61,7 +119,7 @@ export function WeddingWebsitePage() {
     }, typingSpeed)
 
     return () => clearInterval(typingInterval)
-  }, [])
+  }, [hasStarted])
 
   // Load invitation data if family token is present
   useEffect(() => {
@@ -166,9 +224,9 @@ export function WeddingWebsitePage() {
 
   const timeline = [
     {
-      time: '12:00 PM',
-      title: 'Guest Arrival & Registration',
-      description: 'Join us as we gather to celebrate our special day. Please arrive on time for registration.',
+      time: '2:30 PM',
+      title: 'Guest Arrival',
+      description: 'Welcome to our celebration! Please arrive early to settle in, register, and find your seat before the ceremony begins.',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -176,7 +234,7 @@ export function WeddingWebsitePage() {
       ),
     },
     {
-      time: '1:00 PM',
+      time: '3:00 PM',
       title: 'The Ceremony',
       description: 'Witness our vows and the beginning of our journey together as we exchange rings and promises.',
       icon: (
@@ -186,9 +244,9 @@ export function WeddingWebsitePage() {
       ),
     },
     {
-      time: '3:00 PM',
+      time: '4:30 PM',
       title: 'Refreshments & Photos',
-      description: 'Enjoy light refreshments and capture beautiful moments with our loved ones at the photobooth.',
+      description: 'Enjoy light refreshments and capture beautiful moments with us and our loved ones at the photobooth.',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
@@ -197,9 +255,9 @@ export function WeddingWebsitePage() {
       ),
     },
     {
-      time: '5:00 PM',
-      title: 'Dinner & Speeches',
-      description: 'A delicious meal followed by touching speeches from our closest family and friends.',
+      time: '5:30 PM',
+      title: 'Program & Reception',
+      description: 'Join us for an evening program filled with heartfelt speeches, special performances, and warm reception activities.',
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z" />
@@ -208,8 +266,18 @@ export function WeddingWebsitePage() {
     },
     {
       time: '6:00 PM',
-      title: 'Dancing & Celebration',
-      description: "Let's celebrate with music and dancing as we create unforgettable memories together.",
+      title: 'Dinner',
+      description: 'Savor a delicious meal specially prepared for our celebration. Enjoy great food and company at your tables.',
+      icon: (
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+        </svg>
+      ),
+    },
+    {
+      time: '7:00 PM',
+      title: 'Party Time',
+      description: "Let's celebrate with music, dancing, and unforgettable moments! Join us on the dance floor for a night of joy and celebration.",
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
@@ -261,6 +329,103 @@ export function WeddingWebsitePage() {
 
   return (
     <div className="min-h-screen bg-[#1a1f2e] overflow-x-hidden w-full">
+        {/* Hidden Audio Element */}
+        <audio ref={audioRef} loop>
+          <source src="/WhenGodMadeYou.mp3" type="audio/mpeg" />
+        </audio>
+
+        {/* Music Modal */}
+        {showMusicModal && (
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="bg-[#252b3b] rounded-2xl p-8 md:p-12 max-w-md w-full border border-gray-700/50 shadow-2xl text-center animate-fadeInUp">
+              {/* Music Icon */}
+              <div className="mb-6">
+                <div className="w-20 h-20 mx-auto bg-[#e05d38]/10 rounded-full flex items-center justify-center">
+                  <svg className="w-10 h-10 text-[#e05d38]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                  </svg>
+                </div>
+              </div>
+
+              {/* Title & Description */}
+              <h2 className="text-3xl font-serif text-white mb-3" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Play music?
+              </h2>
+              <p className="text-gray-400 mb-8">
+                Enhance your experience with background music
+              </p>
+
+              {/* Buttons */}
+              <div className="space-y-3">
+                <button
+                  onClick={handlePlayMusic}
+                  className="w-full px-6 py-4 bg-[#e05d38] hover:bg-[#c94d2a] text-white rounded-lg transition-colors font-medium text-lg shadow-xl hover:shadow-2xl flex items-center justify-center gap-2"
+                >
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
+                  </svg>
+                  Play Music
+                </button>
+                <button
+                  onClick={handleContinueSilently}
+                  className="w-full px-6 py-4 bg-transparent hover:bg-white/5 text-gray-400 hover:text-white rounded-lg transition-colors font-medium border border-gray-700/50 hover:border-gray-600 flex items-center justify-center gap-2"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" clipRule="evenodd" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                  </svg>
+                  Continue Silently
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Floating Music Control - Only show after choice is made */}
+        {hasStarted && (
+          <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40">
+            <div className="bg-[#252b3b]/80 rounded-full p-2 md:p-3 border border-gray-700/50 shadow-2xl backdrop-blur-sm">
+              <div className="flex items-center gap-1.5 md:gap-2">
+                {/* Play/Pause Button */}
+                <button
+                  onClick={togglePlayPause}
+                  className="w-8 h-8 md:w-10 md:h-10 bg-[#e05d38] hover:bg-[#c94d2a] rounded-full flex items-center justify-center transition-colors"
+                  title={isPlaying ? 'Pause music' : 'Play music'}
+                >
+                  {isPlaying ? (
+                    <svg className="w-3.5 h-3.5 md:w-4 md:h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" />
+                    </svg>
+                  ) : (
+                    <svg className="w-3.5 h-3.5 md:w-4 md:h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
+                    </svg>
+                  )}
+                </button>
+
+                {/* Volume Control */}
+                <div className="flex items-center gap-1 md:gap-1.5 pr-1 md:pr-2">
+                  <svg className="w-3 h-3 md:w-3.5 md:h-3.5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clipRule="evenodd" />
+                  </svg>
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value={volume}
+                    onChange={handleVolumeChange}
+                    className="w-12 md:w-16 h-1 bg-gray-700 rounded-lg appearance-none cursor-pointer"
+                    style={{
+                      background: `linear-gradient(to right, #e05d38 0%, #e05d38 ${volume * 100}%, #374151 ${volume * 100}%, #374151 100%)`
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
         <style>{`
           @keyframes blink {
             0%, 49% { opacity: 1; }
@@ -293,6 +458,36 @@ export function WeddingWebsitePage() {
           section {
             max-width: 100vw;
             overflow-x: hidden;
+          }
+          /* Custom range slider styling */
+          input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e05d38;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+          }
+          input[type="range"]::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e05d38;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+          }
+          @media (min-width: 768px) {
+            input[type="range"]::-webkit-slider-thumb {
+              width: 14px;
+              height: 14px;
+            }
+            input[type="range"]::-moz-range-thumb {
+              width: 14px;
+              height: 14px;
+            }
           }
         `}</style>
         
@@ -367,6 +562,94 @@ export function WeddingWebsitePage() {
             </div>
           </div>
         </div>
+
+        {/* Invitation Card Section */}
+        <section className="py-20 px-4 md:px-6 bg-[#1a1f2e] overflow-hidden">
+          <div className="max-w-7xl mx-auto w-full">
+            {/* Header Card */}
+            <div className="relative bg-[#f5f1ed] rounded-sm p-8 md:p-12 shadow-2xl border-4 border-[#2a2a2a] max-w-2xl mx-auto mb-12">
+              {/* Corner Decorations */}
+              <div className="absolute top-6 left-6 w-12 h-12 border-t-2 border-l-2 border-[#d4c5b9]"></div>
+              <div className="absolute top-6 right-6 w-12 h-12 border-t-2 border-r-2 border-[#d4c5b9]"></div>
+              <div className="absolute bottom-6 left-6 w-12 h-12 border-b-2 border-l-2 border-[#d4c5b9]"></div>
+              <div className="absolute bottom-6 right-6 w-12 h-12 border-b-2 border-r-2 border-[#d4c5b9]"></div>
+
+              {/* Center Divider */}
+              <div className="flex items-center justify-center mb-8">
+                <div className="h-px bg-[#d4c5b9] w-24"></div>
+                <div className="mx-4 text-[#8b7355]">+</div>
+                <div className="h-px bg-[#d4c5b9] w-24"></div>
+              </div>
+
+              {/* Title */}
+              <h2 className="text-4xl md:text-5xl font-serif text-[#2a2a2a] text-center mb-6" style={{ fontFamily: 'Playfair Display, serif', fontStyle: 'italic' }}>
+                You're Invited
+              </h2>
+
+              {/* Description */}
+              <p className="text-center text-[#6b5d52] text-base md:text-lg italic mb-6 leading-relaxed" style={{ fontFamily: 'Georgia, serif' }}>
+                Come witness the moment we tie the knot and start our<br className="hidden md:block" /> greatest adventure together
+              </p>
+
+              {/* Additional Text */}
+              <div className="text-center text-[#8b7355] text-sm md:text-base space-y-2 mb-8">
+                <p>with love, laughter,</p>
+                <p>and a lifetime of memories</p>
+              </div>
+
+              {/* Bottom Divider */}
+              <div className="flex items-center justify-center">
+                <div className="h-px bg-[#d4c5b9] w-32"></div>
+              </div>
+
+              {/* Decorative Circle with Initials */}
+              <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
+                <div className="w-12 h-12 bg-[#2a2a2a] rounded-full flex items-center justify-center border-4 border-[#f5f1ed] shadow-lg">
+                  <span className="text-white font-serif text-lg" style={{ fontFamily: 'Playfair Display, serif' }}>J&A</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Invitation Cards Gallery */}
+            <div className="w-full max-w-6xl mx-auto">
+              <div className="flex flex-col gap-4 md:gap-6">
+                {/* First Row - 3 cards */}
+                <div className="flex flex-row justify-center gap-4 md:gap-6">
+                  {[1, 2, 3].map((num) => (
+                    <div 
+                      key={num}
+                      className="w-full max-w-sm md:w-[calc(33.333%-1rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
+                    >
+                      <img 
+                        src={`/src/assets/images/invitation-card/${num}.png`}
+                        alt={`Invitation card ${num}`}
+                        className="w-full h-auto object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Second Row - 2 cards centered with same gap */}
+                <div className="flex flex-row justify-center gap-4 md:gap-6">
+                  {[4, 5].map((num) => (
+                    <div 
+                      key={num}
+                      className="w-full max-w-sm md:w-[calc(33.333%-1rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
+                    >
+                      <img 
+                        src={`/src/assets/images/invitation-card/${num}.png`}
+                        alt={`Invitation card ${num}`}
+                        className="w-full h-auto object-cover"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
         {/* Countdown Section */}
         <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
@@ -824,6 +1107,220 @@ export function WeddingWebsitePage() {
           </div>
         </section>
 
+        {/* Entourage Section */}
+        <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
+          <div className="max-w-6xl mx-auto w-full">
+            {/* Title */}
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Entourage
+              </h2>
+            </div>
+
+            {/* Wedding Officiant - First */}
+            <div className="mb-16 max-w-md mx-auto">
+              <div className="bg-[#252b3b] rounded-2xl p-8 border border-gray-700/50 text-center">
+                <h3 className="text-xl font-serif text-[#e05d38] mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                  Wedding Officiant
+                </h3>
+                <p className="text-gray-300">Rev. Father Miguel A. Suñghiran</p>
+              </div>
+            </div>
+
+            {/* Parents Section */}
+            <div className="mb-16">
+              <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                {/* Parents of the Groom */}
+                <div className="text-center">
+                  <h3 className="text-lg font-serif text-[#e05d38] mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                    Parents of the Groom
+                  </h3>
+                  <div className="space-y-2 text-gray-300">
+                    <p>Cynthia Arce</p>
+                    <p>Rodolfo Domingo Jr.</p>
+                  </div>
+                </div>
+
+                {/* Parents of the Bride */}
+                <div className="text-center">
+                  <h3 className="text-lg font-serif text-[#e05d38] mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
+                    Parents of the Bride
+                  </h3>
+                  <div className="space-y-2 text-gray-300">
+                    <p>Rosario Collado</p>
+                    <p>Ruben Collado</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Principal Sponsors */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-serif text-white mb-8 text-center" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Principal Sponsors
+              </h3>
+              <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                {/* Left Column */}
+                <div className="text-center space-y-2 text-gray-300">
+                  <p>Hon. Walfredo "Arman" Dimaguila</p>
+                  <p>Mr. Rico Arce</p>
+                  <p>Mr. Rodolfo Del Rosario</p>
+                  <p>Mr. Victor Abion</p>
+                  <p>Mr. Eduardo Lalic</p>
+                  <p>Mr. Billy Joe Tiedra</p>
+                  <p>Mr. Elmer Mangaliag</p>
+                </div>
+
+                {/* Right Column */}
+                <div className="text-center space-y-2 text-gray-300">
+                  <p>Hon. Lourdes Dimaguila</p>
+                  <p>Mrs. Mary Katherine Arce</p>
+                  <p>Mrs. Ana Atuang</p>
+                  <p>Mrs. Soccoro Domingo</p>
+                  <p>Mrs. Emmylou Gloriani</p>
+                  <p>Mrs. Bessie Lalic</p>
+                  <p>Mrs. Shyla Tiedra</p>
+                  <p>Hon. Emi Caloto-Rubiano</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Secondary Sponsors */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-serif text-white mb-8 text-center" style={{ fontFamily: 'Playfair Display, serif' }}>
+                Secondary Sponsors
+              </h3>
+              <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                {/* Candle */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Candle</h4>
+                  <div className="space-y-2 text-gray-300">
+                    <p>Celine Kaye Portes</p>
+                    <p>John Paul Dominic Portes</p>
+                  </div>
+                </div>
+
+                {/* Veil */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Veil</h4>
+                  <div className="space-y-2 text-gray-300">
+                    <p>Melody Collado</p>
+                    <p>Robin Collado</p>
+                  </div>
+                </div>
+
+                {/* Cord */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Cord</h4>
+                  <div className="space-y-2 text-gray-300">
+                    <p>Maria Christina Visaya</p>
+                    <p>Christian Visaya</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Matron of Honor & Best Man */}
+            <div className="mb-12">
+              <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                {/* Matron of Honor */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Matron of Honor</h4>
+                  <p className="text-gray-300">Maria Christina Visaya</p>
+                </div>
+
+                {/* Best Man */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Best Man</h4>
+                  <p className="text-gray-300">Carlo Roxame</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Bridesmaids & Groomsmen */}
+            <div className="mb-12">
+              <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                {/* Bridesmaids */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-4">Bridesmaids</h4>
+                  <div className="space-y-2 text-gray-300">
+                    <p>Alchea Ortega</p>
+                    <p>Chelsey Ramos</p>
+                    <p>Marly Pepito</p>
+                    <p>Tristan Ann Nick</p>
+                    <p>Charlene Visaya</p>
+                    <p>Aubrey Piñero</p>
+                    <p>Michelle Aming</p>
+                    <p>Gessa Marie Enartes</p>
+                  </div>
+                </div>
+
+                {/* Groomsmen */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-4">Groomsmen</h4>
+                  <div className="space-y-2 text-gray-300">
+                    <p>Carlo Roxame</p>
+                    <p>Kent Piñero</p>
+                    <p>Marc Lawenko</p>
+                    <p>Christian San Juan</p>
+                    <p>Stephen Cuyos</p>
+                    <p>Peter Ryan Capanzana</p>
+                    <p>Hezekiah Benjamin</p>
+                    <p>Francis Villanueva</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Bearers */}
+            <div className="mb-12">
+              <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                {/* Bible Bearer */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Bible Bearer</h4>
+                  <p className="text-gray-300">Daiden Keith Domingo</p>
+                </div>
+
+                {/* Coin Bearer */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Coin Bearer</h4>
+                  <p className="text-gray-300">Bryelle Jefferson Cruz</p>
+                </div>
+
+                {/* Ring Bearer */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Ring Bearer</h4>
+                  <p className="text-gray-300">Kenzo Kelly Collado</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Flower Girls */}
+            <div className="mb-12">
+              <div className="text-center max-w-md mx-auto">
+                <h4 className="text-[#e05d38] font-semibold mb-4">Flower Girls</h4>
+                <div className="space-y-2 text-gray-300">
+                  <p>Austene Rocha Collado</p>
+                  <p>Kaylee Ann Mangaliag</p>
+                  <p>Ashlee Domingo</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Little Radio */}
+            <div className="max-w-md mx-auto">
+              <div className="text-center">
+                <h4 className="text-[#e05d38] font-semibold mb-4">Little Radio</h4>
+                <div className="space-y-2 text-gray-300">
+                  <p>Shane Aengelo Collado</p>
+                  <p>Gabriel Josh Collado</p>
+                  <p>Yhannie Jireh Collado</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* RSVP Section - Only show if family token is present and valid */}
         {familyToken && invitationData && (
           <section className="py-20 px-4 md:px-6 overflow-hidden">
@@ -1131,7 +1628,7 @@ export function WeddingWebsitePage() {
             </p>
             
             {/* Credits */}
-            <div className="pt-6 border-t border-gray-700/30">
+            <div className="pt-6 border-t border-gray-700/30 mb-6">
               <p className="text-xs text-gray-600">
                 Website designed by Herald Jude T. Magbanua of SprintyDigital
               </p>
