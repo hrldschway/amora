@@ -541,7 +541,7 @@ export function WeddingWebsitePage() {
                     12.20.2025 | Saturday | 3:00 PM
                   </div>
                   <div className="pt-1.5 md:pt-2 border-t border-white/10 mt-1.5 md:mt-2">
-                    <div className="text-xs md:text-base text-white font-medium">
+                    <div className="text-xs md:text-base text-white font-medium tracking-wide">
                       Citystate Asturias Hotel Palawan
                     </div>
                   </div>
@@ -1123,7 +1123,7 @@ export function WeddingWebsitePage() {
                 <h3 className="text-xl font-serif text-[#e05d38] mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
                   Wedding Officiant
                 </h3>
-                <p className="text-gray-300">Rev. Father Miguel A. Suñghiran</p>
+                <p className="text-gray-300">Rev. Fidel Guinmapang</p>
               </div>
             </div>
 
@@ -1165,6 +1165,7 @@ export function WeddingWebsitePage() {
                   <p>Hon. Walfredo "Arman" Dimaguila</p>
                   <p>Mr. Rico Arce</p>
                   <p>Mr. Rodolfo Del Rosario</p>
+                  <p>Mr. Rey Nicolas</p>
                   <p>Mr. Victor Abion</p>
                   <p>Mr. Eduardo Lalic</p>
                   <p>Mr. Billy Joe Tiedra</p>
@@ -1195,8 +1196,8 @@ export function WeddingWebsitePage() {
                 <div className="text-center">
                   <h4 className="text-[#e05d38] font-semibold mb-3">Candle</h4>
                   <div className="space-y-2 text-gray-300">
-                    <p>Celine Kaye Portes</p>
-                    <p>John Paul Dominic Portes</p>
+                    <p>Hezron Brent T. Magbanua</p>
+                    <p>Hazel F. Tapalla</p>
                   </div>
                 </div>
 
@@ -1204,8 +1205,8 @@ export function WeddingWebsitePage() {
                 <div className="text-center">
                   <h4 className="text-[#e05d38] font-semibold mb-3">Veil</h4>
                   <div className="space-y-2 text-gray-300">
-                    <p>Melody Collado</p>
-                    <p>Robin Collado</p>
+                    <p>Rick Andrew B. Magbanua</p>
+                    <p>Charmaine Cynth B. Magbanua</p>
                   </div>
                 </div>
 
@@ -1213,60 +1214,54 @@ export function WeddingWebsitePage() {
                 <div className="text-center">
                   <h4 className="text-[#e05d38] font-semibold mb-3">Cord</h4>
                   <div className="space-y-2 text-gray-300">
-                    <p>Maria Christina Visaya</p>
-                    <p>Christian Visaya</p>
+                    <p>Paul Bryan C. Buñag</p>
+                    <p>Mikee D. Moreno</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Matron of Honor & Best Man */}
+            {/* Best Man & Maid of Honor  */}
             <div className="mb-12">
               <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-                {/* Matron of Honor */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Matron of Honor</h4>
-                  <p className="text-gray-300">Maria Christina Visaya</p>
-                </div>
-
                 {/* Best Man */}
                 <div className="text-center">
                   <h4 className="text-[#e05d38] font-semibold mb-3">Best Man</h4>
-                  <p className="text-gray-300">Carlo Roxame</p>
+                  <p className="text-gray-300">Jathneel Joe F. Tapalla</p>
+                </div>
+
+                {/* Maid of Honor */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Maid of Honor</h4>
+                  <p className="text-gray-300">Ronalyn G. Alcantara</p>
                 </div>
               </div>
             </div>
 
-            {/* Bridesmaids & Groomsmen */}
+            {/* Groomsmen & Bridesmaids */}
             <div className="mb-12">
               <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-                {/* Bridesmaids */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-4">Bridesmaids</h4>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Alchea Ortega</p>
-                    <p>Chelsey Ramos</p>
-                    <p>Marly Pepito</p>
-                    <p>Tristan Ann Nick</p>
-                    <p>Charlene Visaya</p>
-                    <p>Aubrey Piñero</p>
-                    <p>Michelle Aming</p>
-                    <p>Gessa Marie Enartes</p>
-                  </div>
-                </div>
-
                 {/* Groomsmen */}
                 <div className="text-center">
                   <h4 className="text-[#e05d38] font-semibold mb-4">Groomsmen</h4>
                   <div className="space-y-2 text-gray-300">
-                    <p>Carlo Roxame</p>
-                    <p>Kent Piñero</p>
-                    <p>Marc Lawenko</p>
-                    <p>Christian San Juan</p>
-                    <p>Stephen Cuyos</p>
-                    <p>Peter Ryan Capanzana</p>
-                    <p>Hezekiah Benjamin</p>
-                    <p>Francis Villanueva</p>
+                    <p>Hezron Brent T. Magbanua</p>
+                    <p>Rick Andrew B. Magbanua</p>
+                    <p>Paul Bryan C. Buñag</p>
+                    <p>Nathaniel B. Bundal</p>
+                    <p>Leo Jude B. Dusong</p>
+                  </div>
+                </div>
+
+                {/* Bridesmaids */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-4">Bridesmaids</h4>
+                  <div className="space-y-2 text-gray-300">
+                    <p>Hazel F. Tapalla</p>
+                    <p>Charmaine Cynth B. Magbanua</p>
+                    <p>Mikee D. Moreno</p>
+                    <p>Gay A. Montealegre</p>
+                    <p>Noveliza G. Somcio</p>
                   </div>
                 </div>
               </div>
@@ -1275,22 +1270,21 @@ export function WeddingWebsitePage() {
             {/* Bearers */}
             <div className="mb-12">
               <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                {/* Ring Bearer */}
+                <div className="text-center">
+                  <h4 className="text-[#e05d38] font-semibold mb-3">Ring Bearer</h4>
+                  <p className="text-gray-300">Monar Jr. Somcio</p>
+                </div>
                 {/* Bible Bearer */}
                 <div className="text-center">
                   <h4 className="text-[#e05d38] font-semibold mb-3">Bible Bearer</h4>
-                  <p className="text-gray-300">Daiden Keith Domingo</p>
+                  <p className="text-gray-300">Andrew Michael Tapalla</p>
                 </div>
 
                 {/* Coin Bearer */}
                 <div className="text-center">
                   <h4 className="text-[#e05d38] font-semibold mb-3">Coin Bearer</h4>
-                  <p className="text-gray-300">Bryelle Jefferson Cruz</p>
-                </div>
-
-                {/* Ring Bearer */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Ring Bearer</h4>
-                  <p className="text-gray-300">Kenzo Kelly Collado</p>
+                  <p className="text-gray-300">Arthur B. Tapalla III</p>
                 </div>
               </div>
             </div>
@@ -1300,21 +1294,10 @@ export function WeddingWebsitePage() {
               <div className="text-center max-w-md mx-auto">
                 <h4 className="text-[#e05d38] font-semibold mb-4">Flower Girls</h4>
                 <div className="space-y-2 text-gray-300">
-                  <p>Austene Rocha Collado</p>
-                  <p>Kaylee Ann Mangaliag</p>
-                  <p>Ashlee Domingo</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Little Radio */}
-            <div className="max-w-md mx-auto">
-              <div className="text-center">
-                <h4 className="text-[#e05d38] font-semibold mb-4">Little Radio</h4>
-                <div className="space-y-2 text-gray-300">
-                  <p>Shane Aengelo Collado</p>
-                  <p>Gabriel Josh Collado</p>
-                  <p>Yhannie Jireh Collado</p>
+                  <p>Khari RC C. Magbanua</p>
+                  <p>Khali B. Tapalla</p>
+                  <p>Corinth Hope M. Tapalla</p>
+                  <p>Jezrah A. Ditona</p>
                 </div>
               </div>
             </div>
