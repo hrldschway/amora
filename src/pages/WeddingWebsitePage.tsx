@@ -200,25 +200,25 @@ export function WeddingWebsitePage() {
       number: 1,
       title: 'How We Met',
       description: 'We met through Facebook Dating, not knowing that a simple match would lead to something truly meaningful. What began as a warm and easy connection soon grew into a special bond, strengthened by faith and shared values.',
-      image: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=80',
+      image: '/src/assets/images/our-story/1.jpg',
     },
     {
       number: 2,
       title: 'Dreams Together',
       description: 'We found love in the simple moments—shared dreams and quiet support. Our hearts kept moving in the same direction, always dreaming together.',
-      image: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80',
+      image: '/src/assets/images/our-story/2.jpg',
     },
     {
       number: 3,
       title: 'The Promise',
       description: 'Though challenges came our way, our love remained steadfast. With God at the center, we chose to wait for the right time.',
-      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80',
+      image: '/src/assets/images/our-story/3.jpg',
     },
     {
       number: 4,
       title: 'Our Future',
       description: 'Today we celebrate a promise made possible by grace. With faith as our foundation, we step into the future together.',
-      image: 'https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?w=800&q=80',
+      image: '/src/assets/images/our-story/4.jpg',
     },
   ]
 
@@ -331,7 +331,7 @@ export function WeddingWebsitePage() {
     <div className="min-h-screen bg-[#1a1f2e] overflow-x-hidden w-full">
         {/* Hidden Audio Element */}
         <audio ref={audioRef} loop>
-          <source src="/WhenGodMadeYou.mp3" type="audio/mpeg" />
+          <source src="/src/assets/music/WhenGodMadeYouWebMusic.mp3" type="audio/mpeg" />
         </audio>
 
         {/* Music Modal */}
@@ -386,25 +386,8 @@ export function WeddingWebsitePage() {
           <div className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40">
             <div className="bg-[#252b3b]/80 rounded-full p-2 md:p-3 border border-gray-700/50 shadow-2xl backdrop-blur-sm">
               <div className="flex items-center gap-1.5 md:gap-2">
-                {/* Play/Pause Button */}
-                <button
-                  onClick={togglePlayPause}
-                  className="w-8 h-8 md:w-10 md:h-10 bg-[#e05d38] hover:bg-[#c94d2a] rounded-full flex items-center justify-center transition-colors"
-                  title={isPlaying ? 'Pause music' : 'Play music'}
-                >
-                  {isPlaying ? (
-                    <svg className="w-3.5 h-3.5 md:w-4 md:h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" />
-                    </svg>
-                  ) : (
-                    <svg className="w-3.5 h-3.5 md:w-4 md:h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
-                    </svg>
-                  )}
-                </button>
-
-                {/* Volume Control */}
-                <div className="flex items-center gap-1 md:gap-1.5 pr-1 md:pr-2">
+                {/* Volume Control - Now First */}
+                <div className="flex items-center gap-1 md:gap-1.5 pl-1 md:pl-2">
                   <svg className="w-3 h-3 md:w-3.5 md:h-3.5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clipRule="evenodd" />
                   </svg>
@@ -421,6 +404,23 @@ export function WeddingWebsitePage() {
                     }}
                   />
                 </div>
+
+                {/* Play/Pause Button - Now Second */}
+                <button
+                  onClick={togglePlayPause}
+                  className="w-8 h-8 md:w-10 md:h-10 bg-[#e05d38] hover:bg-[#c94d2a] rounded-full flex items-center justify-center transition-colors"
+                  title={isPlaying ? 'Pause music' : 'Play music'}
+                >
+                  {isPlaying ? (
+                    <svg className="w-3.5 h-3.5 md:w-4 md:h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" />
+                    </svg>
+                  ) : (
+                    <svg className="w-3.5 h-3.5 md:w-4 md:h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
+                    </svg>
+                  )}
+                </button>
               </div>
             </div>
           </div>
@@ -498,15 +498,15 @@ export function WeddingWebsitePage() {
               <img 
                 src={backgroundImage}
                 alt="Wedding couple"
-                className="w-full h-full object-cover opacity-20"
+                className="w-full h-full object-cover opacity-50"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1a1f2e]/50 to-[#1a1f2e]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1a1f2e]/20 to-[#1a1f2e]/70" />
           </div>
           
           <div className="relative z-10 text-center px-4 md:px-6 max-w-4xl mx-auto w-full">
             <div className="mb-8 w-full">
-              <h1 className="text-5xl md:text-6xl lg:text-8xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight" style={{ fontFamily: 'Playfair Display, serif' }}>
+              <h1 className="text-5xl md:text-6xl lg:text-8xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight mt-10" style={{ fontFamily: 'Tangerine', fontSize: 'clamp(4rem, 15vw, 10rem)', fontWeight: 700, lineHeight: '0.75' }}>
                 {displayedText.split('|').map((line, index) => (
                   <span key={index} className="flex items-center justify-center break-words">
                     {line}
@@ -614,11 +614,11 @@ export function WeddingWebsitePage() {
             <div className="w-full max-w-6xl mx-auto">
               <div className="flex flex-col gap-4 md:gap-6">
                 {/* First Row - 3 cards */}
-                <div className="flex flex-row justify-center gap-4 md:gap-6">
+                <div className="flex flex-col md:flex-row justify-center gap-4 md:gap-6">
                   {[1, 2, 3].map((num) => (
                     <div 
                       key={num}
-                      className="w-full max-w-sm md:w-[calc(33.333%-1rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
+                      className="w-full md:w-[calc(33.333%-1rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
                     >
                       <img 
                         src={`/src/assets/images/invitation-card/${num}.png`}
@@ -631,11 +631,11 @@ export function WeddingWebsitePage() {
                 </div>
                 
                 {/* Second Row - 2 cards centered with same gap */}
-                <div className="flex flex-row justify-center gap-4 md:gap-6">
+                <div className="flex flex-col md:flex-row justify-center gap-4 md:gap-6">
                   {[4, 5].map((num) => (
                     <div 
                       key={num}
-                      className="w-full max-w-sm md:w-[calc(33.333%-1rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
+                      className="w-full md:w-[calc(33.333%-1rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
                     >
                       <img 
                         src={`/src/assets/images/invitation-card/${num}.png`}
@@ -692,8 +692,8 @@ export function WeddingWebsitePage() {
                     background: '#f0f0f0'
                   }}>
                     <img 
-                      src="/src/assets/massonry/MRK09234.jpg"
-                      alt="Soulmates"
+                      src="/src/assets/images/polaroid/groom.jpg"
+                      alt="Groom"
                       className="w-full h-56 md:h-64 object-cover"
                       loading="lazy"
                     />
@@ -706,7 +706,7 @@ export function WeddingWebsitePage() {
                   </div>
                   <div className="mt-3 md:mt-4 text-center">
                     <p className="text-gray-700 font-handwriting text-lg md:text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
-                      Soulmates
+                      Groom
                     </p>
                   </div>
                 </div>
@@ -726,8 +726,8 @@ export function WeddingWebsitePage() {
                     background: '#f0f0f0'
                   }}>
                     <img 
-                      src="/src/assets/massonry/MRK09218.jpg"
-                      alt="Forever"
+                      src="/src/assets/images/polaroid/couple.jpg"
+                      alt="Couple"
                       className="w-full h-56 md:h-64 object-cover"
                       loading="lazy"
                     />
@@ -740,7 +740,7 @@ export function WeddingWebsitePage() {
                   </div>
                   <div className="mt-3 md:mt-4 text-center">
                     <p className="text-gray-700 font-handwriting text-lg md:text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
-                      Forever
+                      Couple
                     </p>
                   </div>
                 </div>
@@ -760,8 +760,8 @@ export function WeddingWebsitePage() {
                     background: '#f0f0f0'
                   }}>
                     <img 
-                      src="/src/assets/massonry/MRK09214.jpg"
-                      alt="Beloved"
+                      src="/src/assets/images/polaroid/bride.jpg"
+                      alt="Bride"
                       className="w-full h-56 md:h-64 object-cover"
                       loading="lazy"
                     />
@@ -774,7 +774,7 @@ export function WeddingWebsitePage() {
                   </div>
                   <div className="mt-3 md:mt-4 text-center">
                     <p className="text-gray-700 font-handwriting text-lg md:text-xl" style={{ fontFamily: 'Kalam, cursive' }}>
-                      Beloved
+                      Bride
                     </p>
                   </div>
                 </div>
@@ -810,6 +810,7 @@ export function WeddingWebsitePage() {
                       <img 
                         src={milestone.image}
                         alt={milestone.title}
+                        loading="lazy"
                         className="w-full h-80 object-cover"
                       />
                       <div className="absolute top-4 left-4 w-12 h-12 bg-[#e05d38] rounded-full flex items-center justify-center">
@@ -1278,7 +1279,7 @@ export function WeddingWebsitePage() {
                 {/* Bible Bearer */}
                 <div className="text-center">
                   <h4 className="text-[#e05d38] font-semibold mb-3">Bible Bearer</h4>
-                  <p className="text-gray-300">Andrew Michael Tapalla</p>
+                  <p className="text-gray-300">Andrew Michael F. Tapalla</p>
                 </div>
 
                 {/* Coin Bearer */}
@@ -1294,7 +1295,7 @@ export function WeddingWebsitePage() {
               <div className="text-center max-w-md mx-auto">
                 <h4 className="text-[#e05d38] font-semibold mb-4">Flower Girls</h4>
                 <div className="space-y-2 text-gray-300">
-                  <p>Khari RC C. Magbanua</p>
+                  <p>Khari RC B. Magbanua</p>
                   <p>Khali B. Tapalla</p>
                   <p>Corinth Hope M. Tapalla</p>
                   <p>Jezrah A. Ditona</p>
