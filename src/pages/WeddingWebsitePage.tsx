@@ -507,7 +507,7 @@ export function WeddingWebsitePage() {
           <div className="relative z-10 text-center px-4 md:px-6 max-w-4xl mx-auto w-full h-full flex flex-col justify-between md:justify-center py-10 md:py-0">
             {/* Top Section - Names */}
             <div className="flex-shrink-0">
-              <h1 className="text-9xl md:text-6xl lg:text-8xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight" style={{ fontFamily: 'Tangerine', fontSize: 'clamp(18vw, 10rem)', fontWeight: 700, lineHeight: '0.75' }}>
+              <h1 className="text-9xl md:text-6xl lg:text-9xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight" style={{ fontFamily: 'Tangerine', fontSize: 'clamp(18vw, 10rem)', fontWeight: 700, lineHeight: '0.75' }}>
                 {displayedText.split('|').map((line, index) => (
                   <span key={index} className="flex items-center justify-center break-words">
                     {line}
@@ -661,7 +661,7 @@ export function WeddingWebsitePage() {
         </section>
 
         {/* Polaroid Photo Section */}
-        <section className="py-20 px-4 md:px-6 bg-[#1a1f2e] overflow-hidden w-full">
+        <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden w-full">
           <div className="max-w-6xl mx-auto w-full">
             <div className="flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-6 md:gap-12 w-full">
               {/* First Polaroid - Rotated Left */}
@@ -674,14 +674,15 @@ export function WeddingWebsitePage() {
                 }}
               >
                 <div className="bg-white p-3 md:p-4 pb-10 md:pb-12 rounded-sm">
-                  <div className="relative" style={{ 
+                  <div className="relative aspect-[4/5] overflow-hidden" style={{ 
                     background: '#f0f0f0'
                   }}>
                     <img 
                       src="/src/assets/images/polaroid/groom.jpg"
                       alt="Groom"
-                      className="w-full h-56 md:h-64 object-cover"
-                      loading="lazy"
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                      decoding="async"
                     />
                     {/* Tape effect */}
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40 -rotate-2" 
@@ -708,14 +709,15 @@ export function WeddingWebsitePage() {
                 }}
               >
                 <div className="bg-white p-3 md:p-4 pb-10 md:pb-12 rounded-sm">
-                  <div className="relative" style={{ 
+                  <div className="relative aspect-[4/5] overflow-hidden" style={{ 
                     background: '#f0f0f0'
                   }}>
                     <img 
                       src="/src/assets/images/polaroid/couple.jpg"
                       alt="Couple"
-                      className="w-full h-56 md:h-64 object-cover"
-                      loading="lazy"
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                      decoding="async"
                     />
                     {/* Tape effect */}
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40" 
@@ -742,14 +744,15 @@ export function WeddingWebsitePage() {
                 }}
               >
                 <div className="bg-white p-3 md:p-4 pb-10 md:pb-12 rounded-sm">
-                  <div className="relative" style={{ 
+                  <div className="relative aspect-[4/5] overflow-hidden" style={{ 
                     background: '#f0f0f0'
                   }}>
                     <img 
                       src="/src/assets/images/polaroid/bride.jpg"
                       alt="Bride"
-                      className="w-full h-56 md:h-64 object-cover"
-                      loading="lazy"
+                      className="w-full h-full object-cover"
+                      loading="eager"
+                      decoding="async"
                     />
                     {/* Tape effect */}
                     <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-6 bg-yellow-100/60 backdrop-blur-sm border-l border-r border-yellow-200/40 rotate-2" 
@@ -1090,203 +1093,6 @@ export function WeddingWebsitePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Entourage Section */}
-        <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
-          <div className="max-w-6xl mx-auto w-full">
-            {/* Title */}
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-                Entourage
-              </h2>
-            </div>
-
-            {/* Wedding Officiant - First */}
-            <div className="mb-16 max-w-md mx-auto">
-              <div className="bg-[#252b3b] rounded-2xl p-8 border border-gray-700/50 text-center">
-                <h3 className="text-xl font-serif text-[#e05d38] mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-                  Wedding Officiant
-                </h3>
-                <p className="text-gray-300">Rev. Fidel Guinmapang</p>
-              </div>
-            </div>
-
-            {/* Parents Section */}
-            <div className="mb-16">
-              <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-                {/* Parents of the Groom */}
-                <div className="text-center">
-                  <h3 className="text-lg font-serif text-[#e05d38] mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-                    Parents of the Groom
-                  </h3>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Cynthia Arce</p>
-                    <p>Rodolfo Domingo Jr.</p>
-                  </div>
-                </div>
-
-                {/* Parents of the Bride */}
-                <div className="text-center">
-                  <h3 className="text-lg font-serif text-[#e05d38] mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
-                    Parents of the Bride
-                  </h3>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Rosario Collado</p>
-                    <p>Ruben Collado</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Principal Sponsors */}
-            <div className="mb-16">
-              <h3 className="text-2xl font-serif text-white mb-8 text-center" style={{ fontFamily: 'Playfair Display, serif' }}>
-                Principal Sponsors
-              </h3>
-              <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-                {/* Left Column */}
-                <div className="text-center space-y-2 text-gray-300">
-                  <p>Hon. Walfredo "Arman" Dimaguila</p>
-                  <p>Mr. Rico Arce</p>
-                  <p>Mr. Rodolfo Del Rosario</p>
-                  <p>Mr. Rey Nicolas</p>
-                  <p>Mr. Victor Abion</p>
-                  <p>Mr. Eduardo Lalic</p>
-                  <p>Mr. Billy Joe Tiedra</p>
-                  <p>Mr. Elmer Mangaliag</p>
-                </div>
-
-                {/* Right Column */}
-                <div className="text-center space-y-2 text-gray-300">
-                  <p>Hon. Lourdes Dimaguila</p>
-                  <p>Mrs. Mary Katherine Arce</p>
-                  <p>Mrs. Ana Atuang</p>
-                  <p>Mrs. Soccoro Domingo</p>
-                  <p>Mrs. Emmylou Gloriani</p>
-                  <p>Mrs. Bessie Lalic</p>
-                  <p>Mrs. Shyla Tiedra</p>
-                  <p>Hon. Emi Caloto-Rubiano</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Secondary Sponsors */}
-            <div className="mb-16">
-              <h3 className="text-2xl font-serif text-white mb-8 text-center" style={{ fontFamily: 'Playfair Display, serif' }}>
-                Secondary Sponsors
-              </h3>
-              <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                {/* Candle */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Candle</h4>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Hezron Brent T. Magbanua</p>
-                    <p>Hazel F. Tapalla</p>
-                  </div>
-                </div>
-
-                {/* Veil */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Veil</h4>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Rick Andrew B. Magbanua</p>
-                    <p>Charmaine Cynth B. Magbanua</p>
-                  </div>
-                </div>
-
-                {/* Cord */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Cord</h4>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Paul Bryan C. Buñag</p>
-                    <p>Mikee D. Moreno</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Best Man & Maid of Honor  */}
-            <div className="mb-12">
-              <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-                {/* Best Man */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Best Man</h4>
-                  <p className="text-gray-300">Jathneel Joe F. Tapalla</p>
-                </div>
-
-                {/* Maid of Honor */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Maid of Honor</h4>
-                  <p className="text-gray-300">Ronalyn G. Alcantara</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Groomsmen & Bridesmaids */}
-            <div className="mb-12">
-              <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
-                {/* Groomsmen */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-4">Groomsmen</h4>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Hezron Brent T. Magbanua</p>
-                    <p>Rick Andrew B. Magbanua</p>
-                    <p>Paul Bryan C. Buñag</p>
-                    <p>Nathaniel B. Bundal</p>
-                    <p>Leo Jude B. Dusong</p>
-                  </div>
-                </div>
-
-                {/* Bridesmaids */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-4">Bridesmaids</h4>
-                  <div className="space-y-2 text-gray-300">
-                    <p>Hazel F. Tapalla</p>
-                    <p>Charmaine Cynth B. Magbanua</p>
-                    <p>Mikee D. Moreno</p>
-                    <p>Gay A. Montealegre</p>
-                    <p>Noveliza G. Somcio</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bearers */}
-            <div className="mb-12">
-              <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                {/* Ring Bearer */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Ring Bearer</h4>
-                  <p className="text-gray-300">Monar Jr. Somcio</p>
-                </div>
-                {/* Bible Bearer */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Bible Bearer</h4>
-                  <p className="text-gray-300">Andrew Michael F. Tapalla</p>
-                </div>
-
-                {/* Coin Bearer */}
-                <div className="text-center">
-                  <h4 className="text-[#e05d38] font-semibold mb-3">Coin Bearer</h4>
-                  <p className="text-gray-300">Arthur B. Tapalla III</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Flower Girls */}
-            <div className="mb-12">
-              <div className="text-center max-w-md mx-auto">
-                <h4 className="text-[#e05d38] font-semibold mb-4">Flower Girls</h4>
-                <div className="space-y-2 text-gray-300">
-                  <p>Khari RC B. Magbanua</p>
-                  <p>Khali B. Tapalla</p>
-                  <p>Corinth Hope M. Tapalla</p>
-                  <p>Jezrah A. Ditona</p>
-                </div>
-              </div>
             </div>
           </div>
         </section>
