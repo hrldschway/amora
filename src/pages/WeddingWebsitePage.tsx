@@ -504,9 +504,10 @@ export function WeddingWebsitePage() {
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#1a1f2e]/20 to-[#1a1f2e]/70" />
           </div>
           
-          <div className="relative z-10 text-center px-4 md:px-6 max-w-4xl mx-auto w-full">
-            <div className="mb-8 w-full">
-              <h1 className="text-5xl md:text-6xl lg:text-8xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight mt-10" style={{ fontFamily: 'Tangerine', fontSize: 'clamp(4rem, 15vw, 10rem)', fontWeight: 700, lineHeight: '0.75' }}>
+          <div className="relative z-10 text-center px-4 md:px-6 max-w-4xl mx-auto w-full h-full flex flex-col justify-between md:justify-center py-10 md:py-0">
+            {/* Top Section - Names */}
+            <div className="flex-shrink-0">
+              <h1 className="text-9xl md:text-6xl lg:text-8xl font-serif text-white mb-6 flex flex-col items-center justify-center leading-tight" style={{ fontFamily: 'Tangerine', fontSize: 'clamp(18vw, 10rem)', fontWeight: 700, lineHeight: '0.75' }}>
                 {displayedText.split('|').map((line, index) => (
                   <span key={index} className="flex items-center justify-center break-words">
                     {line}
@@ -516,18 +517,10 @@ export function WeddingWebsitePage() {
                   </span>
                 ))}
               </h1>
-              
-              <div 
-                className={`flex items-center justify-center gap-4 text-2xl text-[#e05d38] mb-8 ${
-                  isTypingComplete ? 'opacity-100' : 'opacity-0'
-                }`}
-                style={{ animationDelay: '0.2s', opacity: isTypingComplete ? undefined : 0 }}
-              >
-                <div className="w-16 h-px bg-[#e05d38]" />
-                <span className="font-light">|</span>
-                <div className="w-16 h-px bg-[#e05d38]" />
-              </div>
-              
+            </div>
+            
+            {/* Bottom Section - Card (bottom on mobile, centered on desktop) */}
+            <div className="flex-shrink-0 md:mb-0">
               {/* Wedding Details Card */}
               <div 
                 className={`relative bg-white/[0.02] backdrop-blur-md border border-white/5 rounded-lg p-3 md:p-4 max-w-xs md:max-w-sm mx-auto shadow-2xl ${
@@ -545,20 +538,36 @@ export function WeddingWebsitePage() {
                       Citystate Asturias Hotel Palawan
                     </div>
                   </div>
+                  
+                  {/* Countdown Timer */}
+                  <div className="pt-3 md:pt-4 mt-3 md:mt-4 border-t border-white/10">
+                    <div className="grid grid-cols-4 gap-2">
+                      {Object.entries(timeLeft).map(([unit, value]) => (
+                        <div key={unit} className="bg-white/5 rounded-md p-1.5 md:p-2 backdrop-blur-sm">
+                          <div className="text-base md:text-2xl font-bold text-[#e05d38]">
+                            {value.toString().padStart(2, '0')}
+                          </div>
+                          <div className="text-[8px] md:text-[10px] text-gray-300 uppercase tracking-wide">
+                            {unit}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Scroll Indicator */}
-            <div 
-              className={`mt-16 ${
-                isTypingComplete ? 'animate-bounce opacity-100' : 'opacity-0'
-              }`}
-              style={{ animationDelay: '0.6s', opacity: isTypingComplete ? undefined : 0 }}
-            >
-              <svg className="w-6 h-6 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
+              {/* Scroll Indicator */}
+              <div 
+                className={`mt-8 md:mt-16 ${
+                  isTypingComplete ? 'animate-bounce opacity-100' : 'opacity-0'
+                }`}
+                style={{ animationDelay: '0.6s', opacity: isTypingComplete ? undefined : 0 }}
+              >
+                <svg className="w-6 h-6 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                </svg>
+              </div>
             </div>
           </div>
         </div>
@@ -611,14 +620,14 @@ export function WeddingWebsitePage() {
             </div>
 
             {/* Invitation Cards Gallery */}
-            <div className="w-full max-w-6xl mx-auto">
+            <div className="w-full max-w-4xl mx-auto">
               <div className="flex flex-col gap-4 md:gap-6">
-                {/* First Row - 3 cards */}
+                {/* First Row - 2 cards on desktop, stacked on mobile */}
                 <div className="flex flex-col md:flex-row justify-center gap-4 md:gap-6">
-                  {[1, 2, 3].map((num) => (
+                  {[1, 2].map((num) => (
                     <div 
                       key={num}
-                      className="w-full md:w-[calc(33.333%-1rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
+                      className="w-full md:w-[calc(50%-0.75rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
                     >
                       <img 
                         src={`/src/assets/images/invitation-card/${num}.png`}
@@ -630,12 +639,12 @@ export function WeddingWebsitePage() {
                   ))}
                 </div>
                 
-                {/* Second Row - 2 cards centered with same gap */}
+                {/* Second Row - 2 cards on desktop, stacked on mobile */}
                 <div className="flex flex-col md:flex-row justify-center gap-4 md:gap-6">
-                  {[4, 5].map((num) => (
+                  {[3, 4].map((num) => (
                     <div 
                       key={num}
-                      className="w-full md:w-[calc(33.333%-1rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
+                      className="w-full md:w-[calc(50%-0.75rem)] rounded-lg overflow-hidden shadow-2xl hover:scale-105 transition-transform duration-300"
                     >
                       <img 
                         src={`/src/assets/images/invitation-card/${num}.png`}
@@ -647,29 +656,6 @@ export function WeddingWebsitePage() {
                   ))}
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Countdown Section */}
-        <section className="py-20 px-4 md:px-6 bg-[#252b3b]/30 overflow-hidden">
-          <div className="max-w-4xl mx-auto text-center w-full">
-            <h2 className="text-2xl md:text-3xl text-gray-300 mb-12 font-light">
-              Forever starts soon
-            </h2>
-
-            {/* Countdown Timer */}
-            <div className="grid grid-cols-4 gap-2 md:gap-4 max-w-2xl mx-auto w-full px-2">
-              {Object.entries(timeLeft).map(([unit, value]) => (
-                <div key={unit} className="bg-[#252b3b]/80 backdrop-blur-sm rounded-lg p-2 md:p-6 border border-gray-700/50 min-w-0">
-                  <div className="text-xl md:text-4xl font-bold text-[#e05d38] mb-1 md:mb-2">
-                    {value.toString().padStart(2, '0')}
-                  </div>
-                  <div className="text-[10px] md:text-sm text-gray-400 uppercase tracking-wide">
-                    {unit}
-                  </div>
-                </div>
-              ))}
             </div>
           </div>
         </section>

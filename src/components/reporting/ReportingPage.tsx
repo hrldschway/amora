@@ -222,31 +222,12 @@ export function ReportingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Navigation */}
-      <nav className="bg-white shadow-sm border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
-            <div className="flex items-center">
-              <button
-                onClick={() => navigate('/dashboard')}
-                className="text-xl font-serif font-semibold text-gray-900 hover:text-primary-600 transition-colors"
-              >
-                Wedding E-Invitations
-              </button>
-              <div className="ml-6 text-sm text-gray-500">
-                <span>Reports & Analytics</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
-
+    <div className="min-h-screen bg-[#1a1f2e]">
       {/* Main Content */}
       <main className="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
-          <h1 className="text-3xl font-serif font-bold text-gray-900">{stats.wedding?.couple_name}</h1>
-          <p className="text-lg text-gray-600">
+          <h1 className="text-3xl font-serif font-bold text-white">{stats.wedding?.couple_name}</h1>
+          <p className="text-lg text-gray-400">
             {format(new Date(stats.wedding?.wedding_date), 'MMMM d, yyyy')}
           </p>
         </div>

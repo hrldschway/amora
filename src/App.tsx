@@ -13,6 +13,7 @@ import { VendorExpenseDetailsPage } from './pages/VendorExpenseDetailsPage'
 import { GeneralExpenseDetailsPage } from './pages/GeneralExpenseDetailsPage'
 import { EventsPage } from './pages/EventsPage'
 import { WeddingWebsitePage } from './pages/WeddingWebsitePage'
+import { UserManagementPage } from './pages/UserManagementPage'
 import { DashboardLayout } from './components/layout/DashboardLayout'
 
 function App() {
@@ -83,10 +84,22 @@ function App() {
                 } 
               />
               <Route 
+                path="/users" 
+                element={
+                  <ProtectedRoute>
+                    <DashboardLayout>
+                      <UserManagementPage />
+                    </DashboardLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
                 path="/reports/:weddingId" 
                 element={
                   <ProtectedRoute>
-                    <ReportingPage />
+                    <DashboardLayout>
+                      <ReportingPage />
+                    </DashboardLayout>
                   </ProtectedRoute>
                 } 
               />
