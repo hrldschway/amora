@@ -31,6 +31,7 @@ export function RsvpForm({ invitation, onClose, onSubmit }: RsvpFormProps) {
     }))
   )
   const [loading, setLoading] = useState(false)
+  const [loadingNotAttending, setLoadingNotAttending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
   const handleGuestToggle = (guestId: string, attending: boolean) => {
@@ -72,6 +73,31 @@ export function RsvpForm({ invitation, onClose, onSubmit }: RsvpFormProps) {
       setError('Failed to submit RSVP. Please try again.')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleNotAttending = async () => {
+    try {
+      setLoadingNotAttending(true)
+      setError(null)
+
+      // Set all guests to not attending
+      const notAttendingResponses = guestResponses.map(response => ({
+        ...response,
+        attending: false
+      }))
+
+      await invitationService.submitRsvp(family.family_id, {
+        attending_count: 0,
+        message: message.trim() || undefined,
+        guest_responses: notAttendingResponses,
+      })
+
+      onSubmit()
+    } catch (err) {
+      setError('Failed to submit RSVP. Please try again.')
+    } finally {
+      setLoadingNotAttending(false)
     }
   }
 
@@ -222,15 +248,33 @@ export function RsvpForm({ invitation, onClose, onSubmit }: RsvpFormProps) {
           <button
             type="button"
             onClick={onClose}
-            disabled={loading}
+            disabled={loading || loadingNotAttending}
             className="px-6 py-3 bg-[#1a1f2e] hover:bg-[#252b3b] text-white rounded-lg transition-colors font-medium border border-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Cancel
           </button>
           <button
+            type="button"
+            onClick={handleNotAttending}
+            disabled={loading || loadingNotAttending}
+            className="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors font-medium shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {loadingNotAttending ? (
+              <span className="flex items-center gap-2">
+                <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                </svg>
+                Submitting...
+              </span>
+            ) : (
+              'Not Attending'
+            )}
+          </button>
+          <button
             type="submit"
             onClick={handleSubmit}
-            disabled={loading || attendingCount > maxGuests}
+            disabled={loading || loadingNotAttending || attendingCount > maxGuests}
             className="px-6 py-3 bg-[#e05d38] hover:bg-[#c94d2a] text-white rounded-lg transition-colors font-medium shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (

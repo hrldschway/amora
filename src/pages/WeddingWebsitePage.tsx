@@ -182,9 +182,22 @@ export function WeddingWebsitePage() {
     setShowRsvpModal(true)
   }
   
-  const handleRsvpSubmit = () => {
+  const handleRsvpSubmit = async () => {
     setShowRsvpModal(false)
     setRsvpSubmitted(true)
+    
+    // Reload invitation data to get updated RSVP status
+    if (familyToken) {
+      setLoadingInvitation(true)
+      try {
+        const data = await invitationService.getInvitationByToken(familyToken)
+        setInvitationData(data)
+      } catch (error) {
+        console.error('Failed to reload invitation:', error)
+      } finally {
+        setLoadingInvitation(false)
+      }
+    }
   }
 
   const venue = {
@@ -1173,7 +1186,9 @@ export function WeddingWebsitePage() {
                         <span className="font-medium text-lg">Thank you! Your RSVP has been received.</span>
                       </div>
                       <p className="text-green-400/80 text-sm text-center">
-                        We've received your response and can't wait to celebrate with you!
+                        {invitationData?.currentRsvp?.attending_count > 0 
+                          ? "We've received your response and can't wait to celebrate with you!"
+                          : "We've received your response. We'll miss celebrating with you, but we understand and appreciate you letting us know."}
                       </p>
                     </div>
                     <button 

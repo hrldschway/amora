@@ -14,6 +14,7 @@ import { GeneralExpenseDetailsPage } from './pages/GeneralExpenseDetailsPage'
 import { EventsPage } from './pages/EventsPage'
 import { WeddingWebsitePage } from './pages/WeddingWebsitePage'
 import { UserManagementPage } from './pages/UserManagementPage'
+import { SettingsPage } from './pages/SettingsPage'
 import { DashboardLayout } from './components/layout/DashboardLayout'
 
 function App() {
@@ -89,6 +90,16 @@ function App() {
                   <ProtectedRoute>
                     <DashboardLayout>
                       <UserManagementPage />
+                    </DashboardLayout>
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/settings" 
+                element={
+                  <ProtectedRoute>
+                    <DashboardLayout>
+                      <SettingsPage />
                     </DashboardLayout>
                   </ProtectedRoute>
                 } 
