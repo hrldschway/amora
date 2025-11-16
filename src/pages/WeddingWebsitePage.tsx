@@ -602,7 +602,7 @@ export function WeddingWebsitePage() {
 
               {/* Additional Text */}
               <div className="text-center text-[#8b7355] text-sm md:text-base space-y-2 mb-8">
-                <p>with love, laughter,</p>
+                <p>with love, joy,</p>
                 <p>and a lifetime of memories</p>
               </div>
 
@@ -799,8 +799,16 @@ export function WeddingWebsitePage() {
                       <img 
                         src={milestone.image}
                         alt={milestone.title}
-                        loading="lazy"
-                        className="w-full h-80 object-cover"
+                        loading="eager"
+                        decoding="async"
+                        fetchpriority="high"
+                        className="w-full h-auto aspect-[3/2] object-cover"
+                        style={{ 
+                          imageRendering: '-webkit-optimize-contrast',
+                          backfaceVisibility: 'hidden',
+                          transform: 'translateZ(0)'
+                        }}
+                        sizes="(max-width: 768px) 100vw, 50vw"
                       />
                       <div className="absolute top-4 left-4 w-12 h-12 bg-[#e05d38] rounded-full flex items-center justify-center">
                         <span className="text-white font-bold text-xl">{milestone.number}</span>
@@ -1108,10 +1116,47 @@ export function WeddingWebsitePage() {
                 <h2 className="text-4xl font-serif text-white mb-4" style={{ fontFamily: 'Playfair Display, serif' }}>
                   Please RSVP
                 </h2>
+                
+                {/* Guest Name Display */}
+                {invitationData?.family?.family_name && (
+                  <div className="mb-4 pb-4 border-b border-gray-700/50">
+                    <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">
+                      Honored {invitationData.maxGuests > 1 ? 'Guests' : 'Guest'}
+                    </p>
+                    <p className="text-lg text-gray-300 font-medium mb-2">
+                      {invitationData.family.family_name}
+                    </p>
+                    <div className="flex items-center justify-center gap-2 text-sm">
+                      <svg className="w-4 h-4 text-[#e05d38]" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                      </svg>
+                      <span className="text-gray-400">
+                        {invitationData.maxGuests} {invitationData.maxGuests === 1 ? 'seat' : 'seats'} allocated
+                      </span>
+                    </div>
+                  </div>
+                )}
+                
                 <p className="text-gray-400 mb-2">RSVP Deadline: November 30, 2025</p>
                 <p className="text-gray-300 mb-8 text-lg">
                   Your presence would make our day complete
                 </p>
+                
+                {/* Privacy Notice */}
+                <div className="mb-8 bg-amber-500/10 border border-amber-500/20 rounded-lg p-4">
+                  <div className="flex items-start gap-3">
+                    <svg className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clipRule="evenodd" />
+                    </svg>
+                    <div className="text-left">
+                      <p className="text-amber-500 font-medium text-sm mb-1">Private Invitation</p>
+                      <p className="text-gray-400 text-xs">
+                        This link is unique and intended only for the guest(s) listed above. Please do not share this invitation link with others.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                
                 {!rsvpSubmitted && (
                   <p className="text-gray-400 mb-8">
                     Please confirm your attendance by clicking the button below. We're excited to celebrate this special moment with you!
@@ -1250,7 +1295,11 @@ export function WeddingWebsitePage() {
                     <svg className="w-5 h-5 text-[#e05d38] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
-                    <span className="text-white font-medium">Can I bring someone with me?</span>
+                    <span className="text-white font-medium">
+                      {invitationData && invitationData.maxGuests > 1 
+                        ? 'Can we bring someone with us?' 
+                        : 'Can I bring someone with me?'}
+                    </span>
                   </div>
                   <svg 
                     className={`w-5 h-5 text-gray-400 transition-transform ${openFaqIndex === 2 ? 'rotate-180' : ''}`}
@@ -1263,7 +1312,19 @@ export function WeddingWebsitePage() {
                 </button>
                 {openFaqIndex === 2 && (
                   <div className="px-6 pb-4 text-gray-400 text-sm md:text-base border-t border-gray-700/30 pt-4 animate-fadeInUp">
-                    <p>Due to venue capacity and catering arrangements, we can only accommodate the guests formally invited. Please check your invitation for the number of seats reserved under your name. If you have any questions about your invitation, please contact us directly.</p>
+                    <p className="mb-4">
+                      Due to venue capacity and catering arrangements, we can only accommodate the {invitationData?.maxGuests === 1 ? 'seat' : `${invitationData?.maxGuests || ''} seats`} allocated to your invitation.
+                    </p>
+                    {/* <ul className="list-disc list-inside space-y-2 ml-2">
+                      <li>
+                        <strong className="text-white">For single guests:</strong>
+                        <p className="ml-6 mt-1">Your invitation is intended for one person. Please RSVP for yourself only.</p>
+                      </li>
+                      <li>
+                        <strong className="text-white">For families:</strong>
+                        <p className="ml-6 mt-1">If your household is invited, your invitation will show the number of seats reserved for your family.</p>
+                      </li>
+                    </ul> */}
                   </div>
                 )}
               </div>
@@ -1406,7 +1467,7 @@ export function WeddingWebsitePage() {
             {/* Credits */}
             <div className="pt-6 border-t border-gray-700/30 mb-6">
               <p className="text-xs text-gray-600">
-                Website designed by Herald Jude T. Magbanua of SprintyDigital
+                Website designed and developed by Herald Jude T. Magbanua of SprintyDigital
               </p>
             </div>
           </div>
